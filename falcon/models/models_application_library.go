@@ -36,6 +36,9 @@ type ModelsApplicationLibrary struct {
 	// name
 	Name string `json:"Name,omitempty"`
 
+	// package URL
+	PackageURL string `json:"PackageURL,omitempty"`
+
 	// path
 	Path string `json:"Path,omitempty"`
 

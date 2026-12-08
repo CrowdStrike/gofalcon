@@ -55,6 +55,12 @@ func (o *EntitiesSkillsUpdateV1Reader) ReadResponse(response runtime.ClientRespo
 			return nil, err
 		}
 		return nil, result
+	case 413:
+		result := NewEntitiesSkillsUpdateV1RequestEntityTooLarge()
+		if err := result.readResponse(response, consumer, o.formats); err != nil {
+			return nil, err
+		}
+		return nil, result
 	case 429:
 		result := NewEntitiesSkillsUpdateV1TooManyRequests()
 		if err := result.readResponse(response, consumer, o.formats); err != nil {
@@ -582,6 +588,116 @@ func (o *EntitiesSkillsUpdateV1NotFound) GetPayload() *models.APIErrorResponse {
 }
 
 func (o *EntitiesSkillsUpdateV1NotFound) readResponse(response runtime.ClientResponse, consumer runtime.Consumer, formats strfmt.Registry) error {
+
+	// hydrates response header X-CS-TRACEID
+	hdrXCSTRACEID := response.GetHeader("X-CS-TRACEID")
+
+	if hdrXCSTRACEID != "" {
+		o.XCSTRACEID = hdrXCSTRACEID
+	}
+
+	// hydrates response header X-RateLimit-Limit
+	hdrXRateLimitLimit := response.GetHeader("X-RateLimit-Limit")
+
+	if hdrXRateLimitLimit != "" {
+		valxRateLimitLimit, err := swag.ConvertInt64(hdrXRateLimitLimit)
+		if err != nil {
+			return errors.InvalidType("X-RateLimit-Limit", "header", "int64", hdrXRateLimitLimit)
+		}
+		o.XRateLimitLimit = valxRateLimitLimit
+	}
+
+	// hydrates response header X-RateLimit-Remaining
+	hdrXRateLimitRemaining := response.GetHeader("X-RateLimit-Remaining")
+
+	if hdrXRateLimitRemaining != "" {
+		valxRateLimitRemaining, err := swag.ConvertInt64(hdrXRateLimitRemaining)
+		if err != nil {
+			return errors.InvalidType("X-RateLimit-Remaining", "header", "int64", hdrXRateLimitRemaining)
+		}
+		o.XRateLimitRemaining = valxRateLimitRemaining
+	}
+
+	o.Payload = new(models.APIErrorResponse)
+
+	// response payload
+	if err := consumer.Consume(response.Body(), o.Payload); err != nil && err != io.EOF {
+		return err
+	}
+
+	return nil
+}
+
+// NewEntitiesSkillsUpdateV1RequestEntityTooLarge creates a EntitiesSkillsUpdateV1RequestEntityTooLarge with default headers values
+func NewEntitiesSkillsUpdateV1RequestEntityTooLarge() *EntitiesSkillsUpdateV1RequestEntityTooLarge {
+	return &EntitiesSkillsUpdateV1RequestEntityTooLarge{}
+}
+
+/*
+EntitiesSkillsUpdateV1RequestEntityTooLarge describes a response with status code 413, with default header values.
+
+Request Entity Too Large
+*/
+type EntitiesSkillsUpdateV1RequestEntityTooLarge struct {
+
+	/* Trace-ID: submit to support if resolving an issue
+	 */
+	XCSTRACEID string
+
+	/* Request limit per minute.
+	 */
+	XRateLimitLimit int64
+
+	/* The number of requests remaining for the sliding one minute window.
+	 */
+	XRateLimitRemaining int64
+
+	Payload *models.APIErrorResponse
+}
+
+// IsSuccess returns true when this entities skills update v1 request entity too large response has a 2xx status code
+func (o *EntitiesSkillsUpdateV1RequestEntityTooLarge) IsSuccess() bool {
+	return false
+}
+
+// IsRedirect returns true when this entities skills update v1 request entity too large response has a 3xx status code
+func (o *EntitiesSkillsUpdateV1RequestEntityTooLarge) IsRedirect() bool {
+	return false
+}
+
+// IsClientError returns true when this entities skills update v1 request entity too large response has a 4xx status code
+func (o *EntitiesSkillsUpdateV1RequestEntityTooLarge) IsClientError() bool {
+	return true
+}
+
+// IsServerError returns true when this entities skills update v1 request entity too large response has a 5xx status code
+func (o *EntitiesSkillsUpdateV1RequestEntityTooLarge) IsServerError() bool {
+	return false
+}
+
+// IsCode returns true when this entities skills update v1 request entity too large response a status code equal to that given
+func (o *EntitiesSkillsUpdateV1RequestEntityTooLarge) IsCode(code int) bool {
+	return code == 413
+}
+
+// Code gets the status code for the entities skills update v1 request entity too large response
+func (o *EntitiesSkillsUpdateV1RequestEntityTooLarge) Code() int {
+	return 413
+}
+
+func (o *EntitiesSkillsUpdateV1RequestEntityTooLarge) Error() string {
+	return fmt.Sprintf("[PUT /agentic-studio/entities/skills/v1][%d] entitiesSkillsUpdateV1RequestEntityTooLarge  %+v", 413, o.Payload)
+}
+
+func (o *EntitiesSkillsUpdateV1RequestEntityTooLarge) String() string {
+	return fmt.Sprintf("[PUT /agentic-studio/entities/skills/v1][%d] entitiesSkillsUpdateV1RequestEntityTooLarge  %+v", 413, o.Payload)
+}
+
+func (o *EntitiesSkillsUpdateV1RequestEntityTooLarge) GetPayload() *models.APIErrorResponse {
+	return o.Payload
+}
+
+func (o *EntitiesSkillsUpdateV1RequestEntityTooLarge) readResponse(response runtime.ClientResponse, consumer runtime.Consumer, formats strfmt.Registry) error {
 
 	// hydrates response header X-CS-TRACEID
 	hdrXCSTRACEID := response.GetHeader("X-CS-TRACEID")

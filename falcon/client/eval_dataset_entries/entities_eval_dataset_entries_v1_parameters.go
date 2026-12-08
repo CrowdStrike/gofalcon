@@ -68,6 +68,12 @@ type EntitiesEvalDatasetEntriesV1Params struct {
 	*/
 	Ids []string
 
+	/* IncludeDeleted.
+
+	   Include deleted dataset entries in the result. Defaults to false.
+	*/
+	IncludeDeleted *bool
+
 	/* ProjectID.
 
 	   Scope the operation to a project.
@@ -91,7 +97,18 @@ func (o *EntitiesEvalDatasetEntriesV1Params) WithDefaults() *EntitiesEvalDataset
 //
 // All values with no default are reset to their zero value.
 func (o *EntitiesEvalDatasetEntriesV1Params) SetDefaults() {
-	// no default values defined for this parameter
+	var (
+		includeDeletedDefault = bool(false)
+	)
+
+	val := EntitiesEvalDatasetEntriesV1Params{
+		IncludeDeleted: &includeDeletedDefault,
+	}
+
+	val.timeout = o.timeout
+	val.Context = o.Context
+	val.HTTPClient = o.HTTPClient
+	*o = val
 }
 
 // WithTimeout adds the timeout to the entities eval dataset entries v1 params
@@ -138,6 +155,17 @@ func (o *EntitiesEvalDatasetEntriesV1Params) SetIds(ids []string) {
 	o.Ids = ids
 }
 
+// WithIncludeDeleted adds the includeDeleted to the entities eval dataset entries v1 params
+func (o *EntitiesEvalDatasetEntriesV1Params) WithIncludeDeleted(includeDeleted *bool) *EntitiesEvalDatasetEntriesV1Params {
+	o.SetIncludeDeleted(includeDeleted)
+	return o
+}
+
+// SetIncludeDeleted adds the includeDeleted to the entities eval dataset entries v1 params
+func (o *EntitiesEvalDatasetEntriesV1Params) SetIncludeDeleted(includeDeleted *bool) {
+	o.IncludeDeleted = includeDeleted
+}
+
 // WithProjectID adds the projectID to the entities eval dataset entries v1 params
 func (o *EntitiesEvalDatasetEntriesV1Params) WithProjectID(projectID *string) *EntitiesEvalDatasetEntriesV1Params {
 	o.SetProjectID(projectID)
@@ -165,6 +193,23 @@ func (o *EntitiesEvalDatasetEntriesV1Params) WriteToRequest(r runtime.ClientRequ
 		// query array param ids
 		if err := r.SetQueryParam("ids", joinedIds...); err != nil {
 			return err
+		}
+	}
+
+	if o.IncludeDeleted != nil {
+
+		// query param include_deleted
+		var qrIncludeDeleted bool
+
+		if o.IncludeDeleted != nil {
+			qrIncludeDeleted = *o.IncludeDeleted
+		}
+		qIncludeDeleted := swag.FormatBool(qrIncludeDeleted)
+		if qIncludeDeleted != "" {
+
+			if err := r.SetQueryParam("include_deleted", qIncludeDeleted); err != nil {
+				return err
+			}
 		}
 	}
 

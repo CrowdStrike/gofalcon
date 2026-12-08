@@ -513,6 +513,12 @@ type DomainDiscoverAPIIoTHost struct {
 
 	// The hostname of the last source that discovered the asset.
 	XiotLastDiscovererHostname string `json:"xiot_last_discoverer_hostname,omitempty"`
+
+	// The list of open TCP ports on the device
+	XiotOpenTCPPorts []string `json:"xiot_open_tcp_ports"`
+
+	// Whether the asset is remotely accessible
+	XiotRemotelyAccessible string `json:"xiot_remotely_accessible,omitempty"`
 }
 
 // Validate validates this domain discover API io t host

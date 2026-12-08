@@ -19,7 +19,10 @@ import (
 // swagger:model nvaapi.TargetIP
 type NvaapiTargetIP struct {
 
-	// Formatted as either CIDR or specific IP or IP range
+	// Fully qualified domain names to scan. Resolved by a scanner in the selected zone, so internal DNS names are supported. Optional if ip_specs is provided; at least one of the two is required.
+	Fqdns []string `json:"fqdns"`
+
+	// Formatted as either CIDR or specific IP or IP range. Optional if fqdns is provided; at least one of the two is required.
 	IPSpecs []string `json:"ip_specs"`
 
 	// The zone ID associated with this scan

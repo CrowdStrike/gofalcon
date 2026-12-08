@@ -44,10 +44,10 @@ type PatchdeployerapiRebootOptions struct {
 	// Required: true
 	UserNotification *bool `json:"user_notification"`
 
-	// Message for user notification
+	// Message for user notification (max 200 characters)
 	UserNotificationMessage string `json:"user_notification_message,omitempty"`
 
-	// Title for user notification
+	// Title for user notification (max 40 characters)
 	UserNotificationTitle string `json:"user_notification_title,omitempty"`
 }
 

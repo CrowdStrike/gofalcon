@@ -61,6 +61,9 @@ type DomainUpdateRuleRequestV1 struct {
 	// Required: true
 	Priority *string `json:"priority"`
 
+	// The status for a given rule. Allowed values: [active, inactive]
+	Status string `json:"status,omitempty"`
+
 	// Whether to monitor for substring matches. Only available for the `Typosquatting` topic.
 	// Required: true
 	SubstringMatchingEnabled *bool `json:"substring_matching_enabled"`

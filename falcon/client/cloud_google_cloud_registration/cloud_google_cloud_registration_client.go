@@ -7,6 +7,7 @@ package cloud_google_cloud_registration
 
 import (
 	"fmt"
+	"io"
 
 	"github.com/go-openapi/runtime"
 	"github.com/go-openapi/strfmt"
@@ -42,9 +43,15 @@ type ClientService interface {
 
 	CloudRegistrationGcpGetRegistration(params *CloudRegistrationGcpGetRegistrationParams, opts ...ClientOption) (*CloudRegistrationGcpGetRegistrationOK, error)
 
+	CloudRegistrationGcpGetUserScriptsDownload(params *CloudRegistrationGcpGetUserScriptsDownloadParams, writer io.Writer, opts ...ClientOption) (*CloudRegistrationGcpGetUserScriptsDownloadOK, error)
+
 	CloudRegistrationGcpPostInfraManagerScript(params *CloudRegistrationGcpPostInfraManagerScriptParams, opts ...ClientOption) (*CloudRegistrationGcpPostInfraManagerScriptOK, *CloudRegistrationGcpPostInfraManagerScriptMultiStatus, error)
 
-	CloudRegistrationGcpPostTerraformScript(params *CloudRegistrationGcpPostTerraformScriptParams, opts ...ClientOption) (*CloudRegistrationGcpPostTerraformScriptOK, error)
+	CloudRegistrationGcpPostTerraformScript(params *CloudRegistrationGcpPostTerraformScriptParams, writer io.Writer, opts ...ClientOption) (*CloudRegistrationGcpPostTerraformScriptOK, error)
+
+	CloudRegistrationGcpPostWorkspaceInfraManagerScript(params *CloudRegistrationGcpPostWorkspaceInfraManagerScriptParams, opts ...ClientOption) (*CloudRegistrationGcpPostWorkspaceInfraManagerScriptOK, error)
+
+	CloudRegistrationGcpPostWorkspaceTerraformScript(params *CloudRegistrationGcpPostWorkspaceTerraformScriptParams, writer io.Writer, opts ...ClientOption) (*CloudRegistrationGcpPostWorkspaceTerraformScriptOK, error)
 
 	CloudRegistrationGcpPutRegistration(params *CloudRegistrationGcpPutRegistrationParams, opts ...ClientOption) (*CloudRegistrationGcpPutRegistrationOK, error)
 
@@ -58,7 +65,7 @@ type ClientService interface {
 /*
 CloudRegistrationGcpCheckWorkspaceAvailability reports whether a google workspace customer ID or organization ID is already registered
 
-A taken customer ID blocks registration, because it is unique per customer. An organization ID already in use does not block registration: more than one Google Workspace may share one Google Cloud organization. At least one of the two parameters is required.
+A taken customer ID is always registered, because it is unique per customer. An organization ID in use is registered only when its Google Workspace is complete, because the organization ID can change before that. An organization ID match also returns the Google Cloud registration that owns it in connected_through_registration. With no customer_id parameter, it also returns the customer ID of that Google Workspace. At least one of the two parameters is required.
 */
 func (a *Client) CloudRegistrationGcpCheckWorkspaceAvailability(params *CloudRegistrationGcpCheckWorkspaceAvailabilityParams, opts ...ClientOption) (*CloudRegistrationGcpCheckWorkspaceAvailabilityOK, error) {
 	// TODO: Validate the params before sending
@@ -288,6 +295,44 @@ func (a *Client) CloudRegistrationGcpGetRegistration(params *CloudRegistrationGc
 }
 
 /*
+CloudRegistrationGcpGetUserScriptsDownload returns a script for customer to run in their cloud environment to grant access to their g c p environment as a downloadable attachment
+*/
+func (a *Client) CloudRegistrationGcpGetUserScriptsDownload(params *CloudRegistrationGcpGetUserScriptsDownloadParams, writer io.Writer, opts ...ClientOption) (*CloudRegistrationGcpGetUserScriptsDownloadOK, error) {
+	// TODO: Validate the params before sending
+	if params == nil {
+		params = NewCloudRegistrationGcpGetUserScriptsDownloadParams()
+	}
+	op := &runtime.ClientOperation{
+		ID:                 "cloud-registration-gcp-get-user-scripts-download",
+		Method:             "GET",
+		PathPattern:        "/cloud-security-registration-google-cloud/entities/user-scripts-download/v1",
+		ProducesMediaTypes: []string{"application/json", "application/octet-stream"},
+		ConsumesMediaTypes: []string{"application/json"},
+		Schemes:            []string{"http", "https"},
+		Params:             params,
+		Reader:             &CloudRegistrationGcpGetUserScriptsDownloadReader{formats: a.formats, writer: writer},
+		Context:            params.Context,
+		Client:             params.HTTPClient,
+	}
+	for _, opt := range opts {
+		opt(op)
+	}
+
+	result, err := a.transport.Submit(op)
+	if err != nil {
+		return nil, err
+	}
+	success, ok := result.(*CloudRegistrationGcpGetUserScriptsDownloadOK)
+	if ok {
+		return success, nil
+	}
+	// unexpected success response
+	// safeguard: normally, absent a default response, unknown success responses return an error above: so this is a codegen issue
+	msg := fmt.Sprintf("unexpected success response for cloud-registration-gcp-get-user-scripts-download: API contract not enforced by server. Client expected to get an error, but got: %T", result)
+	panic(msg)
+}
+
+/*
 CloudRegistrationGcpPostInfraManagerScript generates google cloud infrastructure manager deployment commands
 
 Only supports infrastructure-manager deployment method. Returns gcloud infra-manager commands as structured JSON.
@@ -333,7 +378,7 @@ CloudRegistrationGcpPostTerraformScript generates google cloud terraform deploym
 
 Only supports terraform-native deployment method. Returns zip files containing Terraform scripts.
 */
-func (a *Client) CloudRegistrationGcpPostTerraformScript(params *CloudRegistrationGcpPostTerraformScriptParams, opts ...ClientOption) (*CloudRegistrationGcpPostTerraformScriptOK, error) {
+func (a *Client) CloudRegistrationGcpPostTerraformScript(params *CloudRegistrationGcpPostTerraformScriptParams, writer io.Writer, opts ...ClientOption) (*CloudRegistrationGcpPostTerraformScriptOK, error) {
 	// TODO: Validate the params before sending
 	if params == nil {
 		params = NewCloudRegistrationGcpPostTerraformScriptParams()
@@ -342,11 +387,11 @@ func (a *Client) CloudRegistrationGcpPostTerraformScript(params *CloudRegistrati
 		ID:                 "cloud-registration-gcp-post-terraform-script",
 		Method:             "POST",
 		PathPattern:        "/cloud-security-registration-google-cloud/entities/scripts-terraform/v1",
-		ProducesMediaTypes: []string{"application/json"},
+		ProducesMediaTypes: []string{"application/json", "application/octet-stream"},
 		ConsumesMediaTypes: []string{"application/json"},
 		Schemes:            []string{"http", "https"},
 		Params:             params,
-		Reader:             &CloudRegistrationGcpPostTerraformScriptReader{formats: a.formats},
+		Reader:             &CloudRegistrationGcpPostTerraformScriptReader{formats: a.formats, writer: writer},
 		Context:            params.Context,
 		Client:             params.HTTPClient,
 	}
@@ -365,6 +410,86 @@ func (a *Client) CloudRegistrationGcpPostTerraformScript(params *CloudRegistrati
 	// unexpected success response
 	// safeguard: normally, absent a default response, unknown success responses return an error above: so this is a codegen issue
 	msg := fmt.Sprintf("unexpected success response for cloud-registration-gcp-post-terraform-script: API contract not enforced by server. Client expected to get an error, but got: %T", result)
+	panic(msg)
+}
+
+/*
+CloudRegistrationGcpPostWorkspaceInfraManagerScript generates google workspace infrastructure manager deployment commands
+
+Takes the Google Cloud registration ID of the parent registration. Only supports the infrastructure-manager deployment method. Returns gcloud infra-manager commands as structured JSON.
+*/
+func (a *Client) CloudRegistrationGcpPostWorkspaceInfraManagerScript(params *CloudRegistrationGcpPostWorkspaceInfraManagerScriptParams, opts ...ClientOption) (*CloudRegistrationGcpPostWorkspaceInfraManagerScriptOK, error) {
+	// TODO: Validate the params before sending
+	if params == nil {
+		params = NewCloudRegistrationGcpPostWorkspaceInfraManagerScriptParams()
+	}
+	op := &runtime.ClientOperation{
+		ID:                 "cloud-registration-gcp-post-workspace-infra-manager-script",
+		Method:             "POST",
+		PathPattern:        "/cloud-security-registration-google-workspace/entities/scripts-infra-manager/v1",
+		ProducesMediaTypes: []string{"application/json"},
+		ConsumesMediaTypes: []string{"application/json"},
+		Schemes:            []string{"http", "https"},
+		Params:             params,
+		Reader:             &CloudRegistrationGcpPostWorkspaceInfraManagerScriptReader{formats: a.formats},
+		Context:            params.Context,
+		Client:             params.HTTPClient,
+	}
+	for _, opt := range opts {
+		opt(op)
+	}
+
+	result, err := a.transport.Submit(op)
+	if err != nil {
+		return nil, err
+	}
+	success, ok := result.(*CloudRegistrationGcpPostWorkspaceInfraManagerScriptOK)
+	if ok {
+		return success, nil
+	}
+	// unexpected success response
+	// safeguard: normally, absent a default response, unknown success responses return an error above: so this is a codegen issue
+	msg := fmt.Sprintf("unexpected success response for cloud-registration-gcp-post-workspace-infra-manager-script: API contract not enforced by server. Client expected to get an error, but got: %T", result)
+	panic(msg)
+}
+
+/*
+CloudRegistrationGcpPostWorkspaceTerraformScript generates google workspace terraform deployment scripts zip file
+
+Takes the Google Cloud registration ID of the parent registration. Only supports the terraform-native deployment method. Returns one zip file, so only the first resource is used.
+*/
+func (a *Client) CloudRegistrationGcpPostWorkspaceTerraformScript(params *CloudRegistrationGcpPostWorkspaceTerraformScriptParams, writer io.Writer, opts ...ClientOption) (*CloudRegistrationGcpPostWorkspaceTerraformScriptOK, error) {
+	// TODO: Validate the params before sending
+	if params == nil {
+		params = NewCloudRegistrationGcpPostWorkspaceTerraformScriptParams()
+	}
+	op := &runtime.ClientOperation{
+		ID:                 "cloud-registration-gcp-post-workspace-terraform-script",
+		Method:             "POST",
+		PathPattern:        "/cloud-security-registration-google-workspace/entities/scripts-terraform/v1",
+		ProducesMediaTypes: []string{"application/json", "application/octet-stream"},
+		ConsumesMediaTypes: []string{"application/json"},
+		Schemes:            []string{"http", "https"},
+		Params:             params,
+		Reader:             &CloudRegistrationGcpPostWorkspaceTerraformScriptReader{formats: a.formats, writer: writer},
+		Context:            params.Context,
+		Client:             params.HTTPClient,
+	}
+	for _, opt := range opts {
+		opt(op)
+	}
+
+	result, err := a.transport.Submit(op)
+	if err != nil {
+		return nil, err
+	}
+	success, ok := result.(*CloudRegistrationGcpPostWorkspaceTerraformScriptOK)
+	if ok {
+		return success, nil
+	}
+	// unexpected success response
+	// safeguard: normally, absent a default response, unknown success responses return an error above: so this is a codegen issue
+	msg := fmt.Sprintf("unexpected success response for cloud-registration-gcp-post-workspace-terraform-script: API contract not enforced by server. Client expected to get an error, but got: %T", result)
 	panic(msg)
 }
 

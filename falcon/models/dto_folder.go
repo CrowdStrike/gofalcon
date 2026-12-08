@@ -22,6 +22,9 @@ type DtoFolder struct {
 
 	// folder name
 	FolderName string `json:"folder_name,omitempty"`
+
+	// organization id
+	OrganizationID string `json:"organization_id,omitempty"`
 }
 
 // Validate validates this dto folder

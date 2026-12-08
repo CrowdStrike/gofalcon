@@ -8,10 +8,8 @@ package models
 import (
 	"context"
 
-	"github.com/go-openapi/errors"
 	"github.com/go-openapi/strfmt"
 	"github.com/go-openapi/swag"
-	"github.com/go-openapi/validate"
 )
 
 // NvaapiTargetExternalIP Represents external IP specification
@@ -19,31 +17,15 @@ import (
 // swagger:model nvaapi.TargetExternalIP
 type NvaapiTargetExternalIP struct {
 
-	// External IP specifications associated with this scan
-	// Required: true
+	// Fully qualified domain names to scan. Resolved by the cloud scanner immediately before scanning. Optional if ip_specs is provided; at least one of the two is required.
+	Fqdns []string `json:"fqdns"`
+
+	// External IP specifications associated with this scan. Optional if fqdns is provided; at least one of the two is required.
 	IPSpecs []string `json:"ip_specs"`
 }
 
 // Validate validates this nvaapi target external IP
 func (m *NvaapiTargetExternalIP) Validate(formats strfmt.Registry) error {
-	var res []error
-
-	if err := m.validateIPSpecs(formats); err != nil {
-		res = append(res, err)
-	}
-
-	if len(res) > 0 {
-		return errors.CompositeValidationError(res...)
-	}
-	return nil
-}
-
-func (m *NvaapiTargetExternalIP) validateIPSpecs(formats strfmt.Registry) error {
-
-	if err := validate.Required("ip_specs", "body", m.IPSpecs); err != nil {
-		return err
-	}
-
 	return nil
 }
 

@@ -26,10 +26,6 @@ type MsahandlerPagination struct {
 	// offset
 	// Required: true
 	Offset *int32 `json:"offset"`
-
-	// total
-	// Required: true
-	Total *int32 `json:"total"`
 }
 
 // Validate validates this msahandler pagination
@@ -41,10 +37,6 @@ func (m *MsahandlerPagination) Validate(formats strfmt.Registry) error {
 	}
 
 	if err := m.validateOffset(formats); err != nil {
-		res = append(res, err)
-	}
-
-	if err := m.validateTotal(formats); err != nil {
 		res = append(res, err)
 	}
 
@@ -66,15 +58,6 @@ func (m *MsahandlerPagination) validateLimit(formats strfmt.Registry) error {
 func (m *MsahandlerPagination) validateOffset(formats strfmt.Registry) error {
 
 	if err := validate.Required("offset", "body", m.Offset); err != nil {
-		return err
-	}
-
-	return nil
-}
-
-func (m *MsahandlerPagination) validateTotal(formats strfmt.Registry) error {
-
-	if err := validate.Required("total", "body", m.Total); err != nil {
 		return err
 	}
 

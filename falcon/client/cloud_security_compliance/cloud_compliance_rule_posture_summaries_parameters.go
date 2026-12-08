@@ -71,8 +71,14 @@ type CloudComplianceRulePostureSummariesParams struct {
 	- `cloud_label`
 	- `cloud_label_id`
 	- `cloud_provider`
+	- `cluster_id`
+	- `cluster_name`
+	- `cluster_type`
 	- `environment`
 	- `groups`
+	- `namespace`
+	- `node_type`
+	- `platform`
 	- `region`
 	- `resource_gcrn`
 	- `resource_type`

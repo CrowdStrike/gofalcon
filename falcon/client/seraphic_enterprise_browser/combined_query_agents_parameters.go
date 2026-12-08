@@ -65,7 +65,7 @@ type CombinedQueryAgentsParams struct {
 
 	/* Body.
 
-	   Filter, sort and pagination for the agent search. limit accepts up to 2500. filter.protection_type has no effect on this operation.
+	   Filter, sort and pagination for the agent search. limit accepts up to 2500.
 	*/
 	Body *models.AgentQuery
 

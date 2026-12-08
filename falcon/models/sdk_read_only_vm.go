@@ -22,6 +22,9 @@ type SdkReadOnlyVM struct {
 	// is read only
 	// Required: true
 	IsReadOnly *bool `json:"is_read_only"`
+
+	// reason
+	Reason string `json:"reason,omitempty"`
 }
 
 // Validate validates this sdk read only VM

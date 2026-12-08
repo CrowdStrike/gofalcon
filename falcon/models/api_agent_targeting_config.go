@@ -23,10 +23,6 @@ type APIAgentTargetingConfig struct {
 	// Required: true
 	AgentToAgent *bool `json:"agent_to_agent"`
 
-	// apigw
-	// Required: true
-	Apigw *bool `json:"apigw"`
-
 	// charlotte ai
 	// Required: true
 	CharlotteAi *bool `json:"charlotte_ai"`
@@ -41,10 +37,6 @@ func (m *APIAgentTargetingConfig) Validate(formats strfmt.Registry) error {
 	var res []error
 
 	if err := m.validateAgentToAgent(formats); err != nil {
-		res = append(res, err)
-	}
-
-	if err := m.validateApigw(formats); err != nil {
 		res = append(res, err)
 	}
 
@@ -65,15 +57,6 @@ func (m *APIAgentTargetingConfig) Validate(formats strfmt.Registry) error {
 func (m *APIAgentTargetingConfig) validateAgentToAgent(formats strfmt.Registry) error {
 
 	if err := validate.Required("agent_to_agent", "body", m.AgentToAgent); err != nil {
-		return err
-	}
-
-	return nil
-}
-
-func (m *APIAgentTargetingConfig) validateApigw(formats strfmt.Registry) error {
-
-	if err := validate.Required("apigw", "body", m.Apigw); err != nil {
 		return err
 	}
 

@@ -64,20 +64,20 @@ type ExtAggregateRulesAssessmentsParams struct {
 	/* Filter.
 
 	     Filter results using a query in Falcon Query Language (FQL). Supported Filters:
-	compliance_finding.name: Compliance finding Name
 	image_repository: Image repository
-	cloud_info.cloud_region: Cloud region
+	cloud_info.cloud_account_id: Cloud account ID
+	image_id: Image ID
+	cloud_info.cluster_name: Kubernetes cluster name
+	cloud_info.cloud_provider: Cloud provider
 	image_registry: Image registry
+	cloud_info.cloud_region: Cloud region
+	compliance_finding.id: Compliance finding ID
+	image_digest: Image digest (sha256 digest)
+	image_tag: Image tag
+	compliance_finding.name: Compliance finding Name
 	compliance_finding.framework: Compliance finding framework (available values: CIS)
 	compliance_finding.severity: Compliance finding severity; available values: 4, 3, 2, 1 (4: critical, 3: high, 2: medium, 1:low)
-	image_digest: Image digest (sha256 digest)
-	image_id: Image ID
-	cloud_info.cloud_account_id: Cloud account ID
 	cid: Customer ID
-	cloud_info.cloud_provider: Cloud provider
-	cloud_info.cluster_name: Kubernetes cluster name
-	compliance_finding.id: Compliance finding ID
-	image_tag: Image tag
 
 	*/
 	Filter *string

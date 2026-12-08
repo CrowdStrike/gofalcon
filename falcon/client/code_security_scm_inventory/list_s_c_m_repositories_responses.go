@@ -56,7 +56,7 @@ func (o *ListSCMRepositoriesReader) ReadResponse(response runtime.ClientResponse
 		}
 		return nil, result
 	default:
-		return nil, runtime.NewAPIError("[GET /scm-integration/entities/repositories/v1] ListSCMRepositories", response, response.Code())
+		return nil, runtime.NewAPIError("[GET /scm-integration/combined/repositories/v1] ListSCMRepositories", response, response.Code())
 	}
 }
 
@@ -118,11 +118,11 @@ func (o *ListSCMRepositoriesOK) Code() int {
 }
 
 func (o *ListSCMRepositoriesOK) Error() string {
-	return fmt.Sprintf("[GET /scm-integration/entities/repositories/v1][%d] listSCMRepositoriesOK  %+v", 200, o.Payload)
+	return fmt.Sprintf("[GET /scm-integration/combined/repositories/v1][%d] listSCMRepositoriesOK  %+v", 200, o.Payload)
 }
 
 func (o *ListSCMRepositoriesOK) String() string {
-	return fmt.Sprintf("[GET /scm-integration/entities/repositories/v1][%d] listSCMRepositoriesOK  %+v", 200, o.Payload)
+	return fmt.Sprintf("[GET /scm-integration/combined/repositories/v1][%d] listSCMRepositoriesOK  %+v", 200, o.Payload)
 }
 
 func (o *ListSCMRepositoriesOK) GetPayload() *models.APIResponse {
@@ -228,11 +228,11 @@ func (o *ListSCMRepositoriesUnauthorized) Code() int {
 }
 
 func (o *ListSCMRepositoriesUnauthorized) Error() string {
-	return fmt.Sprintf("[GET /scm-integration/entities/repositories/v1][%d] listSCMRepositoriesUnauthorized  %+v", 401, o.Payload)
+	return fmt.Sprintf("[GET /scm-integration/combined/repositories/v1][%d] listSCMRepositoriesUnauthorized  %+v", 401, o.Payload)
 }
 
 func (o *ListSCMRepositoriesUnauthorized) String() string {
-	return fmt.Sprintf("[GET /scm-integration/entities/repositories/v1][%d] listSCMRepositoriesUnauthorized  %+v", 401, o.Payload)
+	return fmt.Sprintf("[GET /scm-integration/combined/repositories/v1][%d] listSCMRepositoriesUnauthorized  %+v", 401, o.Payload)
 }
 
 func (o *ListSCMRepositoriesUnauthorized) GetPayload() *models.MsaReplyMetaOnly {
@@ -338,11 +338,11 @@ func (o *ListSCMRepositoriesForbidden) Code() int {
 }
 
 func (o *ListSCMRepositoriesForbidden) Error() string {
-	return fmt.Sprintf("[GET /scm-integration/entities/repositories/v1][%d] listSCMRepositoriesForbidden  %+v", 403, o.Payload)
+	return fmt.Sprintf("[GET /scm-integration/combined/repositories/v1][%d] listSCMRepositoriesForbidden  %+v", 403, o.Payload)
 }
 
 func (o *ListSCMRepositoriesForbidden) String() string {
-	return fmt.Sprintf("[GET /scm-integration/entities/repositories/v1][%d] listSCMRepositoriesForbidden  %+v", 403, o.Payload)
+	return fmt.Sprintf("[GET /scm-integration/combined/repositories/v1][%d] listSCMRepositoriesForbidden  %+v", 403, o.Payload)
 }
 
 func (o *ListSCMRepositoriesForbidden) GetPayload() *models.MsaReplyMetaOnly {
@@ -452,11 +452,11 @@ func (o *ListSCMRepositoriesTooManyRequests) Code() int {
 }
 
 func (o *ListSCMRepositoriesTooManyRequests) Error() string {
-	return fmt.Sprintf("[GET /scm-integration/entities/repositories/v1][%d] listSCMRepositoriesTooManyRequests  %+v", 429, o.Payload)
+	return fmt.Sprintf("[GET /scm-integration/combined/repositories/v1][%d] listSCMRepositoriesTooManyRequests  %+v", 429, o.Payload)
 }
 
 func (o *ListSCMRepositoriesTooManyRequests) String() string {
-	return fmt.Sprintf("[GET /scm-integration/entities/repositories/v1][%d] listSCMRepositoriesTooManyRequests  %+v", 429, o.Payload)
+	return fmt.Sprintf("[GET /scm-integration/combined/repositories/v1][%d] listSCMRepositoriesTooManyRequests  %+v", 429, o.Payload)
 }
 
 func (o *ListSCMRepositoriesTooManyRequests) GetPayload() *models.MsaReplyMetaOnly {
@@ -573,11 +573,11 @@ func (o *ListSCMRepositoriesInternalServerError) Code() int {
 }
 
 func (o *ListSCMRepositoriesInternalServerError) Error() string {
-	return fmt.Sprintf("[GET /scm-integration/entities/repositories/v1][%d] listSCMRepositoriesInternalServerError  %+v", 500, o.Payload)
+	return fmt.Sprintf("[GET /scm-integration/combined/repositories/v1][%d] listSCMRepositoriesInternalServerError  %+v", 500, o.Payload)
 }
 
 func (o *ListSCMRepositoriesInternalServerError) String() string {
-	return fmt.Sprintf("[GET /scm-integration/entities/repositories/v1][%d] listSCMRepositoriesInternalServerError  %+v", 500, o.Payload)
+	return fmt.Sprintf("[GET /scm-integration/combined/repositories/v1][%d] listSCMRepositoriesInternalServerError  %+v", 500, o.Payload)
 }
 
 func (o *ListSCMRepositoriesInternalServerError) GetPayload() *models.MsaReplyMetaOnly {

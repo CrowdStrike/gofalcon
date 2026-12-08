@@ -55,6 +55,8 @@ type ClientService interface {
 
 	CreateDashboardFromTemplate(params *CreateDashboardFromTemplateParams, opts ...ClientOption) (*CreateDashboardFromTemplateOK, error)
 
+	CreateEnrollmentToken(params *CreateEnrollmentTokenParams, opts ...ClientOption) (*CreateEnrollmentTokenCreated, error)
+
 	CreateLookupFile(params *CreateLookupFileParams, opts ...ClientOption) (*CreateLookupFileOK, error)
 
 	// Deprecated: this operation has been deprecated and may be removed in a future release.
@@ -71,6 +73,8 @@ type ClientService interface {
 	CreateScheduledReport(params *CreateScheduledReportParams, opts ...ClientOption) (*CreateScheduledReportOK, error)
 
 	DeleteDashboard(params *DeleteDashboardParams, opts ...ClientOption) (*DeleteDashboardOK, error)
+
+	DeleteEnrollmentTokens(params *DeleteEnrollmentTokensParams, opts ...ClientOption) (*DeleteEnrollmentTokensOK, error)
 
 	DeleteLookupFile(params *DeleteLookupFileParams, opts ...ClientOption) (*DeleteLookupFileOK, error)
 
@@ -112,6 +116,14 @@ type ClientService interface {
 
 	GetDashboardTemplate(params *GetDashboardTemplateParams, opts ...ClientOption) (*GetDashboardTemplateOK, error)
 
+	GetEnrollmentTokenEntities(params *GetEnrollmentTokenEntitiesParams, opts ...ClientOption) (*GetEnrollmentTokenEntitiesOK, error)
+
+	GetEnrollmentTokenIDs(params *GetEnrollmentTokenIDsParams, opts ...ClientOption) (*GetEnrollmentTokenIDsOK, error)
+
+	GetFleetConfigurationEntities(params *GetFleetConfigurationEntitiesParams, opts ...ClientOption) (*GetFleetConfigurationEntitiesOK, error)
+
+	GetFleetConfigurationIDs(params *GetFleetConfigurationIDsParams, opts ...ClientOption) (*GetFleetConfigurationIDsOK, error)
+
 	GetLookupFile(params *GetLookupFileParams, writer io.Writer, opts ...ClientOption) (*GetLookupFileOK, error)
 
 	GetLookupFromPackageV1(params *GetLookupFromPackageV1Params, writer io.Writer, opts ...ClientOption) (*GetLookupFromPackageV1OK, error)
@@ -122,6 +134,8 @@ type ClientService interface {
 
 	// Deprecated: this operation has been deprecated and may be removed in a future release.
 	GetParser(params *GetParserParams, opts ...ClientOption) (*GetParserOK, error)
+
+	GetParserDependencies(params *GetParserDependenciesParams, opts ...ClientOption) (*GetParserDependenciesOK, error)
 
 	GetParserRollbackOptions(params *GetParserRollbackOptionsParams, opts ...ClientOption) (*GetParserRollbackOptionsOK, error)
 
@@ -138,6 +152,10 @@ type ClientService interface {
 	InstallParser(params *InstallParserParams, opts ...ClientOption) (*InstallParserOK, error)
 
 	ListDashboards(params *ListDashboardsParams, opts ...ClientOption) (*ListDashboardsOK, error)
+
+	ListEnrollmentTokens(params *ListEnrollmentTokensParams, opts ...ClientOption) (*ListEnrollmentTokensOK, error)
+
+	ListFleetConfigurations(params *ListFleetConfigurationsParams, opts ...ClientOption) (*ListFleetConfigurationsOK, error)
 
 	ListLookupFiles(params *ListLookupFilesParams, opts ...ClientOption) (*ListLookupFilesOK, error)
 
@@ -158,6 +176,8 @@ type ClientService interface {
 	TestParserFromTemplate(params *TestParserFromTemplateParams, opts ...ClientOption) (*TestParserFromTemplateOK, error)
 
 	UpdateDashboardFromTemplate(params *UpdateDashboardFromTemplateParams, opts ...ClientOption) (*UpdateDashboardFromTemplateOK, error)
+
+	UpdateEnrollmentTokens(params *UpdateEnrollmentTokensParams, opts ...ClientOption) (*UpdateEnrollmentTokensOK, error)
 
 	UpdateLookupFile(params *UpdateLookupFileParams, opts ...ClientOption) (*UpdateLookupFileOK, error)
 
@@ -676,6 +696,50 @@ func (a *Client) CreateDashboardFromTemplate(params *CreateDashboardFromTemplate
 }
 
 /*
+	CreateEnrollmentToken creates enrollment token
+
+	Request body fields:
+
+• name (string, REQUIRED): Token name, must be unique
+• config_id (string, OPTIONAL): Configuration ID to assign
+• expires_at (string, OPTIONAL): Expiration timestamp in RFC 3339 format (UTC)
+*/
+func (a *Client) CreateEnrollmentToken(params *CreateEnrollmentTokenParams, opts ...ClientOption) (*CreateEnrollmentTokenCreated, error) {
+	// TODO: Validate the params before sending
+	if params == nil {
+		params = NewCreateEnrollmentTokenParams()
+	}
+	op := &runtime.ClientOperation{
+		ID:                 "CreateEnrollmentToken",
+		Method:             "POST",
+		PathPattern:        "/ngsiem-fleet-management/entities/enrollment-tokens/v1",
+		ProducesMediaTypes: []string{"application/json"},
+		ConsumesMediaTypes: []string{"application/json"},
+		Schemes:            []string{"http", "https"},
+		Params:             params,
+		Reader:             &CreateEnrollmentTokenReader{formats: a.formats},
+		Context:            params.Context,
+		Client:             params.HTTPClient,
+	}
+	for _, opt := range opts {
+		opt(op)
+	}
+
+	result, err := a.transport.Submit(op)
+	if err != nil {
+		return nil, err
+	}
+	success, ok := result.(*CreateEnrollmentTokenCreated)
+	if ok {
+		return success, nil
+	}
+	// unexpected success response
+	// safeguard: normally, absent a default response, unknown success responses return an error above: so this is a codegen issue
+	msg := fmt.Sprintf("unexpected success response for CreateEnrollmentToken: API contract not enforced by server. Client expected to get an error, but got: %T", result)
+	panic(msg)
+}
+
+/*
 CreateLookupFile creates lookup file in n g s i e m
 */
 func (a *Client) CreateLookupFile(params *CreateLookupFileParams, opts ...ClientOption) (*CreateLookupFileOK, error) {
@@ -978,6 +1042,44 @@ func (a *Client) DeleteDashboard(params *DeleteDashboardParams, opts ...ClientOp
 	// unexpected success response
 	// safeguard: normally, absent a default response, unknown success responses return an error above: so this is a codegen issue
 	msg := fmt.Sprintf("unexpected success response for DeleteDashboard: API contract not enforced by server. Client expected to get an error, but got: %T", result)
+	panic(msg)
+}
+
+/*
+DeleteEnrollmentTokens deletes one or more enrollment tokens by ID
+*/
+func (a *Client) DeleteEnrollmentTokens(params *DeleteEnrollmentTokensParams, opts ...ClientOption) (*DeleteEnrollmentTokensOK, error) {
+	// TODO: Validate the params before sending
+	if params == nil {
+		params = NewDeleteEnrollmentTokensParams()
+	}
+	op := &runtime.ClientOperation{
+		ID:                 "DeleteEnrollmentTokens",
+		Method:             "DELETE",
+		PathPattern:        "/ngsiem-fleet-management/entities/enrollment-tokens/v1",
+		ProducesMediaTypes: []string{"application/json"},
+		ConsumesMediaTypes: []string{"application/json"},
+		Schemes:            []string{"http", "https"},
+		Params:             params,
+		Reader:             &DeleteEnrollmentTokensReader{formats: a.formats},
+		Context:            params.Context,
+		Client:             params.HTTPClient,
+	}
+	for _, opt := range opts {
+		opt(op)
+	}
+
+	result, err := a.transport.Submit(op)
+	if err != nil {
+		return nil, err
+	}
+	success, ok := result.(*DeleteEnrollmentTokensOK)
+	if ok {
+		return success, nil
+	}
+	// unexpected success response
+	// safeguard: normally, absent a default response, unknown success responses return an error above: so this is a codegen issue
+	msg := fmt.Sprintf("unexpected success response for DeleteEnrollmentTokens: API contract not enforced by server. Client expected to get an error, but got: %T", result)
 	panic(msg)
 }
 
@@ -1744,6 +1846,158 @@ func (a *Client) GetDashboardTemplate(params *GetDashboardTemplateParams, opts .
 }
 
 /*
+GetEnrollmentTokenEntities gets enrollment token s by ID entities endpoint
+*/
+func (a *Client) GetEnrollmentTokenEntities(params *GetEnrollmentTokenEntitiesParams, opts ...ClientOption) (*GetEnrollmentTokenEntitiesOK, error) {
+	// TODO: Validate the params before sending
+	if params == nil {
+		params = NewGetEnrollmentTokenEntitiesParams()
+	}
+	op := &runtime.ClientOperation{
+		ID:                 "GetEnrollmentTokenEntities",
+		Method:             "GET",
+		PathPattern:        "/ngsiem-fleet-management/entities/enrollment-tokens/v1",
+		ProducesMediaTypes: []string{"application/json"},
+		ConsumesMediaTypes: []string{"application/json"},
+		Schemes:            []string{"http", "https"},
+		Params:             params,
+		Reader:             &GetEnrollmentTokenEntitiesReader{formats: a.formats},
+		Context:            params.Context,
+		Client:             params.HTTPClient,
+	}
+	for _, opt := range opts {
+		opt(op)
+	}
+
+	result, err := a.transport.Submit(op)
+	if err != nil {
+		return nil, err
+	}
+	success, ok := result.(*GetEnrollmentTokenEntitiesOK)
+	if ok {
+		return success, nil
+	}
+	// unexpected success response
+	// safeguard: normally, absent a default response, unknown success responses return an error above: so this is a codegen issue
+	msg := fmt.Sprintf("unexpected success response for GetEnrollmentTokenEntities: API contract not enforced by server. Client expected to get an error, but got: %T", result)
+	panic(msg)
+}
+
+/*
+GetEnrollmentTokenIDs gets enrollment token i ds only queries endpoint for pagination
+*/
+func (a *Client) GetEnrollmentTokenIDs(params *GetEnrollmentTokenIDsParams, opts ...ClientOption) (*GetEnrollmentTokenIDsOK, error) {
+	// TODO: Validate the params before sending
+	if params == nil {
+		params = NewGetEnrollmentTokenIDsParams()
+	}
+	op := &runtime.ClientOperation{
+		ID:                 "GetEnrollmentTokenIDs",
+		Method:             "GET",
+		PathPattern:        "/ngsiem-fleet-management/queries/enrollment-tokens/v1",
+		ProducesMediaTypes: []string{"application/json"},
+		ConsumesMediaTypes: []string{"application/json"},
+		Schemes:            []string{"http", "https"},
+		Params:             params,
+		Reader:             &GetEnrollmentTokenIDsReader{formats: a.formats},
+		Context:            params.Context,
+		Client:             params.HTTPClient,
+	}
+	for _, opt := range opts {
+		opt(op)
+	}
+
+	result, err := a.transport.Submit(op)
+	if err != nil {
+		return nil, err
+	}
+	success, ok := result.(*GetEnrollmentTokenIDsOK)
+	if ok {
+		return success, nil
+	}
+	// unexpected success response
+	// safeguard: normally, absent a default response, unknown success responses return an error above: so this is a codegen issue
+	msg := fmt.Sprintf("unexpected success response for GetEnrollmentTokenIDs: API contract not enforced by server. Client expected to get an error, but got: %T", result)
+	panic(msg)
+}
+
+/*
+GetFleetConfigurationEntities gets fleet configuration s by ID
+*/
+func (a *Client) GetFleetConfigurationEntities(params *GetFleetConfigurationEntitiesParams, opts ...ClientOption) (*GetFleetConfigurationEntitiesOK, error) {
+	// TODO: Validate the params before sending
+	if params == nil {
+		params = NewGetFleetConfigurationEntitiesParams()
+	}
+	op := &runtime.ClientOperation{
+		ID:                 "GetFleetConfigurationEntities",
+		Method:             "GET",
+		PathPattern:        "/ngsiem-fleet-management/entities/configurations/v1",
+		ProducesMediaTypes: []string{"application/json"},
+		ConsumesMediaTypes: []string{"application/json"},
+		Schemes:            []string{"http", "https"},
+		Params:             params,
+		Reader:             &GetFleetConfigurationEntitiesReader{formats: a.formats},
+		Context:            params.Context,
+		Client:             params.HTTPClient,
+	}
+	for _, opt := range opts {
+		opt(op)
+	}
+
+	result, err := a.transport.Submit(op)
+	if err != nil {
+		return nil, err
+	}
+	success, ok := result.(*GetFleetConfigurationEntitiesOK)
+	if ok {
+		return success, nil
+	}
+	// unexpected success response
+	// safeguard: normally, absent a default response, unknown success responses return an error above: so this is a codegen issue
+	msg := fmt.Sprintf("unexpected success response for GetFleetConfigurationEntities: API contract not enforced by server. Client expected to get an error, but got: %T", result)
+	panic(msg)
+}
+
+/*
+GetFleetConfigurationIDs gets fleet configuration i ds only queries endpoint for pagination
+*/
+func (a *Client) GetFleetConfigurationIDs(params *GetFleetConfigurationIDsParams, opts ...ClientOption) (*GetFleetConfigurationIDsOK, error) {
+	// TODO: Validate the params before sending
+	if params == nil {
+		params = NewGetFleetConfigurationIDsParams()
+	}
+	op := &runtime.ClientOperation{
+		ID:                 "GetFleetConfigurationIDs",
+		Method:             "GET",
+		PathPattern:        "/ngsiem-fleet-management/queries/configurations/v1",
+		ProducesMediaTypes: []string{"application/json"},
+		ConsumesMediaTypes: []string{"application/json"},
+		Schemes:            []string{"http", "https"},
+		Params:             params,
+		Reader:             &GetFleetConfigurationIDsReader{formats: a.formats},
+		Context:            params.Context,
+		Client:             params.HTTPClient,
+	}
+	for _, opt := range opts {
+		opt(op)
+	}
+
+	result, err := a.transport.Submit(op)
+	if err != nil {
+		return nil, err
+	}
+	success, ok := result.(*GetFleetConfigurationIDsOK)
+	if ok {
+		return success, nil
+	}
+	// unexpected success response
+	// safeguard: normally, absent a default response, unknown success responses return an error above: so this is a codegen issue
+	msg := fmt.Sprintf("unexpected success response for GetFleetConfigurationIDs: API contract not enforced by server. Client expected to get an error, but got: %T", result)
+	panic(msg)
+}
+
+/*
 GetLookupFile retrieves lookup file in n g s i e m
 */
 func (a *Client) GetLookupFile(params *GetLookupFileParams, writer io.Writer, opts ...ClientOption) (*GetLookupFileOK, error) {
@@ -1932,6 +2186,44 @@ func (a *Client) GetParser(params *GetParserParams, opts ...ClientOption) (*GetP
 	// unexpected success response
 	// safeguard: normally, absent a default response, unknown success responses return an error above: so this is a codegen issue
 	msg := fmt.Sprintf("unexpected success response for GetParser: API contract not enforced by server. Client expected to get an error, but got: %T", result)
+	panic(msg)
+}
+
+/*
+GetParserDependencies shows which active correlation rules read the fields and tag values of one parser use it as a post change check run it after a parser change to find the rules that the change can break the caller m u s t give exactly one of the query parameters ids and name an unmatched field means not observed in the time window not the parser does not emit it the analysis can take up to 60 seconds
+*/
+func (a *Client) GetParserDependencies(params *GetParserDependenciesParams, opts ...ClientOption) (*GetParserDependenciesOK, error) {
+	// TODO: Validate the params before sending
+	if params == nil {
+		params = NewGetParserDependenciesParams()
+	}
+	op := &runtime.ClientOperation{
+		ID:                 "GetParserDependencies",
+		Method:             "GET",
+		PathPattern:        "/ngsiem-content/combined/parsers-dependencies/v1",
+		ProducesMediaTypes: []string{"application/json"},
+		ConsumesMediaTypes: []string{"application/json"},
+		Schemes:            []string{"http", "https"},
+		Params:             params,
+		Reader:             &GetParserDependenciesReader{formats: a.formats},
+		Context:            params.Context,
+		Client:             params.HTTPClient,
+	}
+	for _, opt := range opts {
+		opt(op)
+	}
+
+	result, err := a.transport.Submit(op)
+	if err != nil {
+		return nil, err
+	}
+	success, ok := result.(*GetParserDependenciesOK)
+	if ok {
+		return success, nil
+	}
+	// unexpected success response
+	// safeguard: normally, absent a default response, unknown success responses return an error above: so this is a codegen issue
+	msg := fmt.Sprintf("unexpected success response for GetParserDependencies: API contract not enforced by server. Client expected to get an error, but got: %T", result)
 	panic(msg)
 }
 
@@ -2236,6 +2528,82 @@ func (a *Client) ListDashboards(params *ListDashboardsParams, opts ...ClientOpti
 	// unexpected success response
 	// safeguard: normally, absent a default response, unknown success responses return an error above: so this is a codegen issue
 	msg := fmt.Sprintf("unexpected success response for ListDashboards: API contract not enforced by server. Client expected to get an error, but got: %T", result)
+	panic(msg)
+}
+
+/*
+ListEnrollmentTokens lists enrollment tokens with offset limit pagination
+*/
+func (a *Client) ListEnrollmentTokens(params *ListEnrollmentTokensParams, opts ...ClientOption) (*ListEnrollmentTokensOK, error) {
+	// TODO: Validate the params before sending
+	if params == nil {
+		params = NewListEnrollmentTokensParams()
+	}
+	op := &runtime.ClientOperation{
+		ID:                 "ListEnrollmentTokens",
+		Method:             "GET",
+		PathPattern:        "/ngsiem-fleet-management/combined/enrollment-tokens/v1",
+		ProducesMediaTypes: []string{"application/json"},
+		ConsumesMediaTypes: []string{"application/json"},
+		Schemes:            []string{"http", "https"},
+		Params:             params,
+		Reader:             &ListEnrollmentTokensReader{formats: a.formats},
+		Context:            params.Context,
+		Client:             params.HTTPClient,
+	}
+	for _, opt := range opts {
+		opt(op)
+	}
+
+	result, err := a.transport.Submit(op)
+	if err != nil {
+		return nil, err
+	}
+	success, ok := result.(*ListEnrollmentTokensOK)
+	if ok {
+		return success, nil
+	}
+	// unexpected success response
+	// safeguard: normally, absent a default response, unknown success responses return an error above: so this is a codegen issue
+	msg := fmt.Sprintf("unexpected success response for ListEnrollmentTokens: API contract not enforced by server. Client expected to get an error, but got: %T", result)
+	panic(msg)
+}
+
+/*
+ListFleetConfigurations lists fleet configurations with offset limit pagination
+*/
+func (a *Client) ListFleetConfigurations(params *ListFleetConfigurationsParams, opts ...ClientOption) (*ListFleetConfigurationsOK, error) {
+	// TODO: Validate the params before sending
+	if params == nil {
+		params = NewListFleetConfigurationsParams()
+	}
+	op := &runtime.ClientOperation{
+		ID:                 "ListFleetConfigurations",
+		Method:             "GET",
+		PathPattern:        "/ngsiem-fleet-management/combined/configurations/v1",
+		ProducesMediaTypes: []string{"application/json"},
+		ConsumesMediaTypes: []string{"application/json"},
+		Schemes:            []string{"http", "https"},
+		Params:             params,
+		Reader:             &ListFleetConfigurationsReader{formats: a.formats},
+		Context:            params.Context,
+		Client:             params.HTTPClient,
+	}
+	for _, opt := range opts {
+		opt(op)
+	}
+
+	result, err := a.transport.Submit(op)
+	if err != nil {
+		return nil, err
+	}
+	success, ok := result.(*ListFleetConfigurationsOK)
+	if ok {
+		return success, nil
+	}
+	// unexpected success response
+	// safeguard: normally, absent a default response, unknown success responses return an error above: so this is a codegen issue
+	msg := fmt.Sprintf("unexpected success response for ListFleetConfigurations: API contract not enforced by server. Client expected to get an error, but got: %T", result)
 	panic(msg)
 }
 
@@ -2616,6 +2984,48 @@ func (a *Client) UpdateDashboardFromTemplate(params *UpdateDashboardFromTemplate
 	// unexpected success response
 	// safeguard: normally, absent a default response, unknown success responses return an error above: so this is a codegen issue
 	msg := fmt.Sprintf("unexpected success response for UpdateDashboardFromTemplate: API contract not enforced by server. Client expected to get an error, but got: %T", result)
+	panic(msg)
+}
+
+/*
+	UpdateEnrollmentTokens updates the configuration assignment of one or more enrollment tokens by ID
+
+	Request body fields:
+
+• config_id (string, OPTIONAL): Configuration ID to assign. Omit field or set to null to unassign current configuration
+*/
+func (a *Client) UpdateEnrollmentTokens(params *UpdateEnrollmentTokensParams, opts ...ClientOption) (*UpdateEnrollmentTokensOK, error) {
+	// TODO: Validate the params before sending
+	if params == nil {
+		params = NewUpdateEnrollmentTokensParams()
+	}
+	op := &runtime.ClientOperation{
+		ID:                 "UpdateEnrollmentTokens",
+		Method:             "PATCH",
+		PathPattern:        "/ngsiem-fleet-management/entities/enrollment-tokens/v1",
+		ProducesMediaTypes: []string{"application/json"},
+		ConsumesMediaTypes: []string{"application/json"},
+		Schemes:            []string{"http", "https"},
+		Params:             params,
+		Reader:             &UpdateEnrollmentTokensReader{formats: a.formats},
+		Context:            params.Context,
+		Client:             params.HTTPClient,
+	}
+	for _, opt := range opts {
+		opt(op)
+	}
+
+	result, err := a.transport.Submit(op)
+	if err != nil {
+		return nil, err
+	}
+	success, ok := result.(*UpdateEnrollmentTokensOK)
+	if ok {
+		return success, nil
+	}
+	// unexpected success response
+	// safeguard: normally, absent a default response, unknown success responses return an error above: so this is a codegen issue
+	msg := fmt.Sprintf("unexpected success response for UpdateEnrollmentTokens: API contract not enforced by server. Client expected to get an error, but got: %T", result)
 	panic(msg)
 }
 

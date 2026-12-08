@@ -36,6 +36,9 @@ type APIAgentInvocationResponseResource struct {
 	// id
 	ID string `json:"id,omitempty"`
 
+	// project id
+	ProjectID string `json:"project_id,omitempty"`
+
 	// status
 	Status string `json:"status,omitempty"`
 

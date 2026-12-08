@@ -74,6 +74,12 @@ type WorkflowDefinitionsExportParams struct {
 	*/
 	IncludeMocks *bool
 
+	/* IncludeSharingOptions.
+
+	   when enabled, includes the workflow's sharing options (invoker_bindings and exposed_as_activity) in the exported YAML, so that importing it shares the new workflow the same way. Only on-demand workflows have sharing options; exposed_as_activity is omitted if it was never set.
+	*/
+	IncludeSharingOptions *bool
+
 	/* Sanitize.
 
 	   whether or not to sanitize PII from workflow before it's exported
@@ -108,12 +114,15 @@ func (o *WorkflowDefinitionsExportParams) SetDefaults() {
 	var (
 		includeMocksDefault = bool(false)
 
+		includeSharingOptionsDefault = bool(false)
+
 		sanitizeDefault = bool(true)
 	)
 
 	val := WorkflowDefinitionsExportParams{
-		IncludeMocks: &includeMocksDefault,
-		Sanitize:     &sanitizeDefault,
+		IncludeMocks:          &includeMocksDefault,
+		IncludeSharingOptions: &includeSharingOptionsDefault,
+		Sanitize:              &sanitizeDefault,
 	}
 
 	val.timeout = o.timeout
@@ -177,6 +186,17 @@ func (o *WorkflowDefinitionsExportParams) SetIncludeMocks(includeMocks *bool) {
 	o.IncludeMocks = includeMocks
 }
 
+// WithIncludeSharingOptions adds the includeSharingOptions to the workflow definitions export params
+func (o *WorkflowDefinitionsExportParams) WithIncludeSharingOptions(includeSharingOptions *bool) *WorkflowDefinitionsExportParams {
+	o.SetIncludeSharingOptions(includeSharingOptions)
+	return o
+}
+
+// SetIncludeSharingOptions adds the includeSharingOptions to the workflow definitions export params
+func (o *WorkflowDefinitionsExportParams) SetIncludeSharingOptions(includeSharingOptions *bool) {
+	o.IncludeSharingOptions = includeSharingOptions
+}
+
 // WithSanitize adds the sanitize to the workflow definitions export params
 func (o *WorkflowDefinitionsExportParams) WithSanitize(sanitize *bool) *WorkflowDefinitionsExportParams {
 	o.SetSanitize(sanitize)
@@ -229,6 +249,23 @@ func (o *WorkflowDefinitionsExportParams) WriteToRequest(r runtime.ClientRequest
 		if qIncludeMocks != "" {
 
 			if err := r.SetQueryParam("include_mocks", qIncludeMocks); err != nil {
+				return err
+			}
+		}
+	}
+
+	if o.IncludeSharingOptions != nil {
+
+		// query param include_sharing_options
+		var qrIncludeSharingOptions bool
+
+		if o.IncludeSharingOptions != nil {
+			qrIncludeSharingOptions = *o.IncludeSharingOptions
+		}
+		qIncludeSharingOptions := swag.FormatBool(qrIncludeSharingOptions)
+		if qIncludeSharingOptions != "" {
+
+			if err := r.SetQueryParam("include_sharing_options", qIncludeSharingOptions); err != nil {
 				return err
 			}
 		}

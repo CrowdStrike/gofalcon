@@ -37,6 +37,12 @@ func (o *RefreshActiveStreamSessionReader) ReadResponse(response runtime.ClientR
 			return nil, err
 		}
 		return nil, result
+	case 401:
+		result := NewRefreshActiveStreamSessionUnauthorized()
+		if err := result.readResponse(response, consumer, o.formats); err != nil {
+			return nil, err
+		}
+		return nil, result
 	case 403:
 		result := NewRefreshActiveStreamSessionForbidden()
 		if err := result.readResponse(response, consumer, o.formats); err != nil {
@@ -240,6 +246,116 @@ func (o *RefreshActiveStreamSessionBadRequest) GetPayload() *models.MsaReplyMeta
 }
 
 func (o *RefreshActiveStreamSessionBadRequest) readResponse(response runtime.ClientResponse, consumer runtime.Consumer, formats strfmt.Registry) error {
+
+	// hydrates response header X-CS-TRACEID
+	hdrXCSTRACEID := response.GetHeader("X-CS-TRACEID")
+
+	if hdrXCSTRACEID != "" {
+		o.XCSTRACEID = hdrXCSTRACEID
+	}
+
+	// hydrates response header X-RateLimit-Limit
+	hdrXRateLimitLimit := response.GetHeader("X-RateLimit-Limit")
+
+	if hdrXRateLimitLimit != "" {
+		valxRateLimitLimit, err := swag.ConvertInt64(hdrXRateLimitLimit)
+		if err != nil {
+			return errors.InvalidType("X-RateLimit-Limit", "header", "int64", hdrXRateLimitLimit)
+		}
+		o.XRateLimitLimit = valxRateLimitLimit
+	}
+
+	// hydrates response header X-RateLimit-Remaining
+	hdrXRateLimitRemaining := response.GetHeader("X-RateLimit-Remaining")
+
+	if hdrXRateLimitRemaining != "" {
+		valxRateLimitRemaining, err := swag.ConvertInt64(hdrXRateLimitRemaining)
+		if err != nil {
+			return errors.InvalidType("X-RateLimit-Remaining", "header", "int64", hdrXRateLimitRemaining)
+		}
+		o.XRateLimitRemaining = valxRateLimitRemaining
+	}
+
+	o.Payload = new(models.MsaReplyMetaOnly)
+
+	// response payload
+	if err := consumer.Consume(response.Body(), o.Payload); err != nil && err != io.EOF {
+		return err
+	}
+
+	return nil
+}
+
+// NewRefreshActiveStreamSessionUnauthorized creates a RefreshActiveStreamSessionUnauthorized with default headers values
+func NewRefreshActiveStreamSessionUnauthorized() *RefreshActiveStreamSessionUnauthorized {
+	return &RefreshActiveStreamSessionUnauthorized{}
+}
+
+/*
+RefreshActiveStreamSessionUnauthorized describes a response with status code 401, with default header values.
+
+Unauthorized
+*/
+type RefreshActiveStreamSessionUnauthorized struct {
+
+	/* Trace-ID: submit to support if resolving an issue
+	 */
+	XCSTRACEID string
+
+	/* Request limit per minute.
+	 */
+	XRateLimitLimit int64
+
+	/* The number of requests remaining for the sliding one minute window.
+	 */
+	XRateLimitRemaining int64
+
+	Payload *models.MsaReplyMetaOnly
+}
+
+// IsSuccess returns true when this refresh active stream session unauthorized response has a 2xx status code
+func (o *RefreshActiveStreamSessionUnauthorized) IsSuccess() bool {
+	return false
+}
+
+// IsRedirect returns true when this refresh active stream session unauthorized response has a 3xx status code
+func (o *RefreshActiveStreamSessionUnauthorized) IsRedirect() bool {
+	return false
+}
+
+// IsClientError returns true when this refresh active stream session unauthorized response has a 4xx status code
+func (o *RefreshActiveStreamSessionUnauthorized) IsClientError() bool {
+	return true
+}
+
+// IsServerError returns true when this refresh active stream session unauthorized response has a 5xx status code
+func (o *RefreshActiveStreamSessionUnauthorized) IsServerError() bool {
+	return false
+}
+
+// IsCode returns true when this refresh active stream session unauthorized response a status code equal to that given
+func (o *RefreshActiveStreamSessionUnauthorized) IsCode(code int) bool {
+	return code == 401
+}
+
+// Code gets the status code for the refresh active stream session unauthorized response
+func (o *RefreshActiveStreamSessionUnauthorized) Code() int {
+	return 401
+}
+
+func (o *RefreshActiveStreamSessionUnauthorized) Error() string {
+	return fmt.Sprintf("[POST /sensors/entities/datafeed-actions/v1/{partition}][%d] refreshActiveStreamSessionUnauthorized  %+v", 401, o.Payload)
+}
+
+func (o *RefreshActiveStreamSessionUnauthorized) String() string {
+	return fmt.Sprintf("[POST /sensors/entities/datafeed-actions/v1/{partition}][%d] refreshActiveStreamSessionUnauthorized  %+v", 401, o.Payload)
+}
+
+func (o *RefreshActiveStreamSessionUnauthorized) GetPayload() *models.MsaReplyMetaOnly {
+	return o.Payload
+}
+
+func (o *RefreshActiveStreamSessionUnauthorized) readResponse(response runtime.ClientResponse, consumer runtime.Consumer, formats strfmt.Registry) error {
 
 	// hydrates response header X-CS-TRACEID
 	hdrXCSTRACEID := response.GetHeader("X-CS-TRACEID")

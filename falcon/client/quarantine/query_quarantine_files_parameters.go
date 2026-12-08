@@ -82,7 +82,7 @@ type QueryQuarantineFilesParams struct {
 
 	/* Q.
 
-	   Match phrase_prefix query criteria; included fields: _all (all filter string fields), sha256, state, paths.path, paths.state, hostname, username, date_updated, date_created.
+	   Full-text match query criteria; matches any word against all string fields (such as sha256, state, paths.path, paths.state, hostname, username). Date fields are not included.
 	*/
 	Q *string
 

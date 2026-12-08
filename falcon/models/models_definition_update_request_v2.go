@@ -30,12 +30,21 @@ type ModelsDefinitionUpdateRequestV2 struct {
 	// Required: true
 	Enabled *bool `json:"enabled"`
 
+	// Indicates whether an on-demand workflow is exposed as an activity, so that other workflows can use it as an action. Omitting this field leaves it unset, which exposes an on-demand workflow; send false to keep it unexposed. Ignored for workflows whose trigger is not on-demand, and sending true for one is rejected. On update, omitting it resets the value, so resend false to keep a workflow unexposed.
+	ExposedAsActivity bool `json:"exposed_as_activity,omitempty"`
+
 	// Child CID selection parameters for flight control aware workflows
 	FlightControl *DefinitionsFlightControlRequest `json:"flight_control,omitempty"`
 
 	// Used to identify documents across versions
 	// Required: true
 	ID *string `json:"id"`
+
+	// Invoker bindings for this workflow, keyed by invoker ID, e.g. agent_tool to expose the workflow as an Agentworks tool. On create, omitting this field creates the workflow with no bindings. On update, omitting it or sending an empty object removes any existing bindings.
+	InvokerBindings ClientInvokerBindings `json:"invoker_bindings,omitempty"`
+
+	// optional ProjectId of the workflow, as in the v1 API. A workflow with a ProjectId (created in Kestrel) is validated against v2 input schemas.
+	ProjectID string `json:"project_id,omitempty"`
 }
 
 // Validate validates this models definition update request v2
@@ -55,6 +64,10 @@ func (m *ModelsDefinitionUpdateRequestV2) Validate(formats strfmt.Registry) erro
 	}
 
 	if err := m.validateID(formats); err != nil {
+		res = append(res, err)
+	}
+
+	if err := m.validateInvokerBindings(formats); err != nil {
 		res = append(res, err)
 	}
 
@@ -121,6 +134,25 @@ func (m *ModelsDefinitionUpdateRequestV2) validateID(formats strfmt.Registry) er
 	return nil
 }
 
+func (m *ModelsDefinitionUpdateRequestV2) validateInvokerBindings(formats strfmt.Registry) error {
+	if swag.IsZero(m.InvokerBindings) { // not required
+		return nil
+	}
+
+	if m.InvokerBindings != nil {
+		if err := m.InvokerBindings.Validate(formats); err != nil {
+			if ve, ok := err.(*errors.Validation); ok {
+				return ve.ValidateName("invoker_bindings")
+			} else if ce, ok := err.(*errors.CompositeError); ok {
+				return ce.ValidateName("invoker_bindings")
+			}
+			return err
+		}
+	}
+
+	return nil
+}
+
 // ContextValidate validate this models definition update request v2 based on the context it is used
 func (m *ModelsDefinitionUpdateRequestV2) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
 	var res []error
@@ -130,6 +162,10 @@ func (m *ModelsDefinitionUpdateRequestV2) ContextValidate(ctx context.Context, f
 	}
 
 	if err := m.contextValidateFlightControl(ctx, formats); err != nil {
+		res = append(res, err)
+	}
+
+	if err := m.contextValidateInvokerBindings(ctx, formats); err != nil {
 		res = append(res, err)
 	}
 
@@ -172,6 +208,24 @@ func (m *ModelsDefinitionUpdateRequestV2) contextValidateFlightControl(ctx conte
 			}
 			return err
 		}
+	}
+
+	return nil
+}
+
+func (m *ModelsDefinitionUpdateRequestV2) contextValidateInvokerBindings(ctx context.Context, formats strfmt.Registry) error {
+
+	if swag.IsZero(m.InvokerBindings) { // not required
+		return nil
+	}
+
+	if err := m.InvokerBindings.ContextValidate(ctx, formats); err != nil {
+		if ve, ok := err.(*errors.Validation); ok {
+			return ve.ValidateName("invoker_bindings")
+		} else if ce, ok := err.(*errors.CompositeError); ok {
+			return ce.ValidateName("invoker_bindings")
+		}
+		return err
 	}
 
 	return nil

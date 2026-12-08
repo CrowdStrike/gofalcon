@@ -86,8 +86,6 @@ type ClientService interface {
 
 	QueryModelNamesV1(params *QueryModelNamesV1Params, opts ...ClientOption) (*QueryModelNamesV1OK, error)
 
-	QueryPromptsV1(params *QueryPromptsV1Params, opts ...ClientOption) (*QueryPromptsV1OK, error)
-
 	QuerySkillUsageV1(params *QuerySkillUsageV1Params, opts ...ClientOption) (*QuerySkillUsageV1OK, error)
 
 	QuerySkillsV1(params *QuerySkillsV1Params, opts ...ClientOption) (*QuerySkillsV1OK, error)
@@ -1160,44 +1158,6 @@ func (a *Client) QueryModelNamesV1(params *QueryModelNamesV1Params, opts ...Clie
 	// unexpected success response
 	// safeguard: normally, absent a default response, unknown success responses return an error above: so this is a codegen issue
 	msg := fmt.Sprintf("unexpected success response for queryModelNamesV1: API contract not enforced by server. Client expected to get an error, but got: %T", result)
-	panic(msg)
-}
-
-/*
-QueryPromptsV1 lists a i prompt records
-*/
-func (a *Client) QueryPromptsV1(params *QueryPromptsV1Params, opts ...ClientOption) (*QueryPromptsV1OK, error) {
-	// TODO: Validate the params before sending
-	if params == nil {
-		params = NewQueryPromptsV1Params()
-	}
-	op := &runtime.ClientOperation{
-		ID:                 "queryPromptsV1",
-		Method:             "GET",
-		PathPattern:        "/aidr/queries/prompts/v1",
-		ProducesMediaTypes: []string{"application/json"},
-		ConsumesMediaTypes: []string{"application/json"},
-		Schemes:            []string{"http", "https"},
-		Params:             params,
-		Reader:             &QueryPromptsV1Reader{formats: a.formats},
-		Context:            params.Context,
-		Client:             params.HTTPClient,
-	}
-	for _, opt := range opts {
-		opt(op)
-	}
-
-	result, err := a.transport.Submit(op)
-	if err != nil {
-		return nil, err
-	}
-	success, ok := result.(*QueryPromptsV1OK)
-	if ok {
-		return success, nil
-	}
-	// unexpected success response
-	// safeguard: normally, absent a default response, unknown success responses return an error above: so this is a codegen issue
-	msg := fmt.Sprintf("unexpected success response for queryPromptsV1: API contract not enforced by server. Client expected to get an error, but got: %T", result)
 	panic(msg)
 }
 

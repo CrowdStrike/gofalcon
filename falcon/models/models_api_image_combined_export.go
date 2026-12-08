@@ -84,6 +84,10 @@ type ModelsAPIImageCombinedExport struct {
 	// groups
 	Groups []string `json:"groups"`
 
+	// has cisa kev
+	// Required: true
+	HasCisaKev *bool `json:"has_cisa_kev"`
+
 	// image build date
 	ImageBuildDate string `json:"image_build_date,omitempty"`
 
@@ -196,6 +200,10 @@ func (m *ModelsAPIImageCombinedExport) Validate(formats strfmt.Registry) error {
 	}
 
 	if err := m.validateFirstSeen(formats); err != nil {
+		res = append(res, err)
+	}
+
+	if err := m.validateHasCisaKev(formats); err != nil {
 		res = append(res, err)
 	}
 
@@ -375,6 +383,15 @@ func (m *ModelsAPIImageCombinedExport) validateDetectionType(formats strfmt.Regi
 func (m *ModelsAPIImageCombinedExport) validateFirstSeen(formats strfmt.Registry) error {
 
 	if err := validate.Required("first_seen", "body", m.FirstSeen); err != nil {
+		return err
+	}
+
+	return nil
+}
+
+func (m *ModelsAPIImageCombinedExport) validateHasCisaKev(formats strfmt.Registry) error {
+
+	if err := validate.Required("has_cisa_kev", "body", m.HasCisaKev); err != nil {
 		return err
 	}
 

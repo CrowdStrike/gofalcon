@@ -20,11 +20,11 @@ import (
 // swagger:model AgentSort
 type AgentSort struct {
 
-	// Select field for sorting results.
+	// The agent field to sort by.
 	// Enum: [status username application_name application_version hostname os_name platform last_seen first_seen id deployment_method artifact_type idp_login_email]
 	Field string `json:"field,omitempty"`
 
-	// Select sorting order.
+	// The sort direction: ASC for ascending, DESC for descending.
 	// Enum: [ASC DESC]
 	Order string `json:"order,omitempty"`
 }

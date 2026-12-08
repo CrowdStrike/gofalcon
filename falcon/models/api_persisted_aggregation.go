@@ -52,6 +52,10 @@ type APIPersistedAggregation struct {
 	// Required: true
 	QueryString *string `json:"query_string"`
 
+	// Whether PA is rollupable for future rollup functionality
+	// Required: true
+	Rollupable *bool `json:"rollupable"`
+
 	// Schedule configuration
 	// Required: true
 	Schedule *APIPersistedAggregationSchedule `json:"schedule"`
@@ -93,6 +97,10 @@ func (m *APIPersistedAggregation) Validate(formats strfmt.Registry) error {
 	}
 
 	if err := m.validateQueryString(formats); err != nil {
+		res = append(res, err)
+	}
+
+	if err := m.validateRollupable(formats); err != nil {
 		res = append(res, err)
 	}
 
@@ -161,6 +169,15 @@ func (m *APIPersistedAggregation) validateQueryOwnershipType(formats strfmt.Regi
 func (m *APIPersistedAggregation) validateQueryString(formats strfmt.Registry) error {
 
 	if err := validate.Required("query_string", "body", m.QueryString); err != nil {
+		return err
+	}
+
+	return nil
+}
+
+func (m *APIPersistedAggregation) validateRollupable(formats strfmt.Registry) error {
+
+	if err := validate.Required("rollupable", "body", m.Rollupable); err != nil {
 		return err
 	}
 

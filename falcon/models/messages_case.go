@@ -51,6 +51,9 @@ type MessagesCase struct {
 	// Required: true
 	Detections []*MessagesDetection `json:"detections"`
 
+	// due date
+	DueDate string `json:"due_date,omitempty"`
+
 	// hosts
 	// Required: true
 	Hosts []string `json:"hosts"`

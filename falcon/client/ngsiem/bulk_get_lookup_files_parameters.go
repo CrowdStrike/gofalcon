@@ -202,8 +202,8 @@ func (o *BulkGetLookupFilesParams) bindParamFilename(formats strfmt.Registry) []
 		filenameIC = append(filenameIC, filenameIIV)
 	}
 
-	// items.CollectionFormat: "csv"
-	filenameIS := swag.JoinByFormat(filenameIC, "csv")
+	// items.CollectionFormat: "multi"
+	filenameIS := swag.JoinByFormat(filenameIC, "multi")
 
 	return filenameIS
 }

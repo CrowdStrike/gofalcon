@@ -20,7 +20,7 @@ import (
 type SensitiveDataProfileResource struct {
 
 	// related rules
-	RelatedRules []*Rule `json:"related_rules"`
+	RelatedRules []*SensitiveDataProfileLinkedRule `json:"related_rules"`
 
 	// sensitive data profile
 	SensitiveDataProfile *SensitiveDataProfileRecord `json:"sensitive_data_profile,omitempty"`

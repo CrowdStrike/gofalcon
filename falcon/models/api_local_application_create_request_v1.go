@@ -19,6 +19,9 @@ import (
 // swagger:model api.LocalApplicationCreateRequestV1
 type APILocalApplicationCreateRequestV1 struct {
 
+	// allow child cid to override
+	AllowChildCidToOverride *bool `json:"allow_child_cid_to_override,omitempty"`
+
 	// apply rules for children processes
 	// Required: true
 	ApplyRulesForChildrenProcesses *bool `json:"apply_rules_for_children_processes"`

@@ -68,6 +68,12 @@ type QueriesEvalDatasetEntriesV1Params struct {
 	*/
 	Filter *string
 
+	/* IncludeDeleted.
+
+	   Include deleted dataset entries in the result. Defaults to false.
+	*/
+	IncludeDeleted *bool
+
 	/* Limit.
 
 	   Number of IDs to return. Offset + limit should NOT be above 10K.
@@ -112,11 +118,14 @@ func (o *QueriesEvalDatasetEntriesV1Params) WithDefaults() *QueriesEvalDatasetEn
 // All values with no default are reset to their zero value.
 func (o *QueriesEvalDatasetEntriesV1Params) SetDefaults() {
 	var (
+		includeDeletedDefault = bool(false)
+
 		limitDefault = int64(30)
 	)
 
 	val := QueriesEvalDatasetEntriesV1Params{
-		Limit: &limitDefault,
+		IncludeDeleted: &includeDeletedDefault,
+		Limit:          &limitDefault,
 	}
 
 	val.timeout = o.timeout
@@ -167,6 +176,17 @@ func (o *QueriesEvalDatasetEntriesV1Params) WithFilter(filter *string) *QueriesE
 // SetFilter adds the filter to the queries eval dataset entries v1 params
 func (o *QueriesEvalDatasetEntriesV1Params) SetFilter(filter *string) {
 	o.Filter = filter
+}
+
+// WithIncludeDeleted adds the includeDeleted to the queries eval dataset entries v1 params
+func (o *QueriesEvalDatasetEntriesV1Params) WithIncludeDeleted(includeDeleted *bool) *QueriesEvalDatasetEntriesV1Params {
+	o.SetIncludeDeleted(includeDeleted)
+	return o
+}
+
+// SetIncludeDeleted adds the includeDeleted to the queries eval dataset entries v1 params
+func (o *QueriesEvalDatasetEntriesV1Params) SetIncludeDeleted(includeDeleted *bool) {
+	o.IncludeDeleted = includeDeleted
 }
 
 // WithLimit adds the limit to the queries eval dataset entries v1 params
@@ -233,6 +253,23 @@ func (o *QueriesEvalDatasetEntriesV1Params) WriteToRequest(r runtime.ClientReque
 		if qFilter != "" {
 
 			if err := r.SetQueryParam("filter", qFilter); err != nil {
+				return err
+			}
+		}
+	}
+
+	if o.IncludeDeleted != nil {
+
+		// query param include_deleted
+		var qrIncludeDeleted bool
+
+		if o.IncludeDeleted != nil {
+			qrIncludeDeleted = *o.IncludeDeleted
+		}
+		qIncludeDeleted := swag.FormatBool(qrIncludeDeleted)
+		if qIncludeDeleted != "" {
+
+			if err := r.SetQueryParam("include_deleted", qIncludeDeleted); err != nil {
 				return err
 			}
 		}

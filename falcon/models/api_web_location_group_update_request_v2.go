@@ -18,10 +18,10 @@ import (
 type APIWebLocationGroupUpdateRequestV2 struct {
 
 	// description
-	Description string `json:"description,omitempty"`
+	Description *string `json:"description,omitempty"`
 
 	// name
-	Name string `json:"name,omitempty"`
+	Name *string `json:"name,omitempty"`
 
 	// web location ids
 	WebLocationIds []string `json:"web_location_ids"`

@@ -64,7 +64,7 @@ type EntitiesSessionActivityV1Params struct {
 
 	/* Ids.
 
-	   One or more session IDs (repeatable). Accepts either the `AgenticSessionId` from GET /aidr/queries/executions/v1 (resolved to a graph vertex automatically) or a ThreatGraph vertex key aisess:{aid}:{session_id} (aid = the session's `aid`; the sess- prefix is stripped).
+	   One or more session IDs: repeat the parameter (ids=a&ids=b), values are not comma-split. Accepts either the `AgenticSessionId` from GET /aidr/queries/executions/v1 (resolved to a graph vertex automatically) or a ThreatGraph vertex key aisess:{aid}:{session_id} (aid = the session's `aid`; the sess- prefix is stripped). Unknown IDs are omitted from the result.
 	*/
 	Ids []string
 

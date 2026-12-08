@@ -408,7 +408,7 @@ func (a *Client) DismissAffectedEntityV3(params *DismissAffectedEntityV3Params, 
 /*
 DismissSecurityCheckV3 ps o s t dismiss security check by ID
 
-Perform dismiss to a security check
+Dismiss a security check in any status (Failed, Passed or already Dismissed), as the console's Dismiss does. Dismissing an already-dismissed check replaces its reason and snooze duration
 */
 func (a *Client) DismissSecurityCheckV3(params *DismissSecurityCheckV3Params, opts ...ClientOption) (*DismissSecurityCheckV3OK, error) {
 	// TODO: Validate the params before sending

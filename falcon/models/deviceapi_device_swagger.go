@@ -109,6 +109,9 @@ type DeviceapiDeviceSwagger struct {
 	// first seen
 	FirstSeen string `json:"first_seen,omitempty"`
 
+	// fqdn
+	Fqdn string `json:"fqdn,omitempty"`
+
 	// group hash
 	GroupHash string `json:"group_hash,omitempty"`
 

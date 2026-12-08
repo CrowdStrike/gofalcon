@@ -38,6 +38,9 @@ type NvaapiGlobalConfig struct {
 	// Managed host group containing all the individual assets assigned as scanners
 	ManagedHostGroup *NvaapiManagedHostGroup `json:"managed_host_group,omitempty"`
 
+	// Managed host group containing only trusted scanner AIDs for remote collect scan policy
+	ManagedTrustedScannerHostGroup *NvaapiManagedHostGroup `json:"managed_trusted_scanner_host_group,omitempty"`
+
 	// Maximum scan tasks to run in parallel
 	// Required: true
 	MaxConcurrentTasks *int32 `json:"max_concurrent_tasks"`
@@ -83,6 +86,10 @@ func (m *NvaapiGlobalConfig) Validate(formats strfmt.Registry) error {
 	}
 
 	if err := m.validateManagedHostGroup(formats); err != nil {
+		res = append(res, err)
+	}
+
+	if err := m.validateManagedTrustedScannerHostGroup(formats); err != nil {
 		res = append(res, err)
 	}
 
@@ -165,6 +172,25 @@ func (m *NvaapiGlobalConfig) validateManagedHostGroup(formats strfmt.Registry) e
 				return ve.ValidateName("managed_host_group")
 			} else if ce, ok := err.(*errors.CompositeError); ok {
 				return ce.ValidateName("managed_host_group")
+			}
+			return err
+		}
+	}
+
+	return nil
+}
+
+func (m *NvaapiGlobalConfig) validateManagedTrustedScannerHostGroup(formats strfmt.Registry) error {
+	if swag.IsZero(m.ManagedTrustedScannerHostGroup) { // not required
+		return nil
+	}
+
+	if m.ManagedTrustedScannerHostGroup != nil {
+		if err := m.ManagedTrustedScannerHostGroup.Validate(formats); err != nil {
+			if ve, ok := err.(*errors.Validation); ok {
+				return ve.ValidateName("managed_trusted_scanner_host_group")
+			} else if ce, ok := err.(*errors.CompositeError); ok {
+				return ce.ValidateName("managed_trusted_scanner_host_group")
 			}
 			return err
 		}
@@ -266,6 +292,10 @@ func (m *NvaapiGlobalConfig) ContextValidate(ctx context.Context, formats strfmt
 		res = append(res, err)
 	}
 
+	if err := m.contextValidateManagedTrustedScannerHostGroup(ctx, formats); err != nil {
+		res = append(res, err)
+	}
+
 	if err := m.contextValidateScanExclusion(ctx, formats); err != nil {
 		res = append(res, err)
 	}
@@ -318,6 +348,27 @@ func (m *NvaapiGlobalConfig) contextValidateManagedHostGroup(ctx context.Context
 				return ve.ValidateName("managed_host_group")
 			} else if ce, ok := err.(*errors.CompositeError); ok {
 				return ce.ValidateName("managed_host_group")
+			}
+			return err
+		}
+	}
+
+	return nil
+}
+
+func (m *NvaapiGlobalConfig) contextValidateManagedTrustedScannerHostGroup(ctx context.Context, formats strfmt.Registry) error {
+
+	if m.ManagedTrustedScannerHostGroup != nil {
+
+		if swag.IsZero(m.ManagedTrustedScannerHostGroup) { // not required
+			return nil
+		}
+
+		if err := m.ManagedTrustedScannerHostGroup.ContextValidate(ctx, formats); err != nil {
+			if ve, ok := err.(*errors.Validation); ok {
+				return ve.ValidateName("managed_trusted_scanner_host_group")
+			} else if ce, ok := err.(*errors.CompositeError); ok {
+				return ce.ValidateName("managed_trusted_scanner_host_group")
 			}
 			return err
 		}

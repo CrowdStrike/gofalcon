@@ -17,25 +17,25 @@ import (
 // swagger:model RuleQuery
 type RuleQuery struct {
 
-	// Advanced filter rules by field.
+	// Advanced filter terms for the search.
 	AdvancedFilter interface{} `json:"advanced_filter,omitempty"`
 
-	// Exclude specific rule IDs.
+	// Rule IDs to leave out of the results.
 	Exclude []int64 `json:"exclude"`
 
-	// Filter rules by field.
+	// Filter terms for the search, within the category given in the query string.
 	Filter interface{} `json:"filter,omitempty"`
 
-	// The maximum number of items to return in the response.
+	// The maximum number of items to return in one page. Default 20.
 	Limit int32 `json:"limit,omitempty"`
 
-	// Filter by specific rule IDs.
+	// Restrict the search to these rule IDs. Rule IDs are integers.
 	RuleIds []int64 `json:"rule_ids"`
 
-	// Search query. Can include wildcards.
+	// A free-text search query. Can include wildcards.
 	Search string `json:"search,omitempty"`
 
-	// The number of items to skip before returning results.
+	// The number of items to skip before returning results. Default 0.
 	Skip int32 `json:"skip,omitempty"`
 
 	// Sort by field and order.

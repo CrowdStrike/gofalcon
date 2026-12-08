@@ -65,6 +65,10 @@ type ClientService interface {
 
 	WorkflowGetHumanInputV1(params *WorkflowGetHumanInputV1Params, opts ...ClientOption) (*WorkflowGetHumanInputV1OK, error)
 
+	WorkflowLimitsCheck(params *WorkflowLimitsCheckParams, opts ...ClientOption) (*WorkflowLimitsCheckOK, error)
+
+	WorkflowLimitsList(params *WorkflowLimitsListParams, opts ...ClientOption) (*WorkflowLimitsListOK, error)
+
 	WorkflowMockExecute(params *WorkflowMockExecuteParams, opts ...ClientOption) (*WorkflowMockExecuteOK, error)
 
 	WorkflowTriggersCombined(params *WorkflowTriggersCombinedParams, opts ...ClientOption) (*WorkflowTriggersCombinedOK, error)
@@ -722,6 +726,82 @@ func (a *Client) WorkflowGetHumanInputV1(params *WorkflowGetHumanInputV1Params, 
 	// unexpected success response
 	// safeguard: normally, absent a default response, unknown success responses return an error above: so this is a codegen issue
 	msg := fmt.Sprintf("unexpected success response for WorkflowGetHumanInputV1: API contract not enforced by server. Client expected to get an error, but got: %T", result)
+	panic(msg)
+}
+
+/*
+WorkflowLimitsCheck checks workflow limit status for a trigger current counts configured limits and available capacity for the caller s c ID or one of its flight control child c i ds
+*/
+func (a *Client) WorkflowLimitsCheck(params *WorkflowLimitsCheckParams, opts ...ClientOption) (*WorkflowLimitsCheckOK, error) {
+	// TODO: Validate the params before sending
+	if params == nil {
+		params = NewWorkflowLimitsCheckParams()
+	}
+	op := &runtime.ClientOperation{
+		ID:                 "WorkflowLimitsCheck",
+		Method:             "GET",
+		PathPattern:        "/workflows/entities/workflow-limits/check/v1",
+		ProducesMediaTypes: []string{"application/json"},
+		ConsumesMediaTypes: []string{"application/json"},
+		Schemes:            []string{"http", "https"},
+		Params:             params,
+		Reader:             &WorkflowLimitsCheckReader{formats: a.formats},
+		Context:            params.Context,
+		Client:             params.HTTPClient,
+	}
+	for _, opt := range opts {
+		opt(op)
+	}
+
+	result, err := a.transport.Submit(op)
+	if err != nil {
+		return nil, err
+	}
+	success, ok := result.(*WorkflowLimitsCheckOK)
+	if ok {
+		return success, nil
+	}
+	// unexpected success response
+	// safeguard: normally, absent a default response, unknown success responses return an error above: so this is a codegen issue
+	msg := fmt.Sprintf("unexpected success response for WorkflowLimitsCheck: API contract not enforced by server. Client expected to get an error, but got: %T", result)
+	panic(msg)
+}
+
+/*
+WorkflowLimitsList lists the workflows that count toward a trigger s workflow limit for the caller s c ID or one of its flight control child c i ds
+*/
+func (a *Client) WorkflowLimitsList(params *WorkflowLimitsListParams, opts ...ClientOption) (*WorkflowLimitsListOK, error) {
+	// TODO: Validate the params before sending
+	if params == nil {
+		params = NewWorkflowLimitsListParams()
+	}
+	op := &runtime.ClientOperation{
+		ID:                 "WorkflowLimitsList",
+		Method:             "GET",
+		PathPattern:        "/workflows/entities/workflow-limits/workflows/v1",
+		ProducesMediaTypes: []string{"application/json"},
+		ConsumesMediaTypes: []string{"application/json"},
+		Schemes:            []string{"http", "https"},
+		Params:             params,
+		Reader:             &WorkflowLimitsListReader{formats: a.formats},
+		Context:            params.Context,
+		Client:             params.HTTPClient,
+	}
+	for _, opt := range opts {
+		opt(op)
+	}
+
+	result, err := a.transport.Submit(op)
+	if err != nil {
+		return nil, err
+	}
+	success, ok := result.(*WorkflowLimitsListOK)
+	if ok {
+		return success, nil
+	}
+	// unexpected success response
+	// safeguard: normally, absent a default response, unknown success responses return an error above: so this is a codegen issue
+	msg := fmt.Sprintf("unexpected success response for WorkflowLimitsList: API contract not enforced by server. Client expected to get an error, but got: %T", result)
 	panic(msg)
 }
 

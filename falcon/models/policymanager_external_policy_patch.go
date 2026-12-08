@@ -20,7 +20,7 @@ import (
 type PolicymanagerExternalPolicyPatch struct {
 
 	// description
-	Description string `json:"description,omitempty"`
+	Description *string `json:"description,omitempty"`
 
 	// host groups
 	HostGroups []string `json:"host_groups"`

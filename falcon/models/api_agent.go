@@ -30,6 +30,15 @@ type APIAgent struct {
 	// Required: true
 	Cid *string `json:"cid"`
 
+	// created at
+	// Required: true
+	// Format: date-time
+	CreatedAt *strfmt.DateTime `json:"created_at"`
+
+	// created by
+	// Required: true
+	CreatedBy *APIUser `json:"created_by"`
+
 	// duplicate from agent id
 	DuplicateFromAgentID string `json:"duplicate_from_agent_id,omitempty"`
 
@@ -58,6 +67,15 @@ type APIAgent struct {
 
 	// template id
 	TemplateID string `json:"template_id,omitempty"`
+
+	// updated at
+	// Required: true
+	// Format: date-time
+	UpdatedAt *strfmt.DateTime `json:"updated_at"`
+
+	// updated by
+	// Required: true
+	UpdatedBy *APIUser `json:"updated_by"`
 }
 
 // Validate validates this api agent
@@ -73,6 +91,14 @@ func (m *APIAgent) Validate(formats strfmt.Registry) error {
 	}
 
 	if err := m.validateCid(formats); err != nil {
+		res = append(res, err)
+	}
+
+	if err := m.validateCreatedAt(formats); err != nil {
+		res = append(res, err)
+	}
+
+	if err := m.validateCreatedBy(formats); err != nil {
 		res = append(res, err)
 	}
 
@@ -93,6 +119,14 @@ func (m *APIAgent) Validate(formats strfmt.Registry) error {
 	}
 
 	if err := m.validateTags(formats); err != nil {
+		res = append(res, err)
+	}
+
+	if err := m.validateUpdatedAt(formats); err != nil {
+		res = append(res, err)
+	}
+
+	if err := m.validateUpdatedBy(formats); err != nil {
 		res = append(res, err)
 	}
 
@@ -150,6 +184,39 @@ func (m *APIAgent) validateCid(formats strfmt.Registry) error {
 	return nil
 }
 
+func (m *APIAgent) validateCreatedAt(formats strfmt.Registry) error {
+
+	if err := validate.Required("created_at", "body", m.CreatedAt); err != nil {
+		return err
+	}
+
+	if err := validate.FormatOf("created_at", "body", "date-time", m.CreatedAt.String(), formats); err != nil {
+		return err
+	}
+
+	return nil
+}
+
+func (m *APIAgent) validateCreatedBy(formats strfmt.Registry) error {
+
+	if err := validate.Required("created_by", "body", m.CreatedBy); err != nil {
+		return err
+	}
+
+	if m.CreatedBy != nil {
+		if err := m.CreatedBy.Validate(formats); err != nil {
+			if ve, ok := err.(*errors.Validation); ok {
+				return ve.ValidateName("created_by")
+			} else if ce, ok := err.(*errors.CompositeError); ok {
+				return ce.ValidateName("created_by")
+			}
+			return err
+		}
+	}
+
+	return nil
+}
+
 func (m *APIAgent) validateID(formats strfmt.Registry) error {
 
 	if err := validate.Required("id", "body", m.ID); err != nil {
@@ -195,6 +262,39 @@ func (m *APIAgent) validateTags(formats strfmt.Registry) error {
 	return nil
 }
 
+func (m *APIAgent) validateUpdatedAt(formats strfmt.Registry) error {
+
+	if err := validate.Required("updated_at", "body", m.UpdatedAt); err != nil {
+		return err
+	}
+
+	if err := validate.FormatOf("updated_at", "body", "date-time", m.UpdatedAt.String(), formats); err != nil {
+		return err
+	}
+
+	return nil
+}
+
+func (m *APIAgent) validateUpdatedBy(formats strfmt.Registry) error {
+
+	if err := validate.Required("updated_by", "body", m.UpdatedBy); err != nil {
+		return err
+	}
+
+	if m.UpdatedBy != nil {
+		if err := m.UpdatedBy.Validate(formats); err != nil {
+			if ve, ok := err.(*errors.Validation); ok {
+				return ve.ValidateName("updated_by")
+			} else if ce, ok := err.(*errors.CompositeError); ok {
+				return ce.ValidateName("updated_by")
+			}
+			return err
+		}
+	}
+
+	return nil
+}
+
 // ContextValidate validate this api agent based on the context it is used
 func (m *APIAgent) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
 	var res []error
@@ -204,6 +304,14 @@ func (m *APIAgent) ContextValidate(ctx context.Context, formats strfmt.Registry)
 	}
 
 	if err := m.contextValidateAttribution(ctx, formats); err != nil {
+		res = append(res, err)
+	}
+
+	if err := m.contextValidateCreatedBy(ctx, formats); err != nil {
+		res = append(res, err)
+	}
+
+	if err := m.contextValidateUpdatedBy(ctx, formats); err != nil {
 		res = append(res, err)
 	}
 
@@ -243,6 +351,40 @@ func (m *APIAgent) contextValidateAttribution(ctx context.Context, formats strfm
 				return ve.ValidateName("attribution")
 			} else if ce, ok := err.(*errors.CompositeError); ok {
 				return ce.ValidateName("attribution")
+			}
+			return err
+		}
+	}
+
+	return nil
+}
+
+func (m *APIAgent) contextValidateCreatedBy(ctx context.Context, formats strfmt.Registry) error {
+
+	if m.CreatedBy != nil {
+
+		if err := m.CreatedBy.ContextValidate(ctx, formats); err != nil {
+			if ve, ok := err.(*errors.Validation); ok {
+				return ve.ValidateName("created_by")
+			} else if ce, ok := err.(*errors.CompositeError); ok {
+				return ce.ValidateName("created_by")
+			}
+			return err
+		}
+	}
+
+	return nil
+}
+
+func (m *APIAgent) contextValidateUpdatedBy(ctx context.Context, formats strfmt.Registry) error {
+
+	if m.UpdatedBy != nil {
+
+		if err := m.UpdatedBy.ContextValidate(ctx, formats); err != nil {
+			if ve, ok := err.(*errors.Validation); ok {
+				return ve.ValidateName("updated_by")
+			} else if ce, ok := err.(*errors.CompositeError); ok {
+				return ce.ValidateName("updated_by")
 			}
 			return err
 		}

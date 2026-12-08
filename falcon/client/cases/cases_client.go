@@ -30,6 +30,10 @@ type ClientOption func(*runtime.ClientOperation)
 
 // ClientService is the interface for Client methods
 type ClientService interface {
+	CombinedCaseCommentsGetV1(params *CombinedCaseCommentsGetV1Params, opts ...ClientOption) (*CombinedCaseCommentsGetV1OK, error)
+
+	CombinedCaseEntitiesGetV1(params *CombinedCaseEntitiesGetV1Params, opts ...ClientOption) (*CombinedCaseEntitiesGetV1OK, error)
+
 	EntitiesAlertEvidencePostV1(params *EntitiesAlertEvidencePostV1Params, opts ...ClientOption) (*EntitiesAlertEvidencePostV1OK, error)
 
 	EntitiesAlertEvidencePostV2(params *EntitiesAlertEvidencePostV2Params, opts ...ClientOption) (*EntitiesAlertEvidencePostV2OK, error)
@@ -37,6 +41,14 @@ type ClientService interface {
 	EntitiesCaseAccessTagsDeleteV1(params *EntitiesCaseAccessTagsDeleteV1Params, opts ...ClientOption) (*EntitiesCaseAccessTagsDeleteV1OK, error)
 
 	EntitiesCaseAccessTagsPostV1(params *EntitiesCaseAccessTagsPostV1Params, opts ...ClientOption) (*EntitiesCaseAccessTagsPostV1OK, error)
+
+	EntitiesCaseCommentsDeleteV1(params *EntitiesCaseCommentsDeleteV1Params, opts ...ClientOption) (*EntitiesCaseCommentsDeleteV1OK, error)
+
+	EntitiesCaseCommentsGetV1(params *EntitiesCaseCommentsGetV1Params, opts ...ClientOption) (*EntitiesCaseCommentsGetV1OK, error)
+
+	EntitiesCaseCommentsPatchV1(params *EntitiesCaseCommentsPatchV1Params, opts ...ClientOption) (*EntitiesCaseCommentsPatchV1OK, error)
+
+	EntitiesCaseCommentsPostV1(params *EntitiesCaseCommentsPostV1Params, opts ...ClientOption) (*EntitiesCaseCommentsPostV1OK, error)
 
 	EntitiesCaseTagsDeleteV1(params *EntitiesCaseTagsDeleteV1Params, opts ...ClientOption) (*EntitiesCaseTagsDeleteV1OK, error)
 
@@ -54,9 +66,87 @@ type ClientService interface {
 
 	EntitiesUserEvidencePostV1(params *EntitiesUserEvidencePostV1Params, opts ...ClientOption) (*EntitiesUserEvidencePostV1OK, error)
 
+	QueriesCaseCommentsGetV1(params *QueriesCaseCommentsGetV1Params, opts ...ClientOption) (*QueriesCaseCommentsGetV1OK, error)
+
 	QueriesCasesGetV1(params *QueriesCasesGetV1Params, opts ...ClientOption) (*QueriesCasesGetV1OK, error)
 
 	SetTransport(transport runtime.ClientTransport)
+}
+
+/*
+CombinedCaseCommentsGetV1 retrieves the comments for a case newest first
+*/
+func (a *Client) CombinedCaseCommentsGetV1(params *CombinedCaseCommentsGetV1Params, opts ...ClientOption) (*CombinedCaseCommentsGetV1OK, error) {
+	// TODO: Validate the params before sending
+	if params == nil {
+		params = NewCombinedCaseCommentsGetV1Params()
+	}
+	op := &runtime.ClientOperation{
+		ID:                 "combined.case-comments.get.v1",
+		Method:             "GET",
+		PathPattern:        "/cases/combined/case-comments/v1",
+		ProducesMediaTypes: []string{"application/json"},
+		ConsumesMediaTypes: []string{"application/json"},
+		Schemes:            []string{"http", "https"},
+		Params:             params,
+		Reader:             &CombinedCaseCommentsGetV1Reader{formats: a.formats},
+		Context:            params.Context,
+		Client:             params.HTTPClient,
+	}
+	for _, opt := range opts {
+		opt(op)
+	}
+
+	result, err := a.transport.Submit(op)
+	if err != nil {
+		return nil, err
+	}
+	success, ok := result.(*CombinedCaseCommentsGetV1OK)
+	if ok {
+		return success, nil
+	}
+	// unexpected success response
+	// safeguard: normally, absent a default response, unknown success responses return an error above: so this is a codegen issue
+	msg := fmt.Sprintf("unexpected success response for combined.case-comments.get.v1: API contract not enforced by server. Client expected to get an error, but got: %T", result)
+	panic(msg)
+}
+
+/*
+CombinedCaseEntitiesGetV1 retrieves the entities on a case s graph their i ds can be used as a comment s entity id
+*/
+func (a *Client) CombinedCaseEntitiesGetV1(params *CombinedCaseEntitiesGetV1Params, opts ...ClientOption) (*CombinedCaseEntitiesGetV1OK, error) {
+	// TODO: Validate the params before sending
+	if params == nil {
+		params = NewCombinedCaseEntitiesGetV1Params()
+	}
+	op := &runtime.ClientOperation{
+		ID:                 "combined.case-entities.get.v1",
+		Method:             "GET",
+		PathPattern:        "/cases/combined/case-entities/v1",
+		ProducesMediaTypes: []string{"application/json"},
+		ConsumesMediaTypes: []string{"application/json"},
+		Schemes:            []string{"http", "https"},
+		Params:             params,
+		Reader:             &CombinedCaseEntitiesGetV1Reader{formats: a.formats},
+		Context:            params.Context,
+		Client:             params.HTTPClient,
+	}
+	for _, opt := range opts {
+		opt(op)
+	}
+
+	result, err := a.transport.Submit(op)
+	if err != nil {
+		return nil, err
+	}
+	success, ok := result.(*CombinedCaseEntitiesGetV1OK)
+	if ok {
+		return success, nil
+	}
+	// unexpected success response
+	// safeguard: normally, absent a default response, unknown success responses return an error above: so this is a codegen issue
+	msg := fmt.Sprintf("unexpected success response for combined.case-entities.get.v1: API contract not enforced by server. Client expected to get an error, but got: %T", result)
+	panic(msg)
 }
 
 /*
@@ -208,6 +298,158 @@ func (a *Client) EntitiesCaseAccessTagsPostV1(params *EntitiesCaseAccessTagsPost
 	// unexpected success response
 	// safeguard: normally, absent a default response, unknown success responses return an error above: so this is a codegen issue
 	msg := fmt.Sprintf("unexpected success response for entities.case-access-tags.post.v1: API contract not enforced by server. Client expected to get an error, but got: %T", result)
+	panic(msg)
+}
+
+/*
+EntitiesCaseCommentsDeleteV1 deletes the specified case comments comments may only be deleted by their author deleting a top level comment also deletes its replies
+*/
+func (a *Client) EntitiesCaseCommentsDeleteV1(params *EntitiesCaseCommentsDeleteV1Params, opts ...ClientOption) (*EntitiesCaseCommentsDeleteV1OK, error) {
+	// TODO: Validate the params before sending
+	if params == nil {
+		params = NewEntitiesCaseCommentsDeleteV1Params()
+	}
+	op := &runtime.ClientOperation{
+		ID:                 "entities.case-comments.delete.v1",
+		Method:             "DELETE",
+		PathPattern:        "/cases/entities/case-comments/v1",
+		ProducesMediaTypes: []string{"application/json"},
+		ConsumesMediaTypes: []string{"application/json"},
+		Schemes:            []string{"http", "https"},
+		Params:             params,
+		Reader:             &EntitiesCaseCommentsDeleteV1Reader{formats: a.formats},
+		Context:            params.Context,
+		Client:             params.HTTPClient,
+	}
+	for _, opt := range opts {
+		opt(op)
+	}
+
+	result, err := a.transport.Submit(op)
+	if err != nil {
+		return nil, err
+	}
+	success, ok := result.(*EntitiesCaseCommentsDeleteV1OK)
+	if ok {
+		return success, nil
+	}
+	// unexpected success response
+	// safeguard: normally, absent a default response, unknown success responses return an error above: so this is a codegen issue
+	msg := fmt.Sprintf("unexpected success response for entities.case-comments.delete.v1: API contract not enforced by server. Client expected to get an error, but got: %T", result)
+	panic(msg)
+}
+
+/*
+EntitiesCaseCommentsGetV1 retrieves case comments given their i ds
+*/
+func (a *Client) EntitiesCaseCommentsGetV1(params *EntitiesCaseCommentsGetV1Params, opts ...ClientOption) (*EntitiesCaseCommentsGetV1OK, error) {
+	// TODO: Validate the params before sending
+	if params == nil {
+		params = NewEntitiesCaseCommentsGetV1Params()
+	}
+	op := &runtime.ClientOperation{
+		ID:                 "entities.case-comments.get.v1",
+		Method:             "GET",
+		PathPattern:        "/cases/entities/case-comments/v1",
+		ProducesMediaTypes: []string{"application/json"},
+		ConsumesMediaTypes: []string{"application/json"},
+		Schemes:            []string{"http", "https"},
+		Params:             params,
+		Reader:             &EntitiesCaseCommentsGetV1Reader{formats: a.formats},
+		Context:            params.Context,
+		Client:             params.HTTPClient,
+	}
+	for _, opt := range opts {
+		opt(op)
+	}
+
+	result, err := a.transport.Submit(op)
+	if err != nil {
+		return nil, err
+	}
+	success, ok := result.(*EntitiesCaseCommentsGetV1OK)
+	if ok {
+		return success, nil
+	}
+	// unexpected success response
+	// safeguard: normally, absent a default response, unknown success responses return an error above: so this is a codegen issue
+	msg := fmt.Sprintf("unexpected success response for entities.case-comments.get.v1: API contract not enforced by server. Client expected to get an error, but got: %T", result)
+	panic(msg)
+}
+
+/*
+EntitiesCaseCommentsPatchV1 updates fields on the specified case comment text and tagged users may only be changed by the comment s author
+*/
+func (a *Client) EntitiesCaseCommentsPatchV1(params *EntitiesCaseCommentsPatchV1Params, opts ...ClientOption) (*EntitiesCaseCommentsPatchV1OK, error) {
+	// TODO: Validate the params before sending
+	if params == nil {
+		params = NewEntitiesCaseCommentsPatchV1Params()
+	}
+	op := &runtime.ClientOperation{
+		ID:                 "entities.case-comments.patch.v1",
+		Method:             "PATCH",
+		PathPattern:        "/cases/entities/case-comments/v1",
+		ProducesMediaTypes: []string{"application/json"},
+		ConsumesMediaTypes: []string{"application/json"},
+		Schemes:            []string{"http", "https"},
+		Params:             params,
+		Reader:             &EntitiesCaseCommentsPatchV1Reader{formats: a.formats},
+		Context:            params.Context,
+		Client:             params.HTTPClient,
+	}
+	for _, opt := range opts {
+		opt(op)
+	}
+
+	result, err := a.transport.Submit(op)
+	if err != nil {
+		return nil, err
+	}
+	success, ok := result.(*EntitiesCaseCommentsPatchV1OK)
+	if ok {
+		return success, nil
+	}
+	// unexpected success response
+	// safeguard: normally, absent a default response, unknown success responses return an error above: so this is a codegen issue
+	msg := fmt.Sprintf("unexpected success response for entities.case-comments.patch.v1: API contract not enforced by server. Client expected to get an error, but got: %T", result)
+	panic(msg)
+}
+
+/*
+EntitiesCaseCommentsPostV1 creates a comment on the specified case returns 409 when the case has reached the maximum number of comments deleted comments do not count toward the limit
+*/
+func (a *Client) EntitiesCaseCommentsPostV1(params *EntitiesCaseCommentsPostV1Params, opts ...ClientOption) (*EntitiesCaseCommentsPostV1OK, error) {
+	// TODO: Validate the params before sending
+	if params == nil {
+		params = NewEntitiesCaseCommentsPostV1Params()
+	}
+	op := &runtime.ClientOperation{
+		ID:                 "entities.case-comments.post.v1",
+		Method:             "POST",
+		PathPattern:        "/cases/entities/case-comments/v1",
+		ProducesMediaTypes: []string{"application/json"},
+		ConsumesMediaTypes: []string{"application/json"},
+		Schemes:            []string{"http", "https"},
+		Params:             params,
+		Reader:             &EntitiesCaseCommentsPostV1Reader{formats: a.formats},
+		Context:            params.Context,
+		Client:             params.HTTPClient,
+	}
+	for _, opt := range opts {
+		opt(op)
+	}
+
+	result, err := a.transport.Submit(op)
+	if err != nil {
+		return nil, err
+	}
+	success, ok := result.(*EntitiesCaseCommentsPostV1OK)
+	if ok {
+		return success, nil
+	}
+	// unexpected success response
+	// safeguard: normally, absent a default response, unknown success responses return an error above: so this is a codegen issue
+	msg := fmt.Sprintf("unexpected success response for entities.case-comments.post.v1: API contract not enforced by server. Client expected to get an error, but got: %T", result)
 	panic(msg)
 }
 
@@ -512,6 +754,44 @@ func (a *Client) EntitiesUserEvidencePostV1(params *EntitiesUserEvidencePostV1Pa
 	// unexpected success response
 	// safeguard: normally, absent a default response, unknown success responses return an error above: so this is a codegen issue
 	msg := fmt.Sprintf("unexpected success response for entities.user-evidence.post.v1: API contract not enforced by server. Client expected to get an error, but got: %T", result)
+	panic(msg)
+}
+
+/*
+QueriesCaseCommentsGetV1 retrieves the i ds of case comments matching a given query the filter must include a case id term scoping the query to one or more cases
+*/
+func (a *Client) QueriesCaseCommentsGetV1(params *QueriesCaseCommentsGetV1Params, opts ...ClientOption) (*QueriesCaseCommentsGetV1OK, error) {
+	// TODO: Validate the params before sending
+	if params == nil {
+		params = NewQueriesCaseCommentsGetV1Params()
+	}
+	op := &runtime.ClientOperation{
+		ID:                 "queries.case-comments.get.v1",
+		Method:             "GET",
+		PathPattern:        "/cases/queries/case-comments/v1",
+		ProducesMediaTypes: []string{"application/json"},
+		ConsumesMediaTypes: []string{"application/json"},
+		Schemes:            []string{"http", "https"},
+		Params:             params,
+		Reader:             &QueriesCaseCommentsGetV1Reader{formats: a.formats},
+		Context:            params.Context,
+		Client:             params.HTTPClient,
+	}
+	for _, opt := range opts {
+		opt(op)
+	}
+
+	result, err := a.transport.Submit(op)
+	if err != nil {
+		return nil, err
+	}
+	success, ok := result.(*QueriesCaseCommentsGetV1OK)
+	if ok {
+		return success, nil
+	}
+	// unexpected success response
+	// safeguard: normally, absent a default response, unknown success responses return an error above: so this is a codegen issue
+	msg := fmt.Sprintf("unexpected success response for queries.case-comments.get.v1: API contract not enforced by server. Client expected to get an error, but got: %T", result)
 	panic(msg)
 }
 

@@ -64,7 +64,7 @@ type GetRulesParams struct {
 
 	/* Ids.
 
-	   One or more resource IDs.
+	   The IDs of the rules to retrieve. Comma-separate several IDs.
 	*/
 	Ids []string
 

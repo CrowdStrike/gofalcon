@@ -49,6 +49,18 @@ func (o *EntitiesEvalEvaluatorsUpdateV1Reader) ReadResponse(response runtime.Cli
 			return nil, err
 		}
 		return nil, result
+	case 404:
+		result := NewEntitiesEvalEvaluatorsUpdateV1NotFound()
+		if err := result.readResponse(response, consumer, o.formats); err != nil {
+			return nil, err
+		}
+		return nil, result
+	case 409:
+		result := NewEntitiesEvalEvaluatorsUpdateV1Conflict()
+		if err := result.readResponse(response, consumer, o.formats); err != nil {
+			return nil, err
+		}
+		return nil, result
 	case 429:
 		result := NewEntitiesEvalEvaluatorsUpdateV1TooManyRequests()
 		if err := result.readResponse(response, consumer, o.formats); err != nil {
@@ -420,7 +432,7 @@ type EntitiesEvalEvaluatorsUpdateV1Forbidden struct {
 	 */
 	XRateLimitRemaining int64
 
-	Payload *models.MsaReplyMetaOnly
+	Payload *models.MsaspecResponseFields
 }
 
 // IsSuccess returns true when this entities eval evaluators update v1 forbidden response has a 2xx status code
@@ -461,7 +473,7 @@ func (o *EntitiesEvalEvaluatorsUpdateV1Forbidden) String() string {
 	return fmt.Sprintf("[PUT /agentic-studio-evals/entities/evaluators/v1][%d] entitiesEvalEvaluatorsUpdateV1Forbidden  %+v", 403, o.Payload)
 }
 
-func (o *EntitiesEvalEvaluatorsUpdateV1Forbidden) GetPayload() *models.MsaReplyMetaOnly {
+func (o *EntitiesEvalEvaluatorsUpdateV1Forbidden) GetPayload() *models.MsaspecResponseFields {
 	return o.Payload
 }
 
@@ -496,7 +508,227 @@ func (o *EntitiesEvalEvaluatorsUpdateV1Forbidden) readResponse(response runtime.
 		o.XRateLimitRemaining = valxRateLimitRemaining
 	}
 
-	o.Payload = new(models.MsaReplyMetaOnly)
+	o.Payload = new(models.MsaspecResponseFields)
+
+	// response payload
+	if err := consumer.Consume(response.Body(), o.Payload); err != nil && err != io.EOF {
+		return err
+	}
+
+	return nil
+}
+
+// NewEntitiesEvalEvaluatorsUpdateV1NotFound creates a EntitiesEvalEvaluatorsUpdateV1NotFound with default headers values
+func NewEntitiesEvalEvaluatorsUpdateV1NotFound() *EntitiesEvalEvaluatorsUpdateV1NotFound {
+	return &EntitiesEvalEvaluatorsUpdateV1NotFound{}
+}
+
+/*
+EntitiesEvalEvaluatorsUpdateV1NotFound describes a response with status code 404, with default header values.
+
+Not Found
+*/
+type EntitiesEvalEvaluatorsUpdateV1NotFound struct {
+
+	/* Trace-ID: submit to support if resolving an issue
+	 */
+	XCSTRACEID string
+
+	/* Request limit per minute.
+	 */
+	XRateLimitLimit int64
+
+	/* The number of requests remaining for the sliding one minute window.
+	 */
+	XRateLimitRemaining int64
+
+	Payload *models.MsaspecResponseFields
+}
+
+// IsSuccess returns true when this entities eval evaluators update v1 not found response has a 2xx status code
+func (o *EntitiesEvalEvaluatorsUpdateV1NotFound) IsSuccess() bool {
+	return false
+}
+
+// IsRedirect returns true when this entities eval evaluators update v1 not found response has a 3xx status code
+func (o *EntitiesEvalEvaluatorsUpdateV1NotFound) IsRedirect() bool {
+	return false
+}
+
+// IsClientError returns true when this entities eval evaluators update v1 not found response has a 4xx status code
+func (o *EntitiesEvalEvaluatorsUpdateV1NotFound) IsClientError() bool {
+	return true
+}
+
+// IsServerError returns true when this entities eval evaluators update v1 not found response has a 5xx status code
+func (o *EntitiesEvalEvaluatorsUpdateV1NotFound) IsServerError() bool {
+	return false
+}
+
+// IsCode returns true when this entities eval evaluators update v1 not found response a status code equal to that given
+func (o *EntitiesEvalEvaluatorsUpdateV1NotFound) IsCode(code int) bool {
+	return code == 404
+}
+
+// Code gets the status code for the entities eval evaluators update v1 not found response
+func (o *EntitiesEvalEvaluatorsUpdateV1NotFound) Code() int {
+	return 404
+}
+
+func (o *EntitiesEvalEvaluatorsUpdateV1NotFound) Error() string {
+	return fmt.Sprintf("[PUT /agentic-studio-evals/entities/evaluators/v1][%d] entitiesEvalEvaluatorsUpdateV1NotFound  %+v", 404, o.Payload)
+}
+
+func (o *EntitiesEvalEvaluatorsUpdateV1NotFound) String() string {
+	return fmt.Sprintf("[PUT /agentic-studio-evals/entities/evaluators/v1][%d] entitiesEvalEvaluatorsUpdateV1NotFound  %+v", 404, o.Payload)
+}
+
+func (o *EntitiesEvalEvaluatorsUpdateV1NotFound) GetPayload() *models.MsaspecResponseFields {
+	return o.Payload
+}
+
+func (o *EntitiesEvalEvaluatorsUpdateV1NotFound) readResponse(response runtime.ClientResponse, consumer runtime.Consumer, formats strfmt.Registry) error {
+
+	// hydrates response header X-CS-TRACEID
+	hdrXCSTRACEID := response.GetHeader("X-CS-TRACEID")
+
+	if hdrXCSTRACEID != "" {
+		o.XCSTRACEID = hdrXCSTRACEID
+	}
+
+	// hydrates response header X-RateLimit-Limit
+	hdrXRateLimitLimit := response.GetHeader("X-RateLimit-Limit")
+
+	if hdrXRateLimitLimit != "" {
+		valxRateLimitLimit, err := swag.ConvertInt64(hdrXRateLimitLimit)
+		if err != nil {
+			return errors.InvalidType("X-RateLimit-Limit", "header", "int64", hdrXRateLimitLimit)
+		}
+		o.XRateLimitLimit = valxRateLimitLimit
+	}
+
+	// hydrates response header X-RateLimit-Remaining
+	hdrXRateLimitRemaining := response.GetHeader("X-RateLimit-Remaining")
+
+	if hdrXRateLimitRemaining != "" {
+		valxRateLimitRemaining, err := swag.ConvertInt64(hdrXRateLimitRemaining)
+		if err != nil {
+			return errors.InvalidType("X-RateLimit-Remaining", "header", "int64", hdrXRateLimitRemaining)
+		}
+		o.XRateLimitRemaining = valxRateLimitRemaining
+	}
+
+	o.Payload = new(models.MsaspecResponseFields)
+
+	// response payload
+	if err := consumer.Consume(response.Body(), o.Payload); err != nil && err != io.EOF {
+		return err
+	}
+
+	return nil
+}
+
+// NewEntitiesEvalEvaluatorsUpdateV1Conflict creates a EntitiesEvalEvaluatorsUpdateV1Conflict with default headers values
+func NewEntitiesEvalEvaluatorsUpdateV1Conflict() *EntitiesEvalEvaluatorsUpdateV1Conflict {
+	return &EntitiesEvalEvaluatorsUpdateV1Conflict{}
+}
+
+/*
+EntitiesEvalEvaluatorsUpdateV1Conflict describes a response with status code 409, with default header values.
+
+Conflict
+*/
+type EntitiesEvalEvaluatorsUpdateV1Conflict struct {
+
+	/* Trace-ID: submit to support if resolving an issue
+	 */
+	XCSTRACEID string
+
+	/* Request limit per minute.
+	 */
+	XRateLimitLimit int64
+
+	/* The number of requests remaining for the sliding one minute window.
+	 */
+	XRateLimitRemaining int64
+
+	Payload *models.MsaspecResponseFields
+}
+
+// IsSuccess returns true when this entities eval evaluators update v1 conflict response has a 2xx status code
+func (o *EntitiesEvalEvaluatorsUpdateV1Conflict) IsSuccess() bool {
+	return false
+}
+
+// IsRedirect returns true when this entities eval evaluators update v1 conflict response has a 3xx status code
+func (o *EntitiesEvalEvaluatorsUpdateV1Conflict) IsRedirect() bool {
+	return false
+}
+
+// IsClientError returns true when this entities eval evaluators update v1 conflict response has a 4xx status code
+func (o *EntitiesEvalEvaluatorsUpdateV1Conflict) IsClientError() bool {
+	return true
+}
+
+// IsServerError returns true when this entities eval evaluators update v1 conflict response has a 5xx status code
+func (o *EntitiesEvalEvaluatorsUpdateV1Conflict) IsServerError() bool {
+	return false
+}
+
+// IsCode returns true when this entities eval evaluators update v1 conflict response a status code equal to that given
+func (o *EntitiesEvalEvaluatorsUpdateV1Conflict) IsCode(code int) bool {
+	return code == 409
+}
+
+// Code gets the status code for the entities eval evaluators update v1 conflict response
+func (o *EntitiesEvalEvaluatorsUpdateV1Conflict) Code() int {
+	return 409
+}
+
+func (o *EntitiesEvalEvaluatorsUpdateV1Conflict) Error() string {
+	return fmt.Sprintf("[PUT /agentic-studio-evals/entities/evaluators/v1][%d] entitiesEvalEvaluatorsUpdateV1Conflict  %+v", 409, o.Payload)
+}
+
+func (o *EntitiesEvalEvaluatorsUpdateV1Conflict) String() string {
+	return fmt.Sprintf("[PUT /agentic-studio-evals/entities/evaluators/v1][%d] entitiesEvalEvaluatorsUpdateV1Conflict  %+v", 409, o.Payload)
+}
+
+func (o *EntitiesEvalEvaluatorsUpdateV1Conflict) GetPayload() *models.MsaspecResponseFields {
+	return o.Payload
+}
+
+func (o *EntitiesEvalEvaluatorsUpdateV1Conflict) readResponse(response runtime.ClientResponse, consumer runtime.Consumer, formats strfmt.Registry) error {
+
+	// hydrates response header X-CS-TRACEID
+	hdrXCSTRACEID := response.GetHeader("X-CS-TRACEID")
+
+	if hdrXCSTRACEID != "" {
+		o.XCSTRACEID = hdrXCSTRACEID
+	}
+
+	// hydrates response header X-RateLimit-Limit
+	hdrXRateLimitLimit := response.GetHeader("X-RateLimit-Limit")
+
+	if hdrXRateLimitLimit != "" {
+		valxRateLimitLimit, err := swag.ConvertInt64(hdrXRateLimitLimit)
+		if err != nil {
+			return errors.InvalidType("X-RateLimit-Limit", "header", "int64", hdrXRateLimitLimit)
+		}
+		o.XRateLimitLimit = valxRateLimitLimit
+	}
+
+	// hydrates response header X-RateLimit-Remaining
+	hdrXRateLimitRemaining := response.GetHeader("X-RateLimit-Remaining")
+
+	if hdrXRateLimitRemaining != "" {
+		valxRateLimitRemaining, err := swag.ConvertInt64(hdrXRateLimitRemaining)
+		if err != nil {
+			return errors.InvalidType("X-RateLimit-Remaining", "header", "int64", hdrXRateLimitRemaining)
+		}
+		o.XRateLimitRemaining = valxRateLimitRemaining
+	}
+
+	o.Payload = new(models.MsaspecResponseFields)
 
 	// response payload
 	if err := consumer.Consume(response.Body(), o.Payload); err != nil && err != io.EOF {
@@ -534,7 +766,7 @@ type EntitiesEvalEvaluatorsUpdateV1TooManyRequests struct {
 	 */
 	XRateLimitRetryAfter int64
 
-	Payload *models.MsaReplyMetaOnly
+	Payload *models.MsaspecResponseFields
 }
 
 // IsSuccess returns true when this entities eval evaluators update v1 too many requests response has a 2xx status code
@@ -575,7 +807,7 @@ func (o *EntitiesEvalEvaluatorsUpdateV1TooManyRequests) String() string {
 	return fmt.Sprintf("[PUT /agentic-studio-evals/entities/evaluators/v1][%d] entitiesEvalEvaluatorsUpdateV1TooManyRequests  %+v", 429, o.Payload)
 }
 
-func (o *EntitiesEvalEvaluatorsUpdateV1TooManyRequests) GetPayload() *models.MsaReplyMetaOnly {
+func (o *EntitiesEvalEvaluatorsUpdateV1TooManyRequests) GetPayload() *models.MsaspecResponseFields {
 	return o.Payload
 }
 
@@ -621,7 +853,7 @@ func (o *EntitiesEvalEvaluatorsUpdateV1TooManyRequests) readResponse(response ru
 		o.XRateLimitRetryAfter = valxRateLimitRetryAfter
 	}
 
-	o.Payload = new(models.MsaReplyMetaOnly)
+	o.Payload = new(models.MsaspecResponseFields)
 
 	// response payload
 	if err := consumer.Consume(response.Body(), o.Payload); err != nil && err != io.EOF {

@@ -80,6 +80,7 @@ type CloudSecurityAssetsQueriesParams struct {
 	- `aspm.cloud_region`
 	- `aspm.deployment_cloud_resource_id`
 	- `aspm.deployment_provider`
+	- `aspm.deployment_state`
 	- `aspm.deployment_type`
 	- `aspm.technologies`
 	- `azure.resource_group`
@@ -140,12 +141,14 @@ type CloudSecurityAssetsQueriesParams struct {
 	- `iom_count`
 	- `kubernetes.cluster_id`
 	- `kubernetes.cluster_name`
+	- `kubernetes.cluster_type`
+	- `kubernetes.infrastructure_provider`
 	- `kubernetes.kind`
 	- `kubernetes.label_keys`
 	- `kubernetes.labels`
-	- `kubernetes.managed_cloud_provider`
 	- `kubernetes.name`
 	- `kubernetes.namespace`
+	- `kubernetes.node_type`
 	- `legacy_resource_id`
 	- `legacy_uuid`
 	- `managed_by`
@@ -215,6 +218,7 @@ type CloudSecurityAssetsQueriesParams struct {
 	- `active`
 	- `aspm.deployment_cloud_resource_id`
 	- `aspm.deployment_provider`
+	- `aspm.deployment_state`
 	- `aspm.deployment_type`
 	- `aspm.exprt_rating`
 	- `aspm.technologies`
@@ -236,10 +240,12 @@ type CloudSecurityAssetsQueriesParams struct {
 	- `iom_count`
 	- `kubernetes.cluster_id`
 	- `kubernetes.cluster_name`
+	- `kubernetes.cluster_type`
+	- `kubernetes.infrastructure_provider`
 	- `kubernetes.kind`
-	- `kubernetes.managed_cloud_provider`
 	- `kubernetes.name`
 	- `kubernetes.namespace`
+	- `kubernetes.node_type`
 	- `managed_by`
 	- `organization_Id`
 	- `os_version`

@@ -52,6 +52,18 @@ func (o *DeleteSensitiveDataProfileReader) ReadResponse(response runtime.ClientR
 			return nil, err
 		}
 		return nil, result
+	case 404:
+		result := NewDeleteSensitiveDataProfileNotFound()
+		if err := result.readResponse(response, consumer, o.formats); err != nil {
+			return nil, err
+		}
+		return nil, result
+	case 409:
+		result := NewDeleteSensitiveDataProfileConflict()
+		if err := result.readResponse(response, consumer, o.formats); err != nil {
+			return nil, err
+		}
+		return nil, result
 	case 429:
 		result := NewDeleteSensitiveDataProfileTooManyRequests()
 		if err := result.readResponse(response, consumer, o.formats); err != nil {
@@ -475,6 +487,226 @@ func (o *DeleteSensitiveDataProfileForbidden) GetPayload() *models.Envelope {
 }
 
 func (o *DeleteSensitiveDataProfileForbidden) readResponse(response runtime.ClientResponse, consumer runtime.Consumer, formats strfmt.Registry) error {
+
+	// hydrates response header X-CS-TRACEID
+	hdrXCSTRACEID := response.GetHeader("X-CS-TRACEID")
+
+	if hdrXCSTRACEID != "" {
+		o.XCSTRACEID = hdrXCSTRACEID
+	}
+
+	// hydrates response header X-RateLimit-Limit
+	hdrXRateLimitLimit := response.GetHeader("X-RateLimit-Limit")
+
+	if hdrXRateLimitLimit != "" {
+		valxRateLimitLimit, err := swag.ConvertInt64(hdrXRateLimitLimit)
+		if err != nil {
+			return errors.InvalidType("X-RateLimit-Limit", "header", "int64", hdrXRateLimitLimit)
+		}
+		o.XRateLimitLimit = valxRateLimitLimit
+	}
+
+	// hydrates response header X-RateLimit-Remaining
+	hdrXRateLimitRemaining := response.GetHeader("X-RateLimit-Remaining")
+
+	if hdrXRateLimitRemaining != "" {
+		valxRateLimitRemaining, err := swag.ConvertInt64(hdrXRateLimitRemaining)
+		if err != nil {
+			return errors.InvalidType("X-RateLimit-Remaining", "header", "int64", hdrXRateLimitRemaining)
+		}
+		o.XRateLimitRemaining = valxRateLimitRemaining
+	}
+
+	o.Payload = new(models.Envelope)
+
+	// response payload
+	if err := consumer.Consume(response.Body(), o.Payload); err != nil && err != io.EOF {
+		return err
+	}
+
+	return nil
+}
+
+// NewDeleteSensitiveDataProfileNotFound creates a DeleteSensitiveDataProfileNotFound with default headers values
+func NewDeleteSensitiveDataProfileNotFound() *DeleteSensitiveDataProfileNotFound {
+	return &DeleteSensitiveDataProfileNotFound{}
+}
+
+/*
+DeleteSensitiveDataProfileNotFound describes a response with status code 404, with default header values.
+
+Not found. The resource the request addresses does not exist.
+*/
+type DeleteSensitiveDataProfileNotFound struct {
+
+	/* Trace-ID: submit to support if resolving an issue
+	 */
+	XCSTRACEID string
+
+	/* Request limit per minute.
+	 */
+	XRateLimitLimit int64
+
+	/* The number of requests remaining for the sliding one minute window.
+	 */
+	XRateLimitRemaining int64
+
+	Payload *models.Envelope
+}
+
+// IsSuccess returns true when this delete sensitive data profile not found response has a 2xx status code
+func (o *DeleteSensitiveDataProfileNotFound) IsSuccess() bool {
+	return false
+}
+
+// IsRedirect returns true when this delete sensitive data profile not found response has a 3xx status code
+func (o *DeleteSensitiveDataProfileNotFound) IsRedirect() bool {
+	return false
+}
+
+// IsClientError returns true when this delete sensitive data profile not found response has a 4xx status code
+func (o *DeleteSensitiveDataProfileNotFound) IsClientError() bool {
+	return true
+}
+
+// IsServerError returns true when this delete sensitive data profile not found response has a 5xx status code
+func (o *DeleteSensitiveDataProfileNotFound) IsServerError() bool {
+	return false
+}
+
+// IsCode returns true when this delete sensitive data profile not found response a status code equal to that given
+func (o *DeleteSensitiveDataProfileNotFound) IsCode(code int) bool {
+	return code == 404
+}
+
+// Code gets the status code for the delete sensitive data profile not found response
+func (o *DeleteSensitiveDataProfileNotFound) Code() int {
+	return 404
+}
+
+func (o *DeleteSensitiveDataProfileNotFound) Error() string {
+	return fmt.Sprintf("[DELETE /seraphic-enterprise-browser/entities/sensitive-data-profiles/v1][%d] deleteSensitiveDataProfileNotFound  %+v", 404, o.Payload)
+}
+
+func (o *DeleteSensitiveDataProfileNotFound) String() string {
+	return fmt.Sprintf("[DELETE /seraphic-enterprise-browser/entities/sensitive-data-profiles/v1][%d] deleteSensitiveDataProfileNotFound  %+v", 404, o.Payload)
+}
+
+func (o *DeleteSensitiveDataProfileNotFound) GetPayload() *models.Envelope {
+	return o.Payload
+}
+
+func (o *DeleteSensitiveDataProfileNotFound) readResponse(response runtime.ClientResponse, consumer runtime.Consumer, formats strfmt.Registry) error {
+
+	// hydrates response header X-CS-TRACEID
+	hdrXCSTRACEID := response.GetHeader("X-CS-TRACEID")
+
+	if hdrXCSTRACEID != "" {
+		o.XCSTRACEID = hdrXCSTRACEID
+	}
+
+	// hydrates response header X-RateLimit-Limit
+	hdrXRateLimitLimit := response.GetHeader("X-RateLimit-Limit")
+
+	if hdrXRateLimitLimit != "" {
+		valxRateLimitLimit, err := swag.ConvertInt64(hdrXRateLimitLimit)
+		if err != nil {
+			return errors.InvalidType("X-RateLimit-Limit", "header", "int64", hdrXRateLimitLimit)
+		}
+		o.XRateLimitLimit = valxRateLimitLimit
+	}
+
+	// hydrates response header X-RateLimit-Remaining
+	hdrXRateLimitRemaining := response.GetHeader("X-RateLimit-Remaining")
+
+	if hdrXRateLimitRemaining != "" {
+		valxRateLimitRemaining, err := swag.ConvertInt64(hdrXRateLimitRemaining)
+		if err != nil {
+			return errors.InvalidType("X-RateLimit-Remaining", "header", "int64", hdrXRateLimitRemaining)
+		}
+		o.XRateLimitRemaining = valxRateLimitRemaining
+	}
+
+	o.Payload = new(models.Envelope)
+
+	// response payload
+	if err := consumer.Consume(response.Body(), o.Payload); err != nil && err != io.EOF {
+		return err
+	}
+
+	return nil
+}
+
+// NewDeleteSensitiveDataProfileConflict creates a DeleteSensitiveDataProfileConflict with default headers values
+func NewDeleteSensitiveDataProfileConflict() *DeleteSensitiveDataProfileConflict {
+	return &DeleteSensitiveDataProfileConflict{}
+}
+
+/*
+DeleteSensitiveDataProfileConflict describes a response with status code 409, with default header values.
+
+Conflict. The resource cannot be changed in its current state; the error message says why.
+*/
+type DeleteSensitiveDataProfileConflict struct {
+
+	/* Trace-ID: submit to support if resolving an issue
+	 */
+	XCSTRACEID string
+
+	/* Request limit per minute.
+	 */
+	XRateLimitLimit int64
+
+	/* The number of requests remaining for the sliding one minute window.
+	 */
+	XRateLimitRemaining int64
+
+	Payload *models.Envelope
+}
+
+// IsSuccess returns true when this delete sensitive data profile conflict response has a 2xx status code
+func (o *DeleteSensitiveDataProfileConflict) IsSuccess() bool {
+	return false
+}
+
+// IsRedirect returns true when this delete sensitive data profile conflict response has a 3xx status code
+func (o *DeleteSensitiveDataProfileConflict) IsRedirect() bool {
+	return false
+}
+
+// IsClientError returns true when this delete sensitive data profile conflict response has a 4xx status code
+func (o *DeleteSensitiveDataProfileConflict) IsClientError() bool {
+	return true
+}
+
+// IsServerError returns true when this delete sensitive data profile conflict response has a 5xx status code
+func (o *DeleteSensitiveDataProfileConflict) IsServerError() bool {
+	return false
+}
+
+// IsCode returns true when this delete sensitive data profile conflict response a status code equal to that given
+func (o *DeleteSensitiveDataProfileConflict) IsCode(code int) bool {
+	return code == 409
+}
+
+// Code gets the status code for the delete sensitive data profile conflict response
+func (o *DeleteSensitiveDataProfileConflict) Code() int {
+	return 409
+}
+
+func (o *DeleteSensitiveDataProfileConflict) Error() string {
+	return fmt.Sprintf("[DELETE /seraphic-enterprise-browser/entities/sensitive-data-profiles/v1][%d] deleteSensitiveDataProfileConflict  %+v", 409, o.Payload)
+}
+
+func (o *DeleteSensitiveDataProfileConflict) String() string {
+	return fmt.Sprintf("[DELETE /seraphic-enterprise-browser/entities/sensitive-data-profiles/v1][%d] deleteSensitiveDataProfileConflict  %+v", 409, o.Payload)
+}
+
+func (o *DeleteSensitiveDataProfileConflict) GetPayload() *models.Envelope {
+	return o.Payload
+}
+
+func (o *DeleteSensitiveDataProfileConflict) readResponse(response runtime.ClientResponse, consumer runtime.Consumer, formats strfmt.Registry) error {
 
 	// hydrates response header X-CS-TRACEID
 	hdrXCSTRACEID := response.GetHeader("X-CS-TRACEID")

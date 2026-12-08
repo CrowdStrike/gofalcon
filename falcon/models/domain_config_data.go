@@ -48,7 +48,8 @@ type DomainConfigData struct {
 	Name string `json:"name,omitempty"`
 
 	// on prem
-	OnPrem *DomainOnPrem `json:"on_prem,omitempty"`
+	// Required: true
+	OnPrem *DomainOnPrem `json:"on_prem"`
 
 	// params
 	Params *DomainParams `json:"params,omitempty"`
@@ -156,8 +157,9 @@ func (m *DomainConfigData) validateImmutableParams(formats strfmt.Registry) erro
 }
 
 func (m *DomainConfigData) validateOnPrem(formats strfmt.Registry) error {
-	if swag.IsZero(m.OnPrem) { // not required
-		return nil
+
+	if err := validate.Required("on_prem", "body", m.OnPrem); err != nil {
+		return err
 	}
 
 	if m.OnPrem != nil {
@@ -264,10 +266,6 @@ func (m *DomainConfigData) contextValidateImmutableParams(ctx context.Context, f
 func (m *DomainConfigData) contextValidateOnPrem(ctx context.Context, formats strfmt.Registry) error {
 
 	if m.OnPrem != nil {
-
-		if swag.IsZero(m.OnPrem) { // not required
-			return nil
-		}
 
 		if err := m.OnPrem.ContextValidate(ctx, formats); err != nil {
 			if ve, ok := err.(*errors.Validation); ok {
