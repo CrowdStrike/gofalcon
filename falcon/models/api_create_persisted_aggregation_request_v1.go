@@ -45,6 +45,9 @@ type APICreatePersistedAggregationRequestV1 struct {
 	// Required: true
 	QueryString *string `json:"query_string"`
 
+	// Whether PA should be rollupable for future rollup functionality (defaults to false if not specified)
+	Rollupable bool `json:"rollupable,omitempty"`
+
 	// Schedule configuration
 	// Required: true
 	Schedule *APIPersistedAggregationSchedule `json:"schedule"`

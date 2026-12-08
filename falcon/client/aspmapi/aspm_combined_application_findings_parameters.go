@@ -96,7 +96,7 @@ type AspmCombinedApplicationFindingsParams struct {
 
 	/* Sort.
 
-	   Sort expression field|direction (e.g. key|desc). Supported per finding type; packages support 'key' and 'vulnerabilities'.
+	   Sort expression field|direction (e.g. key|desc). Supported per finding type; packages support 'key', 'vulnerabilities' and 'supply_chain' (supply_chain|desc puts supply chain exposed packages first).
 	*/
 	Sort *string
 

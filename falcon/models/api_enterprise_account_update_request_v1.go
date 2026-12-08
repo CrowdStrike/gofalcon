@@ -21,10 +21,10 @@ type APIEnterpriseAccountUpdateRequestV1 struct {
 	Domains []string `json:"domains"`
 
 	// id
-	ID string `json:"id,omitempty"`
+	ID *string `json:"id,omitempty"`
 
 	// name
-	Name string `json:"name,omitempty"`
+	Name *string `json:"name,omitempty"`
 }
 
 // Validate validates this api enterprise account update request v1

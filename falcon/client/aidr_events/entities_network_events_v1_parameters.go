@@ -63,7 +63,7 @@ type EntitiesNetworkEventsV1Params struct {
 
 	/* ID.
 
-	   A session ID. Accepts either the `AgenticSessionId` from GET /aidr/queries/executions/v1 (resolved automatically) or a ThreatGraph vertex key aisess:{aid}:{session_id}. This is session-scoped — pass a session ID, not a process ID.
+	   A session ID. Accepts either the `AgenticSessionId` from GET /aidr/queries/executions/v1 (resolved automatically) or a ThreatGraph vertex key aisess:{aid}:{session_id}. This is session-scoped — pass a session ID, not a process ID. An unknown session ID returns an empty result.
 	*/
 	ID string
 

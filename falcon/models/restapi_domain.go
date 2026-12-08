@@ -25,8 +25,14 @@ type RestapiDomain struct {
 	// The domain name
 	Domain string `json:"Domain,omitempty"`
 
+	// How the domain is used, one or more of the CKB DomainProperties values (e.g. `AdversaryControlled`, `DGA`, `Sinkholed`, `DynamicDNS`, `CDN`, `Legitimate`, `LegitimateCompromised`, `StrategicWebCompromise`, `URLShortener`, `FreeDomainProvider`, `HostingProvider`)
+	DomainProperties []string `json:"DomainProperties"`
+
 	// Date the domain record was last updated by the source
 	DomainUpdatedDate string `json:"DomainUpdatedDate,omitempty"`
+
+	// Dynamic DNS provider that owns the domain
+	DynamicDNSProvider string `json:"DynamicDNSProvider,omitempty"`
 
 	// Email addresses associated with the domain, by contact role
 	EmailAddresses []*RestapiEmailAddress `json:"EmailAddresses"`
@@ -70,8 +76,8 @@ type RestapiDomain struct {
 	// EPP status codes reported by the registrar
 	RegistrarStatus []string `json:"RegistrarStatus"`
 
-	// Categorical domain risk: NO_THREAT_LIKELY, LOW, MEDIUM, HIGH or CONFIRMED_THREAT
-	RiskScore string `json:"RiskScore,omitempty"`
+	// Entity operating the sinkhole for a sinkholed domain
+	SinkholeOwner string `json:"SinkholeOwner,omitempty"`
 
 	// Top-level domain
 	TLD string `json:"TLD,omitempty"`

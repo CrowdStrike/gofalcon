@@ -19,11 +19,11 @@ import (
 // swagger:model TimeFilter
 type TimeFilter struct {
 
-	// End of the window, RFC 3339.
+	// The end of the window, RFC 3339.
 	// Required: true
 	End *string `json:"end"`
 
-	// Start of the window, RFC 3339.
+	// The start of the window, RFC 3339.
 	// Required: true
 	Start *string `json:"start"`
 }

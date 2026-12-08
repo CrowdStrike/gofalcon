@@ -62,11 +62,23 @@ CombinedEcosystemSubsidiariesParams contains all the parameters to send to the A
 */
 type CombinedEcosystemSubsidiariesParams struct {
 
+	/* Cid.
+
+	   Customer ID.
+	*/
+	Cid *string
+
 	/* Filter.
 
 	   Filter ecosystem subsidiaries
 	*/
 	Filter *string
+
+	/* ID.
+
+	   ID.
+	*/
+	ID *string
 
 	/* Limit.
 
@@ -161,6 +173,17 @@ func (o *CombinedEcosystemSubsidiariesParams) SetHTTPClient(client *http.Client)
 	o.HTTPClient = client
 }
 
+// WithCid adds the cid to the combined ecosystem subsidiaries params
+func (o *CombinedEcosystemSubsidiariesParams) WithCid(cid *string) *CombinedEcosystemSubsidiariesParams {
+	o.SetCid(cid)
+	return o
+}
+
+// SetCid adds the cid to the combined ecosystem subsidiaries params
+func (o *CombinedEcosystemSubsidiariesParams) SetCid(cid *string) {
+	o.Cid = cid
+}
+
 // WithFilter adds the filter to the combined ecosystem subsidiaries params
 func (o *CombinedEcosystemSubsidiariesParams) WithFilter(filter *string) *CombinedEcosystemSubsidiariesParams {
 	o.SetFilter(filter)
@@ -170,6 +193,17 @@ func (o *CombinedEcosystemSubsidiariesParams) WithFilter(filter *string) *Combin
 // SetFilter adds the filter to the combined ecosystem subsidiaries params
 func (o *CombinedEcosystemSubsidiariesParams) SetFilter(filter *string) {
 	o.Filter = filter
+}
+
+// WithID adds the id to the combined ecosystem subsidiaries params
+func (o *CombinedEcosystemSubsidiariesParams) WithID(id *string) *CombinedEcosystemSubsidiariesParams {
+	o.SetID(id)
+	return o
+}
+
+// SetID adds the id to the combined ecosystem subsidiaries params
+func (o *CombinedEcosystemSubsidiariesParams) SetID(id *string) {
+	o.ID = id
 }
 
 // WithLimit adds the limit to the combined ecosystem subsidiaries params
@@ -224,6 +258,23 @@ func (o *CombinedEcosystemSubsidiariesParams) WriteToRequest(r runtime.ClientReq
 	}
 	var res []error
 
+	if o.Cid != nil {
+
+		// query param cid
+		var qrCid string
+
+		if o.Cid != nil {
+			qrCid = *o.Cid
+		}
+		qCid := qrCid
+		if qCid != "" {
+
+			if err := r.SetQueryParam("cid", qCid); err != nil {
+				return err
+			}
+		}
+	}
+
 	if o.Filter != nil {
 
 		// query param filter
@@ -236,6 +287,23 @@ func (o *CombinedEcosystemSubsidiariesParams) WriteToRequest(r runtime.ClientReq
 		if qFilter != "" {
 
 			if err := r.SetQueryParam("filter", qFilter); err != nil {
+				return err
+			}
+		}
+	}
+
+	if o.ID != nil {
+
+		// query param id
+		var qrID string
+
+		if o.ID != nil {
+			qrID = *o.ID
+		}
+		qID := qrID
+		if qID != "" {
+
+			if err := r.SetQueryParam("id", qID); err != nil {
 				return err
 			}
 		}

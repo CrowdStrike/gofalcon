@@ -33,6 +33,9 @@ type EvaluationsEvaluationResource struct {
 	// cloud scopes
 	CloudScopes []*ClassificationCloudScopeRule `json:"cloud_scopes"`
 
+	// cluster type
+	ClusterType string `json:"cluster_type,omitempty"`
+
 	// creation time
 	// Format: date-time
 	CreationTime strfmt.DateTime `json:"creation_time,omitempty"`
@@ -45,6 +48,9 @@ type EvaluationsEvaluationResource struct {
 
 	// namespace
 	Namespace string `json:"namespace,omitempty"`
+
+	// node type
+	NodeType string `json:"node_type,omitempty"`
 
 	// resource id
 	ResourceID string `json:"resource_id,omitempty"`

@@ -14,6 +14,7 @@ import (
 	"github.com/go-openapi/runtime"
 	"github.com/go-openapi/strfmt"
 	"github.com/go-openapi/swag"
+	"github.com/go-openapi/validate"
 
 	"github.com/crowdstrike/gofalcon/falcon/models"
 )
@@ -632,18 +633,62 @@ swagger:model DismissAffectedEntityV3Body
 */
 type DismissAffectedEntityV3Body struct {
 
-	// Snooze the dismiss for this many days (1-365). Omit to dismiss indefinitely
+	// Snooze the dismiss for this many days, 1-365 (0 is rejected). Omit to dismiss indefinitely
+	// Maximum: 365
+	// Minimum: 1
 	DurationInDays int64 `json:"duration_in_days,omitempty"`
 
 	// Comma separated list of entity names to dismiss
 	Entities string `json:"entities,omitempty"`
 
-	// Dismiss reason
+	// Dismiss reason, up to 200 characters
+	// Max Length: 200
 	Reason string `json:"reason,omitempty"`
 }
 
 // Validate validates this dismiss affected entity v3 body
 func (o *DismissAffectedEntityV3Body) Validate(formats strfmt.Registry) error {
+	var res []error
+
+	if err := o.validateDurationInDays(formats); err != nil {
+		res = append(res, err)
+	}
+
+	if err := o.validateReason(formats); err != nil {
+		res = append(res, err)
+	}
+
+	if len(res) > 0 {
+		return errors.CompositeValidationError(res...)
+	}
+	return nil
+}
+
+func (o *DismissAffectedEntityV3Body) validateDurationInDays(formats strfmt.Registry) error {
+	if swag.IsZero(o.DurationInDays) { // not required
+		return nil
+	}
+
+	if err := validate.MinimumInt("body"+"."+"duration_in_days", "body", o.DurationInDays, 1, false); err != nil {
+		return err
+	}
+
+	if err := validate.MaximumInt("body"+"."+"duration_in_days", "body", o.DurationInDays, 365, false); err != nil {
+		return err
+	}
+
+	return nil
+}
+
+func (o *DismissAffectedEntityV3Body) validateReason(formats strfmt.Registry) error {
+	if swag.IsZero(o.Reason) { // not required
+		return nil
+	}
+
+	if err := validate.MaxLength("body"+"."+"reason", "body", o.Reason, 200); err != nil {
+		return err
+	}
+
 	return nil
 }
 

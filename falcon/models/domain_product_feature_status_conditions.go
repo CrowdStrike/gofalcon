@@ -27,6 +27,9 @@ type DomainProductFeatureStatusConditions struct {
 	// Required: true
 	IsVisible *bool `json:"is_visible"`
 
+	// issue id
+	IssueID int32 `json:"issue_id,omitempty"`
+
 	// last transition
 	// Required: true
 	// Format: date-time

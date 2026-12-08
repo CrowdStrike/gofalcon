@@ -64,7 +64,7 @@ type GetHostMigrationIDsV1Params struct {
 
 	/* Filter.
 
-	   The filter expression that should be used to limit the results. Valid fields: source_cid, id, created_time, groups, static_host_groups, status, target_cid, migration_id, host_migration_id, hostgroups, hostname
+	   The filter expression that should be used to limit the results. Valid fields: id, created_time, host_migration_id, groups, hostgroups, status, target_cid, static_host_groups, hostname, source_cid, migration_id
 	*/
 	Filter *string
 

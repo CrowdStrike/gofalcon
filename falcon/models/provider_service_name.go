@@ -48,11 +48,20 @@ const (
 	// ProviderServiceNameBlobStorage captures enum value "Blob Storage"
 	ProviderServiceNameBlobStorage ProviderServiceName = "Blob Storage"
 
+	// ProviderServiceNameAzureTableStorage captures enum value "Azure Table Storage"
+	ProviderServiceNameAzureTableStorage ProviderServiceName = "Azure Table Storage"
+
+	// ProviderServiceNameAzureFiles captures enum value "Azure Files"
+	ProviderServiceNameAzureFiles ProviderServiceName = "Azure Files"
+
 	// ProviderServiceNameAzureVirtualMachine captures enum value "Azure Virtual Machine"
 	ProviderServiceNameAzureVirtualMachine ProviderServiceName = "Azure Virtual Machine"
 
 	// ProviderServiceNameGCSBucket captures enum value "GCS Bucket"
 	ProviderServiceNameGCSBucket ProviderServiceName = "GCS Bucket"
+
+	// ProviderServiceNameGCPComputeInstance captures enum value "GCP Compute Instance"
+	ProviderServiceNameGCPComputeInstance ProviderServiceName = "GCP Compute Instance"
 )
 
 // for schema
@@ -60,7 +69,7 @@ var providerServiceNameEnum []interface{}
 
 func init() {
 	var res []ProviderServiceName
-	if err := json.Unmarshal([]byte(`["S3","RDS","DynamoDB","Redshift","EC2","Blob Storage","Azure Virtual Machine","GCS Bucket"]`), &res); err != nil {
+	if err := json.Unmarshal([]byte(`["S3","RDS","DynamoDB","Redshift","EC2","Blob Storage","Azure Table Storage","Azure Files","Azure Virtual Machine","GCS Bucket","GCP Compute Instance"]`), &res); err != nil {
 		panic(err)
 	}
 	for _, v := range res {

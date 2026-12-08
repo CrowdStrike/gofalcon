@@ -17,6 +17,9 @@ import (
 // swagger:model dto.Project
 type DtoProject struct {
 
+	// organization id
+	OrganizationID string `json:"organization_id,omitempty"`
+
 	// project id
 	ProjectID string `json:"project_id,omitempty"`
 

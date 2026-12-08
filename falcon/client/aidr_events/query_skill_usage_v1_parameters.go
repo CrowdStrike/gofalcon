@@ -70,7 +70,7 @@ type QuerySkillUsageV1Params struct {
 
 	/* Limit.
 
-	   Maximum number of results to return (1-500, default 50)
+	   Maximum number of results to return (1-500, default 50). A limit above 200 is narrowed to 200
 	*/
 	Limit *int64
 
@@ -82,7 +82,7 @@ type QuerySkillUsageV1Params struct {
 
 	/* Offset.
 
-	   Pagination offset (0-1000)
+	   Pagination offset (0-400). Narrow time_range to page further
 	*/
 	Offset *int64
 

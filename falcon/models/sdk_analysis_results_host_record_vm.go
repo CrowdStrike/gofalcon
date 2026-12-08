@@ -27,13 +27,23 @@ type SdkAnalysisResultsHostRecordVM struct {
 	// Required: true
 	Aid *string `json:"aid"`
 
+	// asset id
+	AssetID string `json:"asset_id,omitempty"`
+
 	// cloud instance id
 	// Required: true
 	CloudInstanceID *string `json:"cloud_instance_id"`
 
+	// csrn
+	Csrn string `json:"csrn,omitempty"`
+
 	// device ip
 	// Required: true
 	DeviceIP *string `json:"device_ip"`
+
+	// host id
+	// Required: true
+	HostID *string `json:"host_id"`
 
 	// hostname
 	// Required: true
@@ -46,6 +56,9 @@ type SdkAnalysisResultsHostRecordVM struct {
 	// observed ip
 	// Required: true
 	ObservedIP *string `json:"observed_ip"`
+
+	// qualified csrn
+	QualifiedCsrn string `json:"qualified_csrn,omitempty"`
 }
 
 // Validate validates this sdk analysis results host record VM
@@ -65,6 +78,10 @@ func (m *SdkAnalysisResultsHostRecordVM) Validate(formats strfmt.Registry) error
 	}
 
 	if err := m.validateDeviceIP(formats); err != nil {
+		res = append(res, err)
+	}
+
+	if err := m.validateHostID(formats); err != nil {
 		res = append(res, err)
 	}
 
@@ -116,6 +133,15 @@ func (m *SdkAnalysisResultsHostRecordVM) validateCloudInstanceID(formats strfmt.
 func (m *SdkAnalysisResultsHostRecordVM) validateDeviceIP(formats strfmt.Registry) error {
 
 	if err := validate.Required("device_ip", "body", m.DeviceIP); err != nil {
+		return err
+	}
+
+	return nil
+}
+
+func (m *SdkAnalysisResultsHostRecordVM) validateHostID(formats strfmt.Registry) error {
+
+	if err := validate.Required("host_id", "body", m.HostID); err != nil {
 		return err
 	}
 

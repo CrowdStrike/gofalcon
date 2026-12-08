@@ -19,32 +19,32 @@ import (
 // swagger:model DestinationGroup
 type DestinationGroup struct {
 
-	// A list of classifications.
+	// Content classification names in the group.
 	Classification []string `json:"classification"`
 
-	// A list of countries.
+	// Countries in the group.
 	Countries []string `json:"countries"`
 
 	// The destination group description.
 	Description string `json:"description,omitempty"`
 
-	// A list of domains.
+	// Domain names in the group.
 	Domains []string `json:"domains"`
 
-	// A list of IP ranges.
+	// IP ranges in the group, each with range_from and range_to.
 	IpsRange []Object `json:"ipsRange"`
 
-	// A boolean indicating whether to match the specified IP addresses.
+	// Whether the group matches on singleIps and ipsRange.
 	MatchIps bool `json:"match_ips,omitempty"`
 
 	// The destination group name.
 	// Required: true
 	Name *string `json:"name"`
 
-	// A list of individual IP addresses.
+	// Individual IP addresses in the group.
 	SingleIps []string `json:"singleIps"`
 
-	// A list of top-level domains.
+	// Top-level domains in the group.
 	TopLevelDomains []string `json:"top_level_domains"`
 }
 

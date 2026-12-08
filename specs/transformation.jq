@@ -1275,3 +1275,14 @@
     | .definitions."models.APIDetectionResponse".properties.rule."$ref" = "#/definitions/models.APIDetectionRule"
     | del(.definitions.".rule")
   else . end
+
+# An array whose enum lists the permitted item values rather than permitted arrays: go-swagger reads
+# the values as [][]string and panics during init(), so importing gofalcon crashes the program.
+# patchdeployerapi.HostDeployment's error_categories and error_stages do this in the 12-07-2026 spec.
+# Move each such enum onto items, which is what it means.
+| .definitions |= map_values(
+    if (.properties | type) == "object" then
+      .properties |= map_values(
+        if .type == "array" and has("enum") and (.items | type) == "object" and (.items | has("enum") | not)
+        then .items.enum = .enum | del(.enum) else . end)
+    else . end)

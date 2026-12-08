@@ -40,6 +40,9 @@ type PatchdeployerapiHostDeploymentPatch struct {
 	// Required: true
 	PatchID *string `json:"patch_id"`
 
+	// selected patch id
+	SelectedPatchID string `json:"selected_patch_id,omitempty"`
+
 	// severity
 	// Required: true
 	Severity *string `json:"severity"`

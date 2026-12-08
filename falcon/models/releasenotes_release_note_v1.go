@@ -34,6 +34,9 @@ type ReleasenotesReleaseNoteV1 struct {
 	// Required: true
 	Notes []*ReleasenotesNoteDetail `json:"notes"`
 
+	// publish errors
+	PublishErrors []string `json:"publish_errors"`
+
 	// timestamp
 	// Required: true
 	// Format: date-time

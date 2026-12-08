@@ -63,7 +63,7 @@ type QueriesRolesV1Params struct {
 
 	/* Action.
 
-	   Actionable purpose of the query
+	   Determines the intended operation. Available values: grant, revoke. Defaults to grant.
 
 	   Default: "grant"
 	*/
@@ -71,13 +71,13 @@ type QueriesRolesV1Params struct {
 
 	/* Cid.
 
-	   Customer ID to get available roles for. Empty CID would result in Role IDs for current CID in view.
+	   Customer ID to get available roles for. Defaults to the caller's CID.
 	*/
 	Cid *string
 
 	/* UserUUID.
 
-	   User UUID to get available roles for. Empty User UUID would returns all roles IDs available for customer.
+	   User UUID to scope available roles for. When provided, results are filtered by the user's authorization for the given action. When omitted, results are scoped to the CID only.
 	*/
 	UserUUID *string
 

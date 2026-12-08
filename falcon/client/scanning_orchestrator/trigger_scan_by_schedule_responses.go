@@ -37,6 +37,12 @@ func (o *TriggerScanByScheduleReader) ReadResponse(response runtime.ClientRespon
 			return nil, err
 		}
 		return nil, result
+	case 401:
+		result := NewTriggerScanByScheduleUnauthorized()
+		if err := result.readResponse(response, consumer, o.formats); err != nil {
+			return nil, err
+		}
+		return nil, result
 	case 403:
 		result := NewTriggerScanByScheduleForbidden()
 		if err := result.readResponse(response, consumer, o.formats); err != nil {
@@ -45,6 +51,12 @@ func (o *TriggerScanByScheduleReader) ReadResponse(response runtime.ClientRespon
 		return nil, result
 	case 404:
 		result := NewTriggerScanByScheduleNotFound()
+		if err := result.readResponse(response, consumer, o.formats); err != nil {
+			return nil, err
+		}
+		return nil, result
+	case 409:
+		result := NewTriggerScanByScheduleConflict()
 		if err := result.readResponse(response, consumer, o.formats); err != nil {
 			return nil, err
 		}
@@ -292,6 +304,116 @@ func (o *TriggerScanByScheduleBadRequest) readResponse(response runtime.ClientRe
 	return nil
 }
 
+// NewTriggerScanByScheduleUnauthorized creates a TriggerScanByScheduleUnauthorized with default headers values
+func NewTriggerScanByScheduleUnauthorized() *TriggerScanByScheduleUnauthorized {
+	return &TriggerScanByScheduleUnauthorized{}
+}
+
+/*
+TriggerScanByScheduleUnauthorized describes a response with status code 401, with default header values.
+
+Unauthorized
+*/
+type TriggerScanByScheduleUnauthorized struct {
+
+	/* Trace-ID: submit to support if resolving an issue
+	 */
+	XCSTRACEID string
+
+	/* Request limit per minute.
+	 */
+	XRateLimitLimit int64
+
+	/* The number of requests remaining for the sliding one minute window.
+	 */
+	XRateLimitRemaining int64
+
+	Payload *models.MsaReplyMetaOnly
+}
+
+// IsSuccess returns true when this trigger scan by schedule unauthorized response has a 2xx status code
+func (o *TriggerScanByScheduleUnauthorized) IsSuccess() bool {
+	return false
+}
+
+// IsRedirect returns true when this trigger scan by schedule unauthorized response has a 3xx status code
+func (o *TriggerScanByScheduleUnauthorized) IsRedirect() bool {
+	return false
+}
+
+// IsClientError returns true when this trigger scan by schedule unauthorized response has a 4xx status code
+func (o *TriggerScanByScheduleUnauthorized) IsClientError() bool {
+	return true
+}
+
+// IsServerError returns true when this trigger scan by schedule unauthorized response has a 5xx status code
+func (o *TriggerScanByScheduleUnauthorized) IsServerError() bool {
+	return false
+}
+
+// IsCode returns true when this trigger scan by schedule unauthorized response a status code equal to that given
+func (o *TriggerScanByScheduleUnauthorized) IsCode(code int) bool {
+	return code == 401
+}
+
+// Code gets the status code for the trigger scan by schedule unauthorized response
+func (o *TriggerScanByScheduleUnauthorized) Code() int {
+	return 401
+}
+
+func (o *TriggerScanByScheduleUnauthorized) Error() string {
+	return fmt.Sprintf("[POST /agentless-scanning/entities/scan-by-schedule/v1][%d] triggerScanByScheduleUnauthorized  %+v", 401, o.Payload)
+}
+
+func (o *TriggerScanByScheduleUnauthorized) String() string {
+	return fmt.Sprintf("[POST /agentless-scanning/entities/scan-by-schedule/v1][%d] triggerScanByScheduleUnauthorized  %+v", 401, o.Payload)
+}
+
+func (o *TriggerScanByScheduleUnauthorized) GetPayload() *models.MsaReplyMetaOnly {
+	return o.Payload
+}
+
+func (o *TriggerScanByScheduleUnauthorized) readResponse(response runtime.ClientResponse, consumer runtime.Consumer, formats strfmt.Registry) error {
+
+	// hydrates response header X-CS-TRACEID
+	hdrXCSTRACEID := response.GetHeader("X-CS-TRACEID")
+
+	if hdrXCSTRACEID != "" {
+		o.XCSTRACEID = hdrXCSTRACEID
+	}
+
+	// hydrates response header X-RateLimit-Limit
+	hdrXRateLimitLimit := response.GetHeader("X-RateLimit-Limit")
+
+	if hdrXRateLimitLimit != "" {
+		valxRateLimitLimit, err := swag.ConvertInt64(hdrXRateLimitLimit)
+		if err != nil {
+			return errors.InvalidType("X-RateLimit-Limit", "header", "int64", hdrXRateLimitLimit)
+		}
+		o.XRateLimitLimit = valxRateLimitLimit
+	}
+
+	// hydrates response header X-RateLimit-Remaining
+	hdrXRateLimitRemaining := response.GetHeader("X-RateLimit-Remaining")
+
+	if hdrXRateLimitRemaining != "" {
+		valxRateLimitRemaining, err := swag.ConvertInt64(hdrXRateLimitRemaining)
+		if err != nil {
+			return errors.InvalidType("X-RateLimit-Remaining", "header", "int64", hdrXRateLimitRemaining)
+		}
+		o.XRateLimitRemaining = valxRateLimitRemaining
+	}
+
+	o.Payload = new(models.MsaReplyMetaOnly)
+
+	// response payload
+	if err := consumer.Consume(response.Body(), o.Payload); err != nil && err != io.EOF {
+		return err
+	}
+
+	return nil
+}
+
 // NewTriggerScanByScheduleForbidden creates a TriggerScanByScheduleForbidden with default headers values
 func NewTriggerScanByScheduleForbidden() *TriggerScanByScheduleForbidden {
 	return &TriggerScanByScheduleForbidden{}
@@ -472,6 +594,116 @@ func (o *TriggerScanByScheduleNotFound) GetPayload() *models.MsaspecResponseFiel
 }
 
 func (o *TriggerScanByScheduleNotFound) readResponse(response runtime.ClientResponse, consumer runtime.Consumer, formats strfmt.Registry) error {
+
+	// hydrates response header X-CS-TRACEID
+	hdrXCSTRACEID := response.GetHeader("X-CS-TRACEID")
+
+	if hdrXCSTRACEID != "" {
+		o.XCSTRACEID = hdrXCSTRACEID
+	}
+
+	// hydrates response header X-RateLimit-Limit
+	hdrXRateLimitLimit := response.GetHeader("X-RateLimit-Limit")
+
+	if hdrXRateLimitLimit != "" {
+		valxRateLimitLimit, err := swag.ConvertInt64(hdrXRateLimitLimit)
+		if err != nil {
+			return errors.InvalidType("X-RateLimit-Limit", "header", "int64", hdrXRateLimitLimit)
+		}
+		o.XRateLimitLimit = valxRateLimitLimit
+	}
+
+	// hydrates response header X-RateLimit-Remaining
+	hdrXRateLimitRemaining := response.GetHeader("X-RateLimit-Remaining")
+
+	if hdrXRateLimitRemaining != "" {
+		valxRateLimitRemaining, err := swag.ConvertInt64(hdrXRateLimitRemaining)
+		if err != nil {
+			return errors.InvalidType("X-RateLimit-Remaining", "header", "int64", hdrXRateLimitRemaining)
+		}
+		o.XRateLimitRemaining = valxRateLimitRemaining
+	}
+
+	o.Payload = new(models.MsaspecResponseFields)
+
+	// response payload
+	if err := consumer.Consume(response.Body(), o.Payload); err != nil && err != io.EOF {
+		return err
+	}
+
+	return nil
+}
+
+// NewTriggerScanByScheduleConflict creates a TriggerScanByScheduleConflict with default headers values
+func NewTriggerScanByScheduleConflict() *TriggerScanByScheduleConflict {
+	return &TriggerScanByScheduleConflict{}
+}
+
+/*
+TriggerScanByScheduleConflict describes a response with status code 409, with default header values.
+
+Conflict
+*/
+type TriggerScanByScheduleConflict struct {
+
+	/* Trace-ID: submit to support if resolving an issue
+	 */
+	XCSTRACEID string
+
+	/* Request limit per minute.
+	 */
+	XRateLimitLimit int64
+
+	/* The number of requests remaining for the sliding one minute window.
+	 */
+	XRateLimitRemaining int64
+
+	Payload *models.MsaspecResponseFields
+}
+
+// IsSuccess returns true when this trigger scan by schedule conflict response has a 2xx status code
+func (o *TriggerScanByScheduleConflict) IsSuccess() bool {
+	return false
+}
+
+// IsRedirect returns true when this trigger scan by schedule conflict response has a 3xx status code
+func (o *TriggerScanByScheduleConflict) IsRedirect() bool {
+	return false
+}
+
+// IsClientError returns true when this trigger scan by schedule conflict response has a 4xx status code
+func (o *TriggerScanByScheduleConflict) IsClientError() bool {
+	return true
+}
+
+// IsServerError returns true when this trigger scan by schedule conflict response has a 5xx status code
+func (o *TriggerScanByScheduleConflict) IsServerError() bool {
+	return false
+}
+
+// IsCode returns true when this trigger scan by schedule conflict response a status code equal to that given
+func (o *TriggerScanByScheduleConflict) IsCode(code int) bool {
+	return code == 409
+}
+
+// Code gets the status code for the trigger scan by schedule conflict response
+func (o *TriggerScanByScheduleConflict) Code() int {
+	return 409
+}
+
+func (o *TriggerScanByScheduleConflict) Error() string {
+	return fmt.Sprintf("[POST /agentless-scanning/entities/scan-by-schedule/v1][%d] triggerScanByScheduleConflict  %+v", 409, o.Payload)
+}
+
+func (o *TriggerScanByScheduleConflict) String() string {
+	return fmt.Sprintf("[POST /agentless-scanning/entities/scan-by-schedule/v1][%d] triggerScanByScheduleConflict  %+v", 409, o.Payload)
+}
+
+func (o *TriggerScanByScheduleConflict) GetPayload() *models.MsaspecResponseFields {
+	return o.Payload
+}
+
+func (o *TriggerScanByScheduleConflict) readResponse(response runtime.ClientResponse, consumer runtime.Consumer, formats strfmt.Registry) error {
 
 	// hydrates response header X-CS-TRACEID
 	hdrXCSTRACEID := response.GetHeader("X-CS-TRACEID")

@@ -31,7 +31,7 @@ type SuppressionrulesCreateSuppressionRuleRequest struct {
 	Name *string `json:"name"`
 
 	// rule selection filter
-	RuleSelectionFilter *SuppressionrulesRuleSelectionFilter `json:"rule_selection_filter,omitempty"`
+	RuleSelectionFilter *ApimodelsRuleSelectionFilter `json:"rule_selection_filter,omitempty"`
 
 	// rule selection type
 	// Required: true

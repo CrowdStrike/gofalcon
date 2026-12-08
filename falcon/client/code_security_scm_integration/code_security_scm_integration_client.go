@@ -290,7 +290,7 @@ func (a *Client) DeleteSCMConnection(params *DeleteSCMConnectionParams, opts ...
 }
 
 /*
-ExchangeGitHubAppCode exchanges a git hub app manifest code or complete registration after installation
+ExchangeGitHubAppCode starts git hub app creation exchange a manifest code or complete registration after installation
 */
 func (a *Client) ExchangeGitHubAppCode(params *ExchangeGitHubAppCodeParams, opts ...ClientOption) (*ExchangeGitHubAppCodeOK, error) {
 	// TODO: Validate the params before sending

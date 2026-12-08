@@ -72,6 +72,10 @@ type ModelsPod struct {
 	// Required: true
 	ContainerCount *int32 `json:"container_count"`
 
+	// container workload policy id
+	// Required: true
+	ContainerWorkloadPolicyID *string `json:"container_workload_policy_id"`
+
 	// containers
 	// Required: true
 	Containers []ModelsPodContainers `json:"containers"`
@@ -261,6 +265,10 @@ func (m *ModelsPod) Validate(formats strfmt.Registry) error {
 	}
 
 	if err := m.validateContainerCount(formats); err != nil {
+		res = append(res, err)
+	}
+
+	if err := m.validateContainerWorkloadPolicyID(formats); err != nil {
 		res = append(res, err)
 	}
 
@@ -528,6 +536,15 @@ func (m *ModelsPod) validateClusterName(formats strfmt.Registry) error {
 func (m *ModelsPod) validateContainerCount(formats strfmt.Registry) error {
 
 	if err := validate.Required("container_count", "body", m.ContainerCount); err != nil {
+		return err
+	}
+
+	return nil
+}
+
+func (m *ModelsPod) validateContainerWorkloadPolicyID(formats strfmt.Registry) error {
+
+	if err := validate.Required("container_workload_policy_id", "body", m.ContainerWorkloadPolicyID); err != nil {
 		return err
 	}
 

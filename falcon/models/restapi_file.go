@@ -22,6 +22,18 @@ type RestapiFile struct {
 	// App classification for the clean file
 	AppClassification []string `json:"AppClassification"`
 
+	// CRC32 checksum of the file
+	CRC32 int64 `json:"CRC32,omitempty"`
+
+	// PE compilers detected on the sample, one of: `Delphi`, `DotNET`, `VB`, `VBPcode`, `VC`, `MinGW`
+	Compiler []string `json:"Compiler"`
+
+	// Shannon entropy of the file contents; high values suggest packing or encryption
+	Entropy float64 `json:"Entropy,omitempty"`
+
+	// File names the sample was observed under, taken from the file paths linked to it
+	FileNames []string `json:"FileNames"`
+
 	// This can be one of: `C2Config`, `Phishing`, `ProxyScript`, `RansomNote`, `Certificate`, `JA3`, `PEResource`, `PEOverlay`, `PESection`
 	FileProperties []string `json:"FileProperties"`
 
@@ -34,17 +46,38 @@ type RestapiFile struct {
 	// Published filename(s) for the clean file
 	Filename []string `json:"Filename"`
 
+	// Hash of the PE import table, used to find samples sharing the same imports
+	Imphash string `json:"Imphash,omitempty"`
+
+	// PE installers detected on the sample (e.g. `NSIS`, `InnoSetup`, `InstallShield`)
+	Installer []string `json:"Installer"`
+
 	// MD5 hash of the file
 	MD5 string `json:"MD5,omitempty"`
 
+	// Detected content type of the file, per the WHATWG mimesniff specification
+	MIMEType string `json:"MIMEType,omitempty"`
+
 	// libmagic (file command) output on the sample
 	MagicFileType string `json:"MagicFileType,omitempty"`
+
+	// PEiD signature matches on the sample (e.g. `UPX v1.24`)
+	PEiD []string `json:"PEiD"`
+
+	// PE packers detected on the sample (e.g. `UPX`, `ASPack`, `Themida`)
+	Packer []string `json:"Packer"`
+
+	// Structural hash of the PE file
+	Pehash string `json:"Pehash,omitempty"`
 
 	// SHA1 hash of the file
 	SHA1 string `json:"SHA1,omitempty"`
 
 	// SHA256 hash of the file
 	SHA256 string `json:"SHA256,omitempty"`
+
+	// Fuzzy hash of the file, used to find near-identical samples
+	Ssdeep string `json:"Ssdeep,omitempty"`
 
 	// Known-good software matches for the clean file
 	Vendor []*RestapiVendor `json:"Vendor"`

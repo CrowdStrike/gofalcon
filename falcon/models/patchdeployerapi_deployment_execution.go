@@ -44,6 +44,14 @@ type PatchdeployerapiDeploymentExecution struct {
 	// initiated by
 	InitiatedBy string `json:"initiated_by,omitempty"`
 
+	// patches blocked
+	// Required: true
+	PatchesBlocked *int32 `json:"patches_blocked"`
+
+	// patches matched
+	// Required: true
+	PatchesMatched *int32 `json:"patches_matched"`
+
 	// patches targeted
 	// Required: true
 	PatchesTargeted *int32 `json:"patches_targeted"`
@@ -79,6 +87,14 @@ func (m *PatchdeployerapiDeploymentExecution) Validate(formats strfmt.Registry) 
 	}
 
 	if err := m.validateInitiatedAt(formats); err != nil {
+		res = append(res, err)
+	}
+
+	if err := m.validatePatchesBlocked(formats); err != nil {
+		res = append(res, err)
+	}
+
+	if err := m.validatePatchesMatched(formats); err != nil {
 		res = append(res, err)
 	}
 
@@ -157,6 +173,24 @@ func (m *PatchdeployerapiDeploymentExecution) validateInitiatedAt(formats strfmt
 	}
 
 	if err := validate.FormatOf("initiated_at", "body", "date-time", m.InitiatedAt.String(), formats); err != nil {
+		return err
+	}
+
+	return nil
+}
+
+func (m *PatchdeployerapiDeploymentExecution) validatePatchesBlocked(formats strfmt.Registry) error {
+
+	if err := validate.Required("patches_blocked", "body", m.PatchesBlocked); err != nil {
+		return err
+	}
+
+	return nil
+}
+
+func (m *PatchdeployerapiDeploymentExecution) validatePatchesMatched(formats strfmt.Registry) error {
+
+	if err := validate.Required("patches_matched", "body", m.PatchesMatched); err != nil {
 		return err
 	}
 

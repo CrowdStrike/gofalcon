@@ -64,19 +64,19 @@ type GetURLDomainListsParams struct {
 
 	/* Ids.
 
-	   One or more resource IDs.
+	   The IDs of the URL/domain integrations to retrieve. Comma-separate several IDs.
 	*/
 	Ids []string
 
 	/* Limit.
 
-	   Maximum items to return. Default 50.
+	   The maximum number of list entries to return. Default 50.
 	*/
 	Limit *int64
 
 	/* Skip.
 
-	   Number of items to skip. Default 0.
+	   The number of list entries to skip before returning results. Default 0.
 	*/
 	Skip *int64
 

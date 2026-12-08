@@ -19,10 +19,6 @@ import (
 // swagger:model msahandler.AgentResource
 type MsahandlerAgentResource struct {
 
-	// agent ids
-	// Required: true
-	AgentIds []string `json:"AgentIds"`
-
 	// agent name
 	AgentName string `json:"AgentName,omitempty"`
 
@@ -68,10 +64,6 @@ type MsahandlerAgentResource struct {
 func (m *MsahandlerAgentResource) Validate(formats strfmt.Registry) error {
 	var res []error
 
-	if err := m.validateAgentIds(formats); err != nil {
-		res = append(res, err)
-	}
-
 	if err := m.validateID(formats); err != nil {
 		res = append(res, err)
 	}
@@ -79,15 +71,6 @@ func (m *MsahandlerAgentResource) Validate(formats strfmt.Registry) error {
 	if len(res) > 0 {
 		return errors.CompositeValidationError(res...)
 	}
-	return nil
-}
-
-func (m *MsahandlerAgentResource) validateAgentIds(formats strfmt.Registry) error {
-
-	if err := validate.Required("AgentIds", "body", m.AgentIds); err != nil {
-		return err
-	}
-
 	return nil
 }
 

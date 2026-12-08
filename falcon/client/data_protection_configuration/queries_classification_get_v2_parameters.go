@@ -64,7 +64,7 @@ type QueriesClassificationGetV2Params struct {
 
 	/* Filter.
 
-	   Filter results by specific attributes , allowed attributes are [properties.protection_mode properties.sensitivity_labels name created_by modified_by modified_at properties.content_patterns properties.content_patterns_operator properties.file_types properties.web_sources created_at properties.evidence_duplication_enabled]
+	   Filter results by specific attributes , allowed attributes are [properties.file_types properties.sensitivity_labels cid name modified_by modified_at properties.content_patterns properties.content_patterns_operator properties.protection_mode properties.web_sources created_at created_by properties.evidence_duplication_enabled]
 	*/
 	Filter *string
 
@@ -84,7 +84,7 @@ type QueriesClassificationGetV2Params struct {
 
 	/* Sort.
 
-	   The property to sort by, allowed fields are :[name created_at modified_at]
+	   The property to sort by, allowed fields are :[created_at modified_at name]
 	*/
 	Sort *string
 

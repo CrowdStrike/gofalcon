@@ -22,6 +22,9 @@ type V2Trigger struct {
 	// event
 	Event string `json:"event,omitempty"`
 
+	// id
+	ID string `json:"id,omitempty"`
+
 	// name
 	Name string `json:"name,omitempty"`
 

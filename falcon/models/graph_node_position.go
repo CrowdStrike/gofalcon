@@ -23,6 +23,12 @@ type GraphNodePosition struct {
 	// Required: true
 	Anchor *string `json:"anchor"`
 
+	// The display height of the node as rendered in the UI.
+	Height float64 `json:"height,omitempty"`
+
+	// The display width of the node as rendered in the UI.
+	Width float64 `json:"width,omitempty"`
+
 	// x
 	// Required: true
 	X *float64 `json:"x"`

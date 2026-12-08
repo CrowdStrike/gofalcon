@@ -31,6 +31,12 @@ func (o *EntitiesEvalEvaluatorsV1Reader) ReadResponse(response runtime.ClientRes
 			return nil, err
 		}
 		return result, nil
+	case 400:
+		result := NewEntitiesEvalEvaluatorsV1BadRequest()
+		if err := result.readResponse(response, consumer, o.formats); err != nil {
+			return nil, err
+		}
+		return nil, result
 	case 401:
 		result := NewEntitiesEvalEvaluatorsV1Unauthorized()
 		if err := result.readResponse(response, consumer, o.formats); err != nil {
@@ -176,6 +182,116 @@ func (o *EntitiesEvalEvaluatorsV1OK) readResponse(response runtime.ClientRespons
 	return nil
 }
 
+// NewEntitiesEvalEvaluatorsV1BadRequest creates a EntitiesEvalEvaluatorsV1BadRequest with default headers values
+func NewEntitiesEvalEvaluatorsV1BadRequest() *EntitiesEvalEvaluatorsV1BadRequest {
+	return &EntitiesEvalEvaluatorsV1BadRequest{}
+}
+
+/*
+EntitiesEvalEvaluatorsV1BadRequest describes a response with status code 400, with default header values.
+
+Bad Request
+*/
+type EntitiesEvalEvaluatorsV1BadRequest struct {
+
+	/* Trace-ID: submit to support if resolving an issue
+	 */
+	XCSTRACEID string
+
+	/* Request limit per minute.
+	 */
+	XRateLimitLimit int64
+
+	/* The number of requests remaining for the sliding one minute window.
+	 */
+	XRateLimitRemaining int64
+
+	Payload *models.MsaspecResponseFields
+}
+
+// IsSuccess returns true when this entities eval evaluators v1 bad request response has a 2xx status code
+func (o *EntitiesEvalEvaluatorsV1BadRequest) IsSuccess() bool {
+	return false
+}
+
+// IsRedirect returns true when this entities eval evaluators v1 bad request response has a 3xx status code
+func (o *EntitiesEvalEvaluatorsV1BadRequest) IsRedirect() bool {
+	return false
+}
+
+// IsClientError returns true when this entities eval evaluators v1 bad request response has a 4xx status code
+func (o *EntitiesEvalEvaluatorsV1BadRequest) IsClientError() bool {
+	return true
+}
+
+// IsServerError returns true when this entities eval evaluators v1 bad request response has a 5xx status code
+func (o *EntitiesEvalEvaluatorsV1BadRequest) IsServerError() bool {
+	return false
+}
+
+// IsCode returns true when this entities eval evaluators v1 bad request response a status code equal to that given
+func (o *EntitiesEvalEvaluatorsV1BadRequest) IsCode(code int) bool {
+	return code == 400
+}
+
+// Code gets the status code for the entities eval evaluators v1 bad request response
+func (o *EntitiesEvalEvaluatorsV1BadRequest) Code() int {
+	return 400
+}
+
+func (o *EntitiesEvalEvaluatorsV1BadRequest) Error() string {
+	return fmt.Sprintf("[GET /agentic-studio-evals/entities/evaluators/v1][%d] entitiesEvalEvaluatorsV1BadRequest  %+v", 400, o.Payload)
+}
+
+func (o *EntitiesEvalEvaluatorsV1BadRequest) String() string {
+	return fmt.Sprintf("[GET /agentic-studio-evals/entities/evaluators/v1][%d] entitiesEvalEvaluatorsV1BadRequest  %+v", 400, o.Payload)
+}
+
+func (o *EntitiesEvalEvaluatorsV1BadRequest) GetPayload() *models.MsaspecResponseFields {
+	return o.Payload
+}
+
+func (o *EntitiesEvalEvaluatorsV1BadRequest) readResponse(response runtime.ClientResponse, consumer runtime.Consumer, formats strfmt.Registry) error {
+
+	// hydrates response header X-CS-TRACEID
+	hdrXCSTRACEID := response.GetHeader("X-CS-TRACEID")
+
+	if hdrXCSTRACEID != "" {
+		o.XCSTRACEID = hdrXCSTRACEID
+	}
+
+	// hydrates response header X-RateLimit-Limit
+	hdrXRateLimitLimit := response.GetHeader("X-RateLimit-Limit")
+
+	if hdrXRateLimitLimit != "" {
+		valxRateLimitLimit, err := swag.ConvertInt64(hdrXRateLimitLimit)
+		if err != nil {
+			return errors.InvalidType("X-RateLimit-Limit", "header", "int64", hdrXRateLimitLimit)
+		}
+		o.XRateLimitLimit = valxRateLimitLimit
+	}
+
+	// hydrates response header X-RateLimit-Remaining
+	hdrXRateLimitRemaining := response.GetHeader("X-RateLimit-Remaining")
+
+	if hdrXRateLimitRemaining != "" {
+		valxRateLimitRemaining, err := swag.ConvertInt64(hdrXRateLimitRemaining)
+		if err != nil {
+			return errors.InvalidType("X-RateLimit-Remaining", "header", "int64", hdrXRateLimitRemaining)
+		}
+		o.XRateLimitRemaining = valxRateLimitRemaining
+	}
+
+	o.Payload = new(models.MsaspecResponseFields)
+
+	// response payload
+	if err := consumer.Consume(response.Body(), o.Payload); err != nil && err != io.EOF {
+		return err
+	}
+
+	return nil
+}
+
 // NewEntitiesEvalEvaluatorsV1Unauthorized creates a EntitiesEvalEvaluatorsV1Unauthorized with default headers values
 func NewEntitiesEvalEvaluatorsV1Unauthorized() *EntitiesEvalEvaluatorsV1Unauthorized {
 	return &EntitiesEvalEvaluatorsV1Unauthorized{}
@@ -310,7 +426,7 @@ type EntitiesEvalEvaluatorsV1Forbidden struct {
 	 */
 	XRateLimitRemaining int64
 
-	Payload *models.MsaReplyMetaOnly
+	Payload *models.MsaspecResponseFields
 }
 
 // IsSuccess returns true when this entities eval evaluators v1 forbidden response has a 2xx status code
@@ -351,7 +467,7 @@ func (o *EntitiesEvalEvaluatorsV1Forbidden) String() string {
 	return fmt.Sprintf("[GET /agentic-studio-evals/entities/evaluators/v1][%d] entitiesEvalEvaluatorsV1Forbidden  %+v", 403, o.Payload)
 }
 
-func (o *EntitiesEvalEvaluatorsV1Forbidden) GetPayload() *models.MsaReplyMetaOnly {
+func (o *EntitiesEvalEvaluatorsV1Forbidden) GetPayload() *models.MsaspecResponseFields {
 	return o.Payload
 }
 
@@ -386,7 +502,7 @@ func (o *EntitiesEvalEvaluatorsV1Forbidden) readResponse(response runtime.Client
 		o.XRateLimitRemaining = valxRateLimitRemaining
 	}
 
-	o.Payload = new(models.MsaReplyMetaOnly)
+	o.Payload = new(models.MsaspecResponseFields)
 
 	// response payload
 	if err := consumer.Consume(response.Body(), o.Payload); err != nil && err != io.EOF {
@@ -534,7 +650,7 @@ type EntitiesEvalEvaluatorsV1TooManyRequests struct {
 	 */
 	XRateLimitRetryAfter int64
 
-	Payload *models.MsaReplyMetaOnly
+	Payload *models.MsaspecResponseFields
 }
 
 // IsSuccess returns true when this entities eval evaluators v1 too many requests response has a 2xx status code
@@ -575,7 +691,7 @@ func (o *EntitiesEvalEvaluatorsV1TooManyRequests) String() string {
 	return fmt.Sprintf("[GET /agentic-studio-evals/entities/evaluators/v1][%d] entitiesEvalEvaluatorsV1TooManyRequests  %+v", 429, o.Payload)
 }
 
-func (o *EntitiesEvalEvaluatorsV1TooManyRequests) GetPayload() *models.MsaReplyMetaOnly {
+func (o *EntitiesEvalEvaluatorsV1TooManyRequests) GetPayload() *models.MsaspecResponseFields {
 	return o.Payload
 }
 
@@ -621,7 +737,7 @@ func (o *EntitiesEvalEvaluatorsV1TooManyRequests) readResponse(response runtime.
 		o.XRateLimitRetryAfter = valxRateLimitRetryAfter
 	}
 
-	o.Payload = new(models.MsaReplyMetaOnly)
+	o.Payload = new(models.MsaspecResponseFields)
 
 	// response payload
 	if err := consumer.Consume(response.Body(), o.Payload); err != nil && err != io.EOF {

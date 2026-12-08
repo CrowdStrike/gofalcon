@@ -28,6 +28,9 @@ type MessagecenterCaseCreationRequestV2 struct {
 	// Required: true
 	Detections []*MessagesAlert `json:"detections"`
 
+	// Date the request should be completed by, as YYYY-MM-DD or RFC 3339. Only supported for request-for-information case types.
+	DueDate string `json:"due_date,omitempty"`
+
 	// incidents
 	// Required: true
 	Incidents []*MessagesIncident `json:"incidents"`

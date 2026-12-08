@@ -23,7 +23,7 @@ type RulePatch struct {
 	// Third-party extension names to add to the rule.
 	AddExtensionNames []string `json:"addExtensionNames"`
 
-	// Destination Groups to be added or removed from the specified rule.
+	// Destination groups to add to or remove from the rule.
 	Destinations interface{} `json:"destinations,omitempty"`
 
 	// Third-party extension IDs to remove from the rule.

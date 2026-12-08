@@ -12,7 +12,6 @@ import (
 	"github.com/go-openapi/errors"
 	"github.com/go-openapi/strfmt"
 	"github.com/go-openapi/swag"
-	"github.com/go-openapi/validate"
 )
 
 // RestapiLookupIndicator restapi lookup indicator
@@ -29,7 +28,7 @@ type RestapiLookupIndicator struct {
 	// certificates
 	Certificates []*RestapiX509Certificate `json:"Certificates"`
 
-	// Automated assessment of the indicator, one of: `Clean`, `LikelyBenign`, `Suspicious`, `Malicious`, `Unknown`. Derived from the available observations and NOT human reviewed, so it is a triage aid rather than a verdict: for files from the file reputation tags and `MaliciousConfidence`, for IP addresses from the honeypot observations under `IPv4Details.HoneypotIntelligence` and `MaliciousConfidence`, and for every other type from `MaliciousConfidence` alone. Absent when no source contributed to the indicator.
+	// Automated assessment of the indicator, one of: `Clean`, `LikelyBenign`, `Suspicious`, `LikelyMalicious`, `Malicious`, `Unknown`. Derived from the available observations and NOT human reviewed, so it is a triage aid rather than a verdict: an indicator CAO publishes (`PublishedIndicator`) is `Malicious`; otherwise files are assessed from their file reputation tags and known-good software matches, IP addresses from the honeypot observations under `ObservedActivity`, and domains from their DomainTools risk score. The most severe assessment wins, and `Unknown` means no observation classifies the indicator. Returned on lookup to premium callers only, and absent when no source contributed to the indicator.
 	Classification string `json:"Classification,omitempty"`
 
 	// coin address details
@@ -86,9 +85,8 @@ type RestapiLookupIndicator struct {
 	// publish date
 	PublishDate string `json:"PublishDate,omitempty"`
 
-	// Whether CAO publishes this indicator
-	// Required: true
-	PublishedIndicator *bool `json:"PublishedIndicator"`
+	// Whether CAO publishes this indicator. Returned on lookup to premium callers only
+	PublishedIndicator bool `json:"PublishedIndicator,omitempty"`
 
 	// reports
 	Reports []*RestapiReport `json:"Reports"`
@@ -166,10 +164,6 @@ func (m *RestapiLookupIndicator) Validate(formats strfmt.Registry) error {
 	}
 
 	if err := m.validateMITREAttacks(formats); err != nil {
-		res = append(res, err)
-	}
-
-	if err := m.validatePublishedIndicator(formats); err != nil {
 		res = append(res, err)
 	}
 
@@ -443,15 +437,6 @@ func (m *RestapiLookupIndicator) validateMITREAttacks(formats strfmt.Registry) e
 			}
 		}
 
-	}
-
-	return nil
-}
-
-func (m *RestapiLookupIndicator) validatePublishedIndicator(formats strfmt.Registry) error {
-
-	if err := validate.Required("PublishedIndicator", "body", m.PublishedIndicator); err != nil {
-		return err
 	}
 
 	return nil

@@ -81,7 +81,17 @@ type GetLookupFromPackageWithNamespaceV1Params struct {
 
 	/* Repository.
 
-	   name of repository
+	     Name of the view or repository (search domain) that holds the lookup file.
+
+	Common views for lookup files, with their name in Advanced Event Search in parentheses:
+
+	- search-all (All)
+	- investigate_view (Falcon)
+	- third-party (Third Party)
+	- falcon_for_it_view (IT Automation)
+	- audit_view (Query Audit)
+
+	The event_search_all view is deprecated and should not be used, use search-all instead. The views available depend on the subscriptions and permissions of the API client. Other repositories may also be available based on customer-specific configuration.
 	*/
 	Repository string
 

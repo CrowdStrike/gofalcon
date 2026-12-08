@@ -41,6 +41,9 @@ type ModelsPackageInfoType struct {
 	// package source
 	PackageSource string `json:"PackageSource,omitempty"`
 
+	// package URL
+	PackageURL string `json:"PackageURL,omitempty"`
+
 	// product
 	Product string `json:"Product,omitempty"`
 

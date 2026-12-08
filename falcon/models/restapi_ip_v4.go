@@ -33,8 +33,8 @@ type RestapiIPV4 struct {
 	// ISO 3166-1 alpha-2 code of the country the address is located in
 	CountryCode string `json:"CountryCode,omitempty"`
 
-	// Honeypot-derived observations for the IP, covering the last 30 days of activity
-	HoneypotIntelligence *RestapiHoneypotIntelligence `json:"HoneypotIntelligence,omitempty"`
+	// Internet-wide scan observations for the IP: open services, fingerprints, TLS details and known issues
+	ExternalExposure *RestapiExternalExposure `json:"ExternalExposure,omitempty"`
 
 	// This can be one of: `AdversaryControlled`, `CDN`, `PublicDNSResolver`, `CaptivePortal`, `DNSSinkhole`, `DNSRootServer`, `HoneypotHoneypot`, etc.
 	IPProperties []string `json:"IPProperties"`
@@ -45,6 +45,9 @@ type RestapiIPV4 struct {
 	// Internet service provider
 	ISP string `json:"ISP,omitempty"`
 
+	// Honeypot-derived observations for the IP, covering the last 30 days of activity
+	ObservedActivity *RestapiObservedActivity `json:"ObservedActivity,omitempty"`
+
 	// Organization associated with the address, often but not always the ISP
 	Organization string `json:"Organization,omitempty"`
 }
@@ -53,7 +56,11 @@ type RestapiIPV4 struct {
 func (m *RestapiIPV4) Validate(formats strfmt.Registry) error {
 	var res []error
 
-	if err := m.validateHoneypotIntelligence(formats); err != nil {
+	if err := m.validateExternalExposure(formats); err != nil {
+		res = append(res, err)
+	}
+
+	if err := m.validateObservedActivity(formats); err != nil {
 		res = append(res, err)
 	}
 
@@ -63,17 +70,36 @@ func (m *RestapiIPV4) Validate(formats strfmt.Registry) error {
 	return nil
 }
 
-func (m *RestapiIPV4) validateHoneypotIntelligence(formats strfmt.Registry) error {
-	if swag.IsZero(m.HoneypotIntelligence) { // not required
+func (m *RestapiIPV4) validateExternalExposure(formats strfmt.Registry) error {
+	if swag.IsZero(m.ExternalExposure) { // not required
 		return nil
 	}
 
-	if m.HoneypotIntelligence != nil {
-		if err := m.HoneypotIntelligence.Validate(formats); err != nil {
+	if m.ExternalExposure != nil {
+		if err := m.ExternalExposure.Validate(formats); err != nil {
 			if ve, ok := err.(*errors.Validation); ok {
-				return ve.ValidateName("HoneypotIntelligence")
+				return ve.ValidateName("ExternalExposure")
 			} else if ce, ok := err.(*errors.CompositeError); ok {
-				return ce.ValidateName("HoneypotIntelligence")
+				return ce.ValidateName("ExternalExposure")
+			}
+			return err
+		}
+	}
+
+	return nil
+}
+
+func (m *RestapiIPV4) validateObservedActivity(formats strfmt.Registry) error {
+	if swag.IsZero(m.ObservedActivity) { // not required
+		return nil
+	}
+
+	if m.ObservedActivity != nil {
+		if err := m.ObservedActivity.Validate(formats); err != nil {
+			if ve, ok := err.(*errors.Validation); ok {
+				return ve.ValidateName("ObservedActivity")
+			} else if ce, ok := err.(*errors.CompositeError); ok {
+				return ce.ValidateName("ObservedActivity")
 			}
 			return err
 		}
@@ -86,7 +112,11 @@ func (m *RestapiIPV4) validateHoneypotIntelligence(formats strfmt.Registry) erro
 func (m *RestapiIPV4) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
 	var res []error
 
-	if err := m.contextValidateHoneypotIntelligence(ctx, formats); err != nil {
+	if err := m.contextValidateExternalExposure(ctx, formats); err != nil {
+		res = append(res, err)
+	}
+
+	if err := m.contextValidateObservedActivity(ctx, formats); err != nil {
 		res = append(res, err)
 	}
 
@@ -96,19 +126,40 @@ func (m *RestapiIPV4) ContextValidate(ctx context.Context, formats strfmt.Regist
 	return nil
 }
 
-func (m *RestapiIPV4) contextValidateHoneypotIntelligence(ctx context.Context, formats strfmt.Registry) error {
+func (m *RestapiIPV4) contextValidateExternalExposure(ctx context.Context, formats strfmt.Registry) error {
 
-	if m.HoneypotIntelligence != nil {
+	if m.ExternalExposure != nil {
 
-		if swag.IsZero(m.HoneypotIntelligence) { // not required
+		if swag.IsZero(m.ExternalExposure) { // not required
 			return nil
 		}
 
-		if err := m.HoneypotIntelligence.ContextValidate(ctx, formats); err != nil {
+		if err := m.ExternalExposure.ContextValidate(ctx, formats); err != nil {
 			if ve, ok := err.(*errors.Validation); ok {
-				return ve.ValidateName("HoneypotIntelligence")
+				return ve.ValidateName("ExternalExposure")
 			} else if ce, ok := err.(*errors.CompositeError); ok {
-				return ce.ValidateName("HoneypotIntelligence")
+				return ce.ValidateName("ExternalExposure")
+			}
+			return err
+		}
+	}
+
+	return nil
+}
+
+func (m *RestapiIPV4) contextValidateObservedActivity(ctx context.Context, formats strfmt.Registry) error {
+
+	if m.ObservedActivity != nil {
+
+		if swag.IsZero(m.ObservedActivity) { // not required
+			return nil
+		}
+
+		if err := m.ObservedActivity.ContextValidate(ctx, formats); err != nil {
+			if ve, ok := err.(*errors.Validation); ok {
+				return ve.ValidateName("ObservedActivity")
+			} else if ce, ok := err.(*errors.CompositeError); ok {
+				return ce.ValidateName("ObservedActivity")
 			}
 			return err
 		}

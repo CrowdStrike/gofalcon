@@ -202,8 +202,8 @@ func (o *DeleteLookupFileParams) bindParamFilename(formats strfmt.Registry) []st
 		filenameIC = append(filenameIC, filenameIIV)
 	}
 
-	// items.CollectionFormat: "csv"
-	filenameIS := swag.JoinByFormat(filenameIC, "csv")
+	// items.CollectionFormat: "multi"
+	filenameIS := swag.JoinByFormat(filenameIC, "multi")
 
 	return filenameIS
 }

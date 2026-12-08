@@ -19,11 +19,11 @@ import (
 // swagger:model UrlDomainListRequest
 type URLDomainListRequest struct {
 
-	// The ID of the integration.
+	// The ID of the URL/domain integration to change.
 	// Required: true
 	IntegrationID *string `json:"integrationId"`
 
-	// List of URLs and domains.
+	// The URLs and domains to add or remove. Required, must be non-empty.
 	// Required: true
 	Urls []string `json:"urls"`
 }

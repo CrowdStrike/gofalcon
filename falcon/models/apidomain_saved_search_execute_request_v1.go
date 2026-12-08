@@ -34,6 +34,9 @@ type ApidomainSavedSearchExecuteRequestV1 struct {
 	// name
 	Name string `json:"name,omitempty"`
 
+	// next run interval
+	NextRunInterval *ClientNextRunInterval `json:"next_run_interval,omitempty"`
+
 	// parameters
 	Parameters interface{} `json:"parameters,omitempty"`
 
@@ -60,6 +63,10 @@ type ApidomainSavedSearchExecuteRequestV1 struct {
 func (m *ApidomainSavedSearchExecuteRequestV1) Validate(formats strfmt.Registry) error {
 	var res []error
 
+	if err := m.validateNextRunInterval(formats); err != nil {
+		res = append(res, err)
+	}
+
 	if err := m.validateWithIn(formats); err != nil {
 		res = append(res, err)
 	}
@@ -79,6 +86,25 @@ func (m *ApidomainSavedSearchExecuteRequestV1) Validate(formats strfmt.Registry)
 	if len(res) > 0 {
 		return errors.CompositeValidationError(res...)
 	}
+	return nil
+}
+
+func (m *ApidomainSavedSearchExecuteRequestV1) validateNextRunInterval(formats strfmt.Registry) error {
+	if swag.IsZero(m.NextRunInterval) { // not required
+		return nil
+	}
+
+	if m.NextRunInterval != nil {
+		if err := m.NextRunInterval.Validate(formats); err != nil {
+			if ve, ok := err.(*errors.Validation); ok {
+				return ve.ValidateName("next_run_interval")
+			} else if ce, ok := err.(*errors.CompositeError); ok {
+				return ce.ValidateName("next_run_interval")
+			}
+			return err
+		}
+	}
+
 	return nil
 }
 
@@ -169,6 +195,10 @@ func (m *ApidomainSavedSearchExecuteRequestV1) validateWithSort(formats strfmt.R
 func (m *ApidomainSavedSearchExecuteRequestV1) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
 	var res []error
 
+	if err := m.contextValidateNextRunInterval(ctx, formats); err != nil {
+		res = append(res, err)
+	}
+
 	if err := m.contextValidateWithIn(ctx, formats); err != nil {
 		res = append(res, err)
 	}
@@ -188,6 +218,27 @@ func (m *ApidomainSavedSearchExecuteRequestV1) ContextValidate(ctx context.Conte
 	if len(res) > 0 {
 		return errors.CompositeValidationError(res...)
 	}
+	return nil
+}
+
+func (m *ApidomainSavedSearchExecuteRequestV1) contextValidateNextRunInterval(ctx context.Context, formats strfmt.Registry) error {
+
+	if m.NextRunInterval != nil {
+
+		if swag.IsZero(m.NextRunInterval) { // not required
+			return nil
+		}
+
+		if err := m.NextRunInterval.ContextValidate(ctx, formats); err != nil {
+			if ve, ok := err.(*errors.Validation); ok {
+				return ve.ValidateName("next_run_interval")
+			} else if ce, ok := err.(*errors.CompositeError); ok {
+				return ce.ValidateName("next_run_interval")
+			}
+			return err
+		}
+	}
+
 	return nil
 }
 

@@ -27,6 +27,10 @@ type SupportedIntegrationWithCreationSchemaGetSupportedSaas struct {
 	// Required: true
 	ID *string `json:"id"`
 
+	// Is beta
+	// Required: true
+	IsBeta *bool `json:"is_beta"`
+
 	// Name
 	// Required: true
 	// Min Length: 1
@@ -42,6 +46,10 @@ func (m *SupportedIntegrationWithCreationSchemaGetSupportedSaas) Validate(format
 	}
 
 	if err := m.validateID(formats); err != nil {
+		res = append(res, err)
+	}
+
+	if err := m.validateIsBeta(formats); err != nil {
 		res = append(res, err)
 	}
 
@@ -78,6 +86,15 @@ func (m *SupportedIntegrationWithCreationSchemaGetSupportedSaas) validateCreatio
 func (m *SupportedIntegrationWithCreationSchemaGetSupportedSaas) validateID(formats strfmt.Registry) error {
 
 	if err := validate.Required("id", "body", m.ID); err != nil {
+		return err
+	}
+
+	return nil
+}
+
+func (m *SupportedIntegrationWithCreationSchemaGetSupportedSaas) validateIsBeta(formats strfmt.Registry) error {
+
+	if err := validate.Required("is_beta", "body", m.IsBeta); err != nil {
 		return err
 	}
 

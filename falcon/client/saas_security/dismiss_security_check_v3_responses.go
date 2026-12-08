@@ -14,6 +14,7 @@ import (
 	"github.com/go-openapi/runtime"
 	"github.com/go-openapi/strfmt"
 	"github.com/go-openapi/swag"
+	"github.com/go-openapi/validate"
 
 	"github.com/crowdstrike/gofalcon/falcon/models"
 )
@@ -32,6 +33,12 @@ func (o *DismissSecurityCheckV3Reader) ReadResponse(response runtime.ClientRespo
 			return nil, err
 		}
 		return result, nil
+	case 400:
+		result := NewDismissSecurityCheckV3BadRequest()
+		if err := result.readResponse(response, consumer, o.formats); err != nil {
+			return nil, err
+		}
+		return nil, result
 	case 401:
 		result := NewDismissSecurityCheckV3Unauthorized()
 		if err := result.readResponse(response, consumer, o.formats); err != nil {
@@ -40,6 +47,12 @@ func (o *DismissSecurityCheckV3Reader) ReadResponse(response runtime.ClientRespo
 		return nil, result
 	case 403:
 		result := NewDismissSecurityCheckV3Forbidden()
+		if err := result.readResponse(response, consumer, o.formats); err != nil {
+			return nil, err
+		}
+		return nil, result
+	case 404:
+		result := NewDismissSecurityCheckV3NotFound()
 		if err := result.readResponse(response, consumer, o.formats); err != nil {
 			return nil, err
 		}
@@ -166,6 +179,103 @@ func (o *DismissSecurityCheckV3OK) readResponse(response runtime.ClientResponse,
 	// response payload
 	if err := consumer.Consume(response.Body(), o.Payload); err != nil && err != io.EOF {
 		return err
+	}
+
+	return nil
+}
+
+// NewDismissSecurityCheckV3BadRequest creates a DismissSecurityCheckV3BadRequest with default headers values
+func NewDismissSecurityCheckV3BadRequest() *DismissSecurityCheckV3BadRequest {
+	return &DismissSecurityCheckV3BadRequest{}
+}
+
+/*
+DismissSecurityCheckV3BadRequest describes a response with status code 400, with default header values.
+
+Invalid Security Check ID or request body, e.g. duration_in_days outside 1-365, a reason over 200 characters or an unknown key. The error message says which
+*/
+type DismissSecurityCheckV3BadRequest struct {
+
+	/* Trace-ID: submit to support if resolving an issue
+	 */
+	XCSTRACEID string
+
+	/* Request limit per minute.
+	 */
+	XRateLimitLimit int64
+
+	/* The number of requests remaining for the sliding one minute window.
+	 */
+	XRateLimitRemaining int64
+}
+
+// IsSuccess returns true when this dismiss security check v3 bad request response has a 2xx status code
+func (o *DismissSecurityCheckV3BadRequest) IsSuccess() bool {
+	return false
+}
+
+// IsRedirect returns true when this dismiss security check v3 bad request response has a 3xx status code
+func (o *DismissSecurityCheckV3BadRequest) IsRedirect() bool {
+	return false
+}
+
+// IsClientError returns true when this dismiss security check v3 bad request response has a 4xx status code
+func (o *DismissSecurityCheckV3BadRequest) IsClientError() bool {
+	return true
+}
+
+// IsServerError returns true when this dismiss security check v3 bad request response has a 5xx status code
+func (o *DismissSecurityCheckV3BadRequest) IsServerError() bool {
+	return false
+}
+
+// IsCode returns true when this dismiss security check v3 bad request response a status code equal to that given
+func (o *DismissSecurityCheckV3BadRequest) IsCode(code int) bool {
+	return code == 400
+}
+
+// Code gets the status code for the dismiss security check v3 bad request response
+func (o *DismissSecurityCheckV3BadRequest) Code() int {
+	return 400
+}
+
+func (o *DismissSecurityCheckV3BadRequest) Error() string {
+	return fmt.Sprintf("[POST /saas-security/entities/check-dismiss/v3][%d] dismissSecurityCheckV3BadRequest ", 400)
+}
+
+func (o *DismissSecurityCheckV3BadRequest) String() string {
+	return fmt.Sprintf("[POST /saas-security/entities/check-dismiss/v3][%d] dismissSecurityCheckV3BadRequest ", 400)
+}
+
+func (o *DismissSecurityCheckV3BadRequest) readResponse(response runtime.ClientResponse, consumer runtime.Consumer, formats strfmt.Registry) error {
+
+	// hydrates response header X-CS-TRACEID
+	hdrXCSTRACEID := response.GetHeader("X-CS-TRACEID")
+
+	if hdrXCSTRACEID != "" {
+		o.XCSTRACEID = hdrXCSTRACEID
+	}
+
+	// hydrates response header X-RateLimit-Limit
+	hdrXRateLimitLimit := response.GetHeader("X-RateLimit-Limit")
+
+	if hdrXRateLimitLimit != "" {
+		valxRateLimitLimit, err := swag.ConvertInt64(hdrXRateLimitLimit)
+		if err != nil {
+			return errors.InvalidType("X-RateLimit-Limit", "header", "int64", hdrXRateLimitLimit)
+		}
+		o.XRateLimitLimit = valxRateLimitLimit
+	}
+
+	// hydrates response header X-RateLimit-Remaining
+	hdrXRateLimitRemaining := response.GetHeader("X-RateLimit-Remaining")
+
+	if hdrXRateLimitRemaining != "" {
+		valxRateLimitRemaining, err := swag.ConvertInt64(hdrXRateLimitRemaining)
+		if err != nil {
+			return errors.InvalidType("X-RateLimit-Remaining", "header", "int64", hdrXRateLimitRemaining)
+		}
+		o.XRateLimitRemaining = valxRateLimitRemaining
 	}
 
 	return nil
@@ -386,6 +496,103 @@ func (o *DismissSecurityCheckV3Forbidden) readResponse(response runtime.ClientRe
 	// response payload
 	if err := consumer.Consume(response.Body(), o.Payload); err != nil && err != io.EOF {
 		return err
+	}
+
+	return nil
+}
+
+// NewDismissSecurityCheckV3NotFound creates a DismissSecurityCheckV3NotFound with default headers values
+func NewDismissSecurityCheckV3NotFound() *DismissSecurityCheckV3NotFound {
+	return &DismissSecurityCheckV3NotFound{}
+}
+
+/*
+DismissSecurityCheckV3NotFound describes a response with status code 404, with default header values.
+
+No security check with this ID in the account
+*/
+type DismissSecurityCheckV3NotFound struct {
+
+	/* Trace-ID: submit to support if resolving an issue
+	 */
+	XCSTRACEID string
+
+	/* Request limit per minute.
+	 */
+	XRateLimitLimit int64
+
+	/* The number of requests remaining for the sliding one minute window.
+	 */
+	XRateLimitRemaining int64
+}
+
+// IsSuccess returns true when this dismiss security check v3 not found response has a 2xx status code
+func (o *DismissSecurityCheckV3NotFound) IsSuccess() bool {
+	return false
+}
+
+// IsRedirect returns true when this dismiss security check v3 not found response has a 3xx status code
+func (o *DismissSecurityCheckV3NotFound) IsRedirect() bool {
+	return false
+}
+
+// IsClientError returns true when this dismiss security check v3 not found response has a 4xx status code
+func (o *DismissSecurityCheckV3NotFound) IsClientError() bool {
+	return true
+}
+
+// IsServerError returns true when this dismiss security check v3 not found response has a 5xx status code
+func (o *DismissSecurityCheckV3NotFound) IsServerError() bool {
+	return false
+}
+
+// IsCode returns true when this dismiss security check v3 not found response a status code equal to that given
+func (o *DismissSecurityCheckV3NotFound) IsCode(code int) bool {
+	return code == 404
+}
+
+// Code gets the status code for the dismiss security check v3 not found response
+func (o *DismissSecurityCheckV3NotFound) Code() int {
+	return 404
+}
+
+func (o *DismissSecurityCheckV3NotFound) Error() string {
+	return fmt.Sprintf("[POST /saas-security/entities/check-dismiss/v3][%d] dismissSecurityCheckV3NotFound ", 404)
+}
+
+func (o *DismissSecurityCheckV3NotFound) String() string {
+	return fmt.Sprintf("[POST /saas-security/entities/check-dismiss/v3][%d] dismissSecurityCheckV3NotFound ", 404)
+}
+
+func (o *DismissSecurityCheckV3NotFound) readResponse(response runtime.ClientResponse, consumer runtime.Consumer, formats strfmt.Registry) error {
+
+	// hydrates response header X-CS-TRACEID
+	hdrXCSTRACEID := response.GetHeader("X-CS-TRACEID")
+
+	if hdrXCSTRACEID != "" {
+		o.XCSTRACEID = hdrXCSTRACEID
+	}
+
+	// hydrates response header X-RateLimit-Limit
+	hdrXRateLimitLimit := response.GetHeader("X-RateLimit-Limit")
+
+	if hdrXRateLimitLimit != "" {
+		valxRateLimitLimit, err := swag.ConvertInt64(hdrXRateLimitLimit)
+		if err != nil {
+			return errors.InvalidType("X-RateLimit-Limit", "header", "int64", hdrXRateLimitLimit)
+		}
+		o.XRateLimitLimit = valxRateLimitLimit
+	}
+
+	// hydrates response header X-RateLimit-Remaining
+	hdrXRateLimitRemaining := response.GetHeader("X-RateLimit-Remaining")
+
+	if hdrXRateLimitRemaining != "" {
+		valxRateLimitRemaining, err := swag.ConvertInt64(hdrXRateLimitRemaining)
+		if err != nil {
+			return errors.InvalidType("X-RateLimit-Remaining", "header", "int64", hdrXRateLimitRemaining)
+		}
+		o.XRateLimitRemaining = valxRateLimitRemaining
 	}
 
 	return nil
@@ -632,15 +839,59 @@ swagger:model DismissSecurityCheckV3Body
 */
 type DismissSecurityCheckV3Body struct {
 
-	// Snooze the dismiss for this many days (1-365). Omit to dismiss indefinitely
+	// Snooze the dismiss for this many days, 1-365 (0 is rejected). Omit to dismiss indefinitely
+	// Maximum: 365
+	// Minimum: 1
 	DurationInDays int64 `json:"duration_in_days,omitempty"`
 
-	// Dismiss reason
+	// Dismiss reason, up to 200 characters. Recorded on the check's timeline
+	// Max Length: 200
 	Reason string `json:"reason,omitempty"`
 }
 
 // Validate validates this dismiss security check v3 body
 func (o *DismissSecurityCheckV3Body) Validate(formats strfmt.Registry) error {
+	var res []error
+
+	if err := o.validateDurationInDays(formats); err != nil {
+		res = append(res, err)
+	}
+
+	if err := o.validateReason(formats); err != nil {
+		res = append(res, err)
+	}
+
+	if len(res) > 0 {
+		return errors.CompositeValidationError(res...)
+	}
+	return nil
+}
+
+func (o *DismissSecurityCheckV3Body) validateDurationInDays(formats strfmt.Registry) error {
+	if swag.IsZero(o.DurationInDays) { // not required
+		return nil
+	}
+
+	if err := validate.MinimumInt("body"+"."+"duration_in_days", "body", o.DurationInDays, 1, false); err != nil {
+		return err
+	}
+
+	if err := validate.MaximumInt("body"+"."+"duration_in_days", "body", o.DurationInDays, 365, false); err != nil {
+		return err
+	}
+
+	return nil
+}
+
+func (o *DismissSecurityCheckV3Body) validateReason(formats strfmt.Registry) error {
+	if swag.IsZero(o.Reason) { // not required
+		return nil
+	}
+
+	if err := validate.MaxLength("body"+"."+"reason", "body", o.Reason, 200); err != nil {
+		return err
+	}
+
 	return nil
 }
 
