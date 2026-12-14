@@ -100,7 +100,7 @@ type RisksUnionCloudRisk struct {
 	Provider *string `json:"provider"`
 
 	// remediation plan
-	RemediationPlan string `json:"remediation_plan,omitempty"`
+	RemediationPlan *RisksRemediationPlan `json:"remediation_plan,omitempty"`
 
 	// resolved at
 	// Format: date-time
@@ -110,7 +110,7 @@ type RisksUnionCloudRisk struct {
 	RiskFactors []RisksRiskInterface `json:"risk_factors"`
 
 	// risk summary
-	RiskSummary string `json:"risk_summary,omitempty"`
+	RiskSummary *RisksRiskSummary `json:"risk_summary,omitempty"`
 
 	// rule description
 	// Required: true
@@ -216,7 +216,15 @@ func (m *RisksUnionCloudRisk) Validate(formats strfmt.Registry) error {
 		res = append(res, err)
 	}
 
+	if err := m.validateRemediationPlan(formats); err != nil {
+		res = append(res, err)
+	}
+
 	if err := m.validateResolvedAt(formats); err != nil {
+		res = append(res, err)
+	}
+
+	if err := m.validateRiskSummary(formats); err != nil {
 		res = append(res, err)
 	}
 
@@ -445,6 +453,25 @@ func (m *RisksUnionCloudRisk) validateProvider(formats strfmt.Registry) error {
 	return nil
 }
 
+func (m *RisksUnionCloudRisk) validateRemediationPlan(formats strfmt.Registry) error {
+	if swag.IsZero(m.RemediationPlan) { // not required
+		return nil
+	}
+
+	if m.RemediationPlan != nil {
+		if err := m.RemediationPlan.Validate(formats); err != nil {
+			if ve, ok := err.(*errors.Validation); ok {
+				return ve.ValidateName("remediation_plan")
+			} else if ce, ok := err.(*errors.CompositeError); ok {
+				return ce.ValidateName("remediation_plan")
+			}
+			return err
+		}
+	}
+
+	return nil
+}
+
 func (m *RisksUnionCloudRisk) validateResolvedAt(formats strfmt.Registry) error {
 	if swag.IsZero(m.ResolvedAt) { // not required
 		return nil
@@ -452,6 +479,25 @@ func (m *RisksUnionCloudRisk) validateResolvedAt(formats strfmt.Registry) error 
 
 	if err := validate.FormatOf("resolved_at", "body", "date-time", m.ResolvedAt.String(), formats); err != nil {
 		return err
+	}
+
+	return nil
+}
+
+func (m *RisksUnionCloudRisk) validateRiskSummary(formats strfmt.Registry) error {
+	if swag.IsZero(m.RiskSummary) { // not required
+		return nil
+	}
+
+	if m.RiskSummary != nil {
+		if err := m.RiskSummary.Validate(formats); err != nil {
+			if ve, ok := err.(*errors.Validation); ok {
+				return ve.ValidateName("risk_summary")
+			} else if ce, ok := err.(*errors.CompositeError); ok {
+				return ce.ValidateName("risk_summary")
+			}
+			return err
+		}
 	}
 
 	return nil
@@ -551,6 +597,14 @@ func (m *RisksUnionCloudRisk) ContextValidate(ctx context.Context, formats strfm
 		res = append(res, err)
 	}
 
+	if err := m.contextValidateRemediationPlan(ctx, formats); err != nil {
+		res = append(res, err)
+	}
+
+	if err := m.contextValidateRiskSummary(ctx, formats); err != nil {
+		res = append(res, err)
+	}
+
 	if err := m.contextValidateSuppression(ctx, formats); err != nil {
 		res = append(res, err)
 	}
@@ -599,6 +653,48 @@ func (m *RisksUnionCloudRisk) contextValidateGraph(ctx context.Context, formats 
 				return ve.ValidateName("graph")
 			} else if ce, ok := err.(*errors.CompositeError); ok {
 				return ce.ValidateName("graph")
+			}
+			return err
+		}
+	}
+
+	return nil
+}
+
+func (m *RisksUnionCloudRisk) contextValidateRemediationPlan(ctx context.Context, formats strfmt.Registry) error {
+
+	if m.RemediationPlan != nil {
+
+		if swag.IsZero(m.RemediationPlan) { // not required
+			return nil
+		}
+
+		if err := m.RemediationPlan.ContextValidate(ctx, formats); err != nil {
+			if ve, ok := err.(*errors.Validation); ok {
+				return ve.ValidateName("remediation_plan")
+			} else if ce, ok := err.(*errors.CompositeError); ok {
+				return ce.ValidateName("remediation_plan")
+			}
+			return err
+		}
+	}
+
+	return nil
+}
+
+func (m *RisksUnionCloudRisk) contextValidateRiskSummary(ctx context.Context, formats strfmt.Registry) error {
+
+	if m.RiskSummary != nil {
+
+		if swag.IsZero(m.RiskSummary) { // not required
+			return nil
+		}
+
+		if err := m.RiskSummary.ContextValidate(ctx, formats); err != nil {
+			if ve, ok := err.(*errors.Validation); ok {
+				return ve.ValidateName("risk_summary")
+			} else if ce, ok := err.(*errors.CompositeError); ok {
+				return ce.ValidateName("risk_summary")
 			}
 			return err
 		}
