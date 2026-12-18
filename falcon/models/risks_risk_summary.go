@@ -8,8 +8,10 @@ package models
 import (
 	"context"
 
+	"github.com/go-openapi/errors"
 	"github.com/go-openapi/strfmt"
 	"github.com/go-openapi/swag"
+	"github.com/go-openapi/validate"
 )
 
 // RisksRiskSummary risks risk summary
@@ -18,6 +20,7 @@ import (
 type RisksRiskSummary struct {
 
 	// adversaries
+	// Required: true
 	Adversaries []string `json:"adversaries"`
 
 	// narrative
@@ -32,6 +35,24 @@ type RisksRiskSummary struct {
 
 // Validate validates this risks risk summary
 func (m *RisksRiskSummary) Validate(formats strfmt.Registry) error {
+	var res []error
+
+	if err := m.validateAdversaries(formats); err != nil {
+		res = append(res, err)
+	}
+
+	if len(res) > 0 {
+		return errors.CompositeValidationError(res...)
+	}
+	return nil
+}
+
+func (m *RisksRiskSummary) validateAdversaries(formats strfmt.Registry) error {
+
+	if err := validate.Required("adversaries", "body", m.Adversaries); err != nil {
+		return err
+	}
+
 	return nil
 }
 

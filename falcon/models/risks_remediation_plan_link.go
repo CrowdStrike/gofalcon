@@ -12,10 +12,10 @@ import (
 	"github.com/go-openapi/swag"
 )
 
-// RisksRemediationLink risks remediation link
+// RisksRemediationPlanLink risks remediation plan link
 //
-// swagger:model risks.RemediationLink
-type RisksRemediationLink struct {
+// swagger:model risks.RemediationPlanLink
+type RisksRemediationPlanLink struct {
 
 	// label
 	Label string `json:"label,omitempty"`
@@ -24,18 +24,18 @@ type RisksRemediationLink struct {
 	Target string `json:"target,omitempty"`
 }
 
-// Validate validates this risks remediation link
-func (m *RisksRemediationLink) Validate(formats strfmt.Registry) error {
+// Validate validates this risks remediation plan link
+func (m *RisksRemediationPlanLink) Validate(formats strfmt.Registry) error {
 	return nil
 }
 
-// ContextValidate validates this risks remediation link based on context it is used
-func (m *RisksRemediationLink) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+// ContextValidate validates this risks remediation plan link based on context it is used
+func (m *RisksRemediationPlanLink) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
 	return nil
 }
 
 // MarshalBinary interface implementation
-func (m *RisksRemediationLink) MarshalBinary() ([]byte, error) {
+func (m *RisksRemediationPlanLink) MarshalBinary() ([]byte, error) {
 	if m == nil {
 		return nil, nil
 	}
@@ -43,8 +43,8 @@ func (m *RisksRemediationLink) MarshalBinary() ([]byte, error) {
 }
 
 // UnmarshalBinary interface implementation
-func (m *RisksRemediationLink) UnmarshalBinary(b []byte) error {
-	var res RisksRemediationLink
+func (m *RisksRemediationPlanLink) UnmarshalBinary(b []byte) error {
+	var res RisksRemediationPlanLink
 	if err := swag.ReadJSON(b, &res); err != nil {
 		return err
 	}
@@ -52,9 +52,9 @@ func (m *RisksRemediationLink) UnmarshalBinary(b []byte) error {
 	return nil
 }
 
-// String returns the JSON body of this risks remediation link. It implements
+// String returns the JSON body of this risks remediation plan link. It implements
 // fmt.Stringer so that %v and %+v render the value instead of a pointer address.
-func (m *RisksRemediationLink) String() string {
+func (m *RisksRemediationPlanLink) String() string {
 	if m == nil {
 		return "<nil>"
 	}

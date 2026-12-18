@@ -20,7 +20,7 @@ import (
 type RisksRemediationPlan struct {
 
 	// steps
-	Steps []*RisksRemediationStep `json:"steps"`
+	Steps []*RisksRemediationPlanStep `json:"steps"`
 
 	// summary
 	Summary string `json:"summary,omitempty"`
