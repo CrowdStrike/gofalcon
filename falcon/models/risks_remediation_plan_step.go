@@ -14,10 +14,10 @@ import (
 	"github.com/go-openapi/swag"
 )
 
-// RisksRemediationStep risks remediation step
+// RisksRemediationPlanStep risks remediation plan step
 //
-// swagger:model risks.RemediationStep
-type RisksRemediationStep struct {
+// swagger:model risks.RemediationPlanStep
+type RisksRemediationPlanStep struct {
 
 	// confidence
 	Confidence string `json:"confidence,omitempty"`
@@ -29,10 +29,13 @@ type RisksRemediationStep struct {
 	EstimatedTime string `json:"estimated_time,omitempty"`
 
 	// links
-	Links []*RisksRemediationLink `json:"links"`
+	Links []*RisksRemediationPlanLink `json:"links"`
 
 	// prerequisites
 	Prerequisites []string `json:"prerequisites"`
+
+	// severity
+	Severity string `json:"severity,omitempty"`
 
 	// title
 	Title string `json:"title,omitempty"`
@@ -41,8 +44,8 @@ type RisksRemediationStep struct {
 	Validations []string `json:"validations"`
 }
 
-// Validate validates this risks remediation step
-func (m *RisksRemediationStep) Validate(formats strfmt.Registry) error {
+// Validate validates this risks remediation plan step
+func (m *RisksRemediationPlanStep) Validate(formats strfmt.Registry) error {
 	var res []error
 
 	if err := m.validateLinks(formats); err != nil {
@@ -55,7 +58,7 @@ func (m *RisksRemediationStep) Validate(formats strfmt.Registry) error {
 	return nil
 }
 
-func (m *RisksRemediationStep) validateLinks(formats strfmt.Registry) error {
+func (m *RisksRemediationPlanStep) validateLinks(formats strfmt.Registry) error {
 	if swag.IsZero(m.Links) { // not required
 		return nil
 	}
@@ -81,8 +84,8 @@ func (m *RisksRemediationStep) validateLinks(formats strfmt.Registry) error {
 	return nil
 }
 
-// ContextValidate validate this risks remediation step based on the context it is used
-func (m *RisksRemediationStep) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+// ContextValidate validate this risks remediation plan step based on the context it is used
+func (m *RisksRemediationPlanStep) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
 	var res []error
 
 	if err := m.contextValidateLinks(ctx, formats); err != nil {
@@ -95,7 +98,7 @@ func (m *RisksRemediationStep) ContextValidate(ctx context.Context, formats strf
 	return nil
 }
 
-func (m *RisksRemediationStep) contextValidateLinks(ctx context.Context, formats strfmt.Registry) error {
+func (m *RisksRemediationPlanStep) contextValidateLinks(ctx context.Context, formats strfmt.Registry) error {
 
 	for i := 0; i < len(m.Links); i++ {
 
@@ -121,7 +124,7 @@ func (m *RisksRemediationStep) contextValidateLinks(ctx context.Context, formats
 }
 
 // MarshalBinary interface implementation
-func (m *RisksRemediationStep) MarshalBinary() ([]byte, error) {
+func (m *RisksRemediationPlanStep) MarshalBinary() ([]byte, error) {
 	if m == nil {
 		return nil, nil
 	}
@@ -129,8 +132,8 @@ func (m *RisksRemediationStep) MarshalBinary() ([]byte, error) {
 }
 
 // UnmarshalBinary interface implementation
-func (m *RisksRemediationStep) UnmarshalBinary(b []byte) error {
-	var res RisksRemediationStep
+func (m *RisksRemediationPlanStep) UnmarshalBinary(b []byte) error {
+	var res RisksRemediationPlanStep
 	if err := swag.ReadJSON(b, &res); err != nil {
 		return err
 	}
@@ -138,9 +141,9 @@ func (m *RisksRemediationStep) UnmarshalBinary(b []byte) error {
 	return nil
 }
 
-// String returns the JSON body of this risks remediation step. It implements
+// String returns the JSON body of this risks remediation plan step. It implements
 // fmt.Stringer so that %v and %+v render the value instead of a pointer address.
-func (m *RisksRemediationStep) String() string {
+func (m *RisksRemediationPlanStep) String() string {
 	if m == nil {
 		return "<nil>"
 	}
