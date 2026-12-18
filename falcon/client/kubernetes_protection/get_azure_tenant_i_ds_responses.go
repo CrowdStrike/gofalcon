@@ -55,6 +55,12 @@ func (o *GetAzureTenantIDsReader) ReadResponse(response runtime.ClientResponse, 
 			return nil, err
 		}
 		return nil, result
+	case 404:
+		result := NewGetAzureTenantIDsNotFound()
+		if err := result.readResponse(response, consumer, o.formats); err != nil {
+			return nil, err
+		}
+		return nil, result
 	case 429:
 		result := NewGetAzureTenantIDsTooManyRequests()
 		if err := result.readResponse(response, consumer, o.formats); err != nil {
@@ -613,6 +619,116 @@ func (o *GetAzureTenantIDsForbidden) readResponse(response runtime.ClientRespons
 	}
 
 	o.Payload = new(models.MsaReplyMetaOnly)
+
+	// response payload
+	if err := consumer.Consume(response.Body(), o.Payload); err != nil && err != io.EOF {
+		return err
+	}
+
+	return nil
+}
+
+// NewGetAzureTenantIDsNotFound creates a GetAzureTenantIDsNotFound with default headers values
+func NewGetAzureTenantIDsNotFound() *GetAzureTenantIDsNotFound {
+	return &GetAzureTenantIDsNotFound{}
+}
+
+/*
+GetAzureTenantIDsNotFound describes a response with status code 404, with default header values.
+
+Not Found
+*/
+type GetAzureTenantIDsNotFound struct {
+
+	/* Trace-ID: submit to support if resolving an issue
+	 */
+	XCSTRACEID string
+
+	/* Request limit per minute.
+	 */
+	XRateLimitLimit int64
+
+	/* The number of requests remaining for the sliding one minute window.
+	 */
+	XRateLimitRemaining int64
+
+	Payload *models.MsaspecResponseFields
+}
+
+// IsSuccess returns true when this get azure tenant i ds not found response has a 2xx status code
+func (o *GetAzureTenantIDsNotFound) IsSuccess() bool {
+	return false
+}
+
+// IsRedirect returns true when this get azure tenant i ds not found response has a 3xx status code
+func (o *GetAzureTenantIDsNotFound) IsRedirect() bool {
+	return false
+}
+
+// IsClientError returns true when this get azure tenant i ds not found response has a 4xx status code
+func (o *GetAzureTenantIDsNotFound) IsClientError() bool {
+	return true
+}
+
+// IsServerError returns true when this get azure tenant i ds not found response has a 5xx status code
+func (o *GetAzureTenantIDsNotFound) IsServerError() bool {
+	return false
+}
+
+// IsCode returns true when this get azure tenant i ds not found response a status code equal to that given
+func (o *GetAzureTenantIDsNotFound) IsCode(code int) bool {
+	return code == 404
+}
+
+// Code gets the status code for the get azure tenant i ds not found response
+func (o *GetAzureTenantIDsNotFound) Code() int {
+	return 404
+}
+
+func (o *GetAzureTenantIDsNotFound) Error() string {
+	return fmt.Sprintf("[GET /kubernetes-protection/entities/tenants/azure/v1][%d] getAzureTenantIDsNotFound  %+v", 404, o.Payload)
+}
+
+func (o *GetAzureTenantIDsNotFound) String() string {
+	return fmt.Sprintf("[GET /kubernetes-protection/entities/tenants/azure/v1][%d] getAzureTenantIDsNotFound  %+v", 404, o.Payload)
+}
+
+func (o *GetAzureTenantIDsNotFound) GetPayload() *models.MsaspecResponseFields {
+	return o.Payload
+}
+
+func (o *GetAzureTenantIDsNotFound) readResponse(response runtime.ClientResponse, consumer runtime.Consumer, formats strfmt.Registry) error {
+
+	// hydrates response header X-CS-TRACEID
+	hdrXCSTRACEID := response.GetHeader("X-CS-TRACEID")
+
+	if hdrXCSTRACEID != "" {
+		o.XCSTRACEID = hdrXCSTRACEID
+	}
+
+	// hydrates response header X-RateLimit-Limit
+	hdrXRateLimitLimit := response.GetHeader("X-RateLimit-Limit")
+
+	if hdrXRateLimitLimit != "" {
+		valxRateLimitLimit, err := swag.ConvertInt64(hdrXRateLimitLimit)
+		if err != nil {
+			return errors.InvalidType("X-RateLimit-Limit", "header", "int64", hdrXRateLimitLimit)
+		}
+		o.XRateLimitLimit = valxRateLimitLimit
+	}
+
+	// hydrates response header X-RateLimit-Remaining
+	hdrXRateLimitRemaining := response.GetHeader("X-RateLimit-Remaining")
+
+	if hdrXRateLimitRemaining != "" {
+		valxRateLimitRemaining, err := swag.ConvertInt64(hdrXRateLimitRemaining)
+		if err != nil {
+			return errors.InvalidType("X-RateLimit-Remaining", "header", "int64", hdrXRateLimitRemaining)
+		}
+		o.XRateLimitRemaining = valxRateLimitRemaining
+	}
+
+	o.Payload = new(models.MsaspecResponseFields)
 
 	// response payload
 	if err := consumer.Consume(response.Body(), o.Payload); err != nil && err != io.EOF {

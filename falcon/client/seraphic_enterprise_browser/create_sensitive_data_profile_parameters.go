@@ -65,7 +65,7 @@ type CreateSensitiveDataProfileParams struct {
 
 	/* Body.
 
-	   The sensitive data profile to create. name is required and must be at least 2 characters; the predefined-PII and custom-regex lists are both optional and combine into one profile.
+	   The sensitive data profile to create. name is required and must be at least 2 characters. At least one predefined PII or custom regex is required, and each custom regex must be a valid regular expression.
 	*/
 	Body *models.SensitiveDataProfile
 

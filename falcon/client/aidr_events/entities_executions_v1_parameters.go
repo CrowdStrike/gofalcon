@@ -69,7 +69,7 @@ type EntitiesExecutionsV1Params struct {
 
 	/* ID.
 
-	   A session ID (`AgenticSessionId` from GET /aidr/queries/executions/v1 or /aidr/queries/agent-sessions/v1). Returns the process invocation(s) for that session; add context_process_id to narrow to a single execution.
+	   A session ID: `AgenticSessionId` from GET /aidr/queries/executions/v1, or `Cim.AIAgentSession.sessionId` from GET /aidr/queries/agent-sessions/v1 (the same value). Pass it exactly as returned, including any `sess-` prefix. Returns the process invocation(s) for that session; add context_process_id to narrow to a single execution.
 	*/
 	ID string
 

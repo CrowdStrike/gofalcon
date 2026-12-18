@@ -19,7 +19,7 @@ import (
 // swagger:model AgentIDsRequest
 type AgentIDsRequest struct {
 
-	// A list of agent IDs.
+	// The IDs of the agents to activate or deactivate. Required, must be non-empty.
 	// Required: true
 	Ids []string `json:"ids"`
 }

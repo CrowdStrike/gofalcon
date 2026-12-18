@@ -44,6 +44,16 @@ type PatchdeployerapiDeploymentExecution struct {
 	// initiated by
 	InitiatedBy string `json:"initiated_by,omitempty"`
 
+	// Generated execution name: '<deployment config name> on <Mon. DD, YYYY HH:MM:SS AM/PM UTC>'
+	// Required: true
+	Name *string `json:"name"`
+
+	// patches blocked
+	PatchesBlocked int32 `json:"patches_blocked,omitempty"`
+
+	// patches matched
+	PatchesMatched int32 `json:"patches_matched,omitempty"`
+
 	// patches targeted
 	// Required: true
 	PatchesTargeted *int32 `json:"patches_targeted"`
@@ -79,6 +89,10 @@ func (m *PatchdeployerapiDeploymentExecution) Validate(formats strfmt.Registry) 
 	}
 
 	if err := m.validateInitiatedAt(formats); err != nil {
+		res = append(res, err)
+	}
+
+	if err := m.validateName(formats); err != nil {
 		res = append(res, err)
 	}
 
@@ -157,6 +171,15 @@ func (m *PatchdeployerapiDeploymentExecution) validateInitiatedAt(formats strfmt
 	}
 
 	if err := validate.FormatOf("initiated_at", "body", "date-time", m.InitiatedAt.String(), formats); err != nil {
+		return err
+	}
+
+	return nil
+}
+
+func (m *PatchdeployerapiDeploymentExecution) validateName(formats strfmt.Registry) error {
+
+	if err := validate.Required("name", "body", m.Name); err != nil {
 		return err
 	}
 

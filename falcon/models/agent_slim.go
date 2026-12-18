@@ -20,6 +20,9 @@ type AgentSlim struct {
 	// first seen
 	FirstSeen string `json:"first_seen,omitempty"`
 
+	// Whether the agent has the tenant's latest policy.
+	HasLatestPolicy bool `json:"has_latest_policy,omitempty"`
+
 	// hostname
 	Hostname string `json:"hostname,omitempty"`
 

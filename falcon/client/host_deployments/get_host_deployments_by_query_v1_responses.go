@@ -84,7 +84,7 @@ type GetHostDeploymentsByQueryV1OK struct {
 	 */
 	XRateLimitRemaining int64
 
-	Payload []*models.PatchdeployerapiGetHostDeploymentResponseV1
+	Payload *models.PatchdeployerapiGetHostDeploymentResponseV1
 }
 
 // IsSuccess returns true when this get host deployments by query v1 o k response has a 2xx status code
@@ -125,7 +125,7 @@ func (o *GetHostDeploymentsByQueryV1OK) String() string {
 	return fmt.Sprintf("[GET /patch-mgmt/combined/host-deployments/v1][%d] getHostDeploymentsByQueryV1OK  %+v", 200, o.Payload)
 }
 
-func (o *GetHostDeploymentsByQueryV1OK) GetPayload() []*models.PatchdeployerapiGetHostDeploymentResponseV1 {
+func (o *GetHostDeploymentsByQueryV1OK) GetPayload() *models.PatchdeployerapiGetHostDeploymentResponseV1 {
 	return o.Payload
 }
 
@@ -160,8 +160,10 @@ func (o *GetHostDeploymentsByQueryV1OK) readResponse(response runtime.ClientResp
 		o.XRateLimitRemaining = valxRateLimitRemaining
 	}
 
+	o.Payload = new(models.PatchdeployerapiGetHostDeploymentResponseV1)
+
 	// response payload
-	if err := consumer.Consume(response.Body(), &o.Payload); err != nil && err != io.EOF {
+	if err := consumer.Consume(response.Body(), o.Payload); err != nil && err != io.EOF {
 		return err
 	}
 

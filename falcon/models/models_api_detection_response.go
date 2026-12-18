@@ -7,6 +7,7 @@ package models
 
 import (
 	"context"
+	"strconv"
 
 	"github.com/go-openapi/errors"
 	"github.com/go-openapi/strfmt"
@@ -36,6 +37,9 @@ type ModelsAPIDetectionResponse struct {
 	// Format: date-time
 	LastDetected *strfmt.DateTime `json:"last_detected"`
 
+	// lineage
+	Lineage []*ManagedscanLineageLevel `json:"lineage"`
+
 	// misconfigured line
 	// Required: true
 	MisconfiguredLine *int32 `json:"misconfigured_line"`
@@ -51,6 +55,9 @@ type ModelsAPIDetectionResponse struct {
 
 	// module version
 	ModuleVersion string `json:"module_version,omitempty"`
+
+	// organization
+	Organization string `json:"organization,omitempty"`
 
 	// project name
 	// Required: true
@@ -68,6 +75,15 @@ type ModelsAPIDetectionResponse struct {
 	// Required: true
 	Remediation *Remediation `json:"remediation"`
 
+	// repository
+	Repository string `json:"repository,omitempty"`
+
+	// repository metadata
+	RepositoryMetadata *ManagedscanRepositoryMetadata `json:"repository_metadata,omitempty"`
+
+	// repository url
+	RepositoryURL string `json:"repository_url,omitempty"`
+
 	// resource name
 	// Required: true
 	ResourceName *string `json:"resource_name"`
@@ -79,6 +95,9 @@ type ModelsAPIDetectionResponse struct {
 	// rule
 	// Required: true
 	Rule *ModelsAPIDetectionRule `json:"rule"`
+
+	// source
+	Source string `json:"source,omitempty"`
 }
 
 // Validate validates this models API detection response
@@ -98,6 +117,10 @@ func (m *ModelsAPIDetectionResponse) Validate(formats strfmt.Registry) error {
 	}
 
 	if err := m.validateLastDetected(formats); err != nil {
+		res = append(res, err)
+	}
+
+	if err := m.validateLineage(formats); err != nil {
 		res = append(res, err)
 	}
 
@@ -122,6 +145,10 @@ func (m *ModelsAPIDetectionResponse) Validate(formats strfmt.Registry) error {
 	}
 
 	if err := m.validateRemediation(formats); err != nil {
+		res = append(res, err)
+	}
+
+	if err := m.validateRepositoryMetadata(formats); err != nil {
 		res = append(res, err)
 	}
 
@@ -178,6 +205,32 @@ func (m *ModelsAPIDetectionResponse) validateLastDetected(formats strfmt.Registr
 
 	if err := validate.FormatOf("last_detected", "body", "date-time", m.LastDetected.String(), formats); err != nil {
 		return err
+	}
+
+	return nil
+}
+
+func (m *ModelsAPIDetectionResponse) validateLineage(formats strfmt.Registry) error {
+	if swag.IsZero(m.Lineage) { // not required
+		return nil
+	}
+
+	for i := 0; i < len(m.Lineage); i++ {
+		if swag.IsZero(m.Lineage[i]) { // not required
+			continue
+		}
+
+		if m.Lineage[i] != nil {
+			if err := m.Lineage[i].Validate(formats); err != nil {
+				if ve, ok := err.(*errors.Validation); ok {
+					return ve.ValidateName("lineage" + "." + strconv.Itoa(i))
+				} else if ce, ok := err.(*errors.CompositeError); ok {
+					return ce.ValidateName("lineage" + "." + strconv.Itoa(i))
+				}
+				return err
+			}
+		}
+
 	}
 
 	return nil
@@ -258,6 +311,25 @@ func (m *ModelsAPIDetectionResponse) validateRemediation(formats strfmt.Registry
 	return nil
 }
 
+func (m *ModelsAPIDetectionResponse) validateRepositoryMetadata(formats strfmt.Registry) error {
+	if swag.IsZero(m.RepositoryMetadata) { // not required
+		return nil
+	}
+
+	if m.RepositoryMetadata != nil {
+		if err := m.RepositoryMetadata.Validate(formats); err != nil {
+			if ve, ok := err.(*errors.Validation); ok {
+				return ve.ValidateName("repository_metadata")
+			} else if ce, ok := err.(*errors.CompositeError); ok {
+				return ce.ValidateName("repository_metadata")
+			}
+			return err
+		}
+	}
+
+	return nil
+}
+
 func (m *ModelsAPIDetectionResponse) validateResourceName(formats strfmt.Registry) error {
 
 	if err := validate.Required("resource_name", "body", m.ResourceName); err != nil {
@@ -300,11 +372,19 @@ func (m *ModelsAPIDetectionResponse) validateRule(formats strfmt.Registry) error
 func (m *ModelsAPIDetectionResponse) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
 	var res []error
 
+	if err := m.contextValidateLineage(ctx, formats); err != nil {
+		res = append(res, err)
+	}
+
 	if err := m.contextValidateModuleRemediation(ctx, formats); err != nil {
 		res = append(res, err)
 	}
 
 	if err := m.contextValidateRemediation(ctx, formats); err != nil {
+		res = append(res, err)
+	}
+
+	if err := m.contextValidateRepositoryMetadata(ctx, formats); err != nil {
 		res = append(res, err)
 	}
 
@@ -315,6 +395,31 @@ func (m *ModelsAPIDetectionResponse) ContextValidate(ctx context.Context, format
 	if len(res) > 0 {
 		return errors.CompositeValidationError(res...)
 	}
+	return nil
+}
+
+func (m *ModelsAPIDetectionResponse) contextValidateLineage(ctx context.Context, formats strfmt.Registry) error {
+
+	for i := 0; i < len(m.Lineage); i++ {
+
+		if m.Lineage[i] != nil {
+
+			if swag.IsZero(m.Lineage[i]) { // not required
+				return nil
+			}
+
+			if err := m.Lineage[i].ContextValidate(ctx, formats); err != nil {
+				if ve, ok := err.(*errors.Validation); ok {
+					return ve.ValidateName("lineage" + "." + strconv.Itoa(i))
+				} else if ce, ok := err.(*errors.CompositeError); ok {
+					return ce.ValidateName("lineage" + "." + strconv.Itoa(i))
+				}
+				return err
+			}
+		}
+
+	}
+
 	return nil
 }
 
@@ -348,6 +453,27 @@ func (m *ModelsAPIDetectionResponse) contextValidateRemediation(ctx context.Cont
 				return ve.ValidateName("remediation")
 			} else if ce, ok := err.(*errors.CompositeError); ok {
 				return ce.ValidateName("remediation")
+			}
+			return err
+		}
+	}
+
+	return nil
+}
+
+func (m *ModelsAPIDetectionResponse) contextValidateRepositoryMetadata(ctx context.Context, formats strfmt.Registry) error {
+
+	if m.RepositoryMetadata != nil {
+
+		if swag.IsZero(m.RepositoryMetadata) { // not required
+			return nil
+		}
+
+		if err := m.RepositoryMetadata.ContextValidate(ctx, formats); err != nil {
+			if ve, ok := err.(*errors.Validation); ok {
+				return ve.ValidateName("repository_metadata")
+			} else if ce, ok := err.(*errors.CompositeError); ok {
+				return ce.ValidateName("repository_metadata")
 			}
 			return err
 		}

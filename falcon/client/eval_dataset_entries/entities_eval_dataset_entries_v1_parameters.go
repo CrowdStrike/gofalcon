@@ -68,11 +68,11 @@ type EntitiesEvalDatasetEntriesV1Params struct {
 	*/
 	Ids []string
 
-	/* ProjectID.
+	/* IncludeDeleted.
 
-	   Scope the operation to a project.
+	   Include deleted dataset entries in the result. Defaults to false.
 	*/
-	ProjectID *string
+	IncludeDeleted *bool
 
 	timeout    time.Duration
 	Context    context.Context
@@ -91,7 +91,18 @@ func (o *EntitiesEvalDatasetEntriesV1Params) WithDefaults() *EntitiesEvalDataset
 //
 // All values with no default are reset to their zero value.
 func (o *EntitiesEvalDatasetEntriesV1Params) SetDefaults() {
-	// no default values defined for this parameter
+	var (
+		includeDeletedDefault = bool(false)
+	)
+
+	val := EntitiesEvalDatasetEntriesV1Params{
+		IncludeDeleted: &includeDeletedDefault,
+	}
+
+	val.timeout = o.timeout
+	val.Context = o.Context
+	val.HTTPClient = o.HTTPClient
+	*o = val
 }
 
 // WithTimeout adds the timeout to the entities eval dataset entries v1 params
@@ -138,15 +149,15 @@ func (o *EntitiesEvalDatasetEntriesV1Params) SetIds(ids []string) {
 	o.Ids = ids
 }
 
-// WithProjectID adds the projectID to the entities eval dataset entries v1 params
-func (o *EntitiesEvalDatasetEntriesV1Params) WithProjectID(projectID *string) *EntitiesEvalDatasetEntriesV1Params {
-	o.SetProjectID(projectID)
+// WithIncludeDeleted adds the includeDeleted to the entities eval dataset entries v1 params
+func (o *EntitiesEvalDatasetEntriesV1Params) WithIncludeDeleted(includeDeleted *bool) *EntitiesEvalDatasetEntriesV1Params {
+	o.SetIncludeDeleted(includeDeleted)
 	return o
 }
 
-// SetProjectID adds the projectId to the entities eval dataset entries v1 params
-func (o *EntitiesEvalDatasetEntriesV1Params) SetProjectID(projectID *string) {
-	o.ProjectID = projectID
+// SetIncludeDeleted adds the includeDeleted to the entities eval dataset entries v1 params
+func (o *EntitiesEvalDatasetEntriesV1Params) SetIncludeDeleted(includeDeleted *bool) {
+	o.IncludeDeleted = includeDeleted
 }
 
 // WriteToRequest writes these params to a swagger request
@@ -168,18 +179,18 @@ func (o *EntitiesEvalDatasetEntriesV1Params) WriteToRequest(r runtime.ClientRequ
 		}
 	}
 
-	if o.ProjectID != nil {
+	if o.IncludeDeleted != nil {
 
-		// query param project_id
-		var qrProjectID string
+		// query param include_deleted
+		var qrIncludeDeleted bool
 
-		if o.ProjectID != nil {
-			qrProjectID = *o.ProjectID
+		if o.IncludeDeleted != nil {
+			qrIncludeDeleted = *o.IncludeDeleted
 		}
-		qProjectID := qrProjectID
-		if qProjectID != "" {
+		qIncludeDeleted := swag.FormatBool(qrIncludeDeleted)
+		if qIncludeDeleted != "" {
 
-			if err := r.SetQueryParam("project_id", qProjectID); err != nil {
+			if err := r.SetQueryParam("include_deleted", qIncludeDeleted); err != nil {
 				return err
 			}
 		}

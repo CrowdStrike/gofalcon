@@ -82,6 +82,10 @@ type PatchmgmtOSAssessmentScan struct {
 	// Required: true
 	ScanID *string `json:"scan_id"`
 
+	// Update service the Windows scan was assessed against. Not set for Linux scans, scans that did not produce output, or scans whose update service is not recognized. Example: WSUS
+	// Enum: [WSUS Windows Update]
+	ScanSource string `json:"scan_source,omitempty"`
+
 	// Status of the scan execution. Example: Completed
 	// Required: true
 	// Enum: [Completed Failed Offline Expired Incomplete]
@@ -127,6 +131,10 @@ func (m *PatchmgmtOSAssessmentScan) Validate(formats strfmt.Registry) error {
 	}
 
 	if err := m.validateScanID(formats); err != nil {
+		res = append(res, err)
+	}
+
+	if err := m.validateScanSource(formats); err != nil {
 		res = append(res, err)
 	}
 
@@ -329,6 +337,48 @@ func (m *PatchmgmtOSAssessmentScan) validatePlatform(formats strfmt.Registry) er
 func (m *PatchmgmtOSAssessmentScan) validateScanID(formats strfmt.Registry) error {
 
 	if err := validate.Required("scan_id", "body", m.ScanID); err != nil {
+		return err
+	}
+
+	return nil
+}
+
+var patchmgmtOSAssessmentScanTypeScanSourcePropEnum []interface{}
+
+func init() {
+	var res []string
+	if err := json.Unmarshal([]byte(`["WSUS","Windows Update"]`), &res); err != nil {
+		panic(err)
+	}
+	for _, v := range res {
+		patchmgmtOSAssessmentScanTypeScanSourcePropEnum = append(patchmgmtOSAssessmentScanTypeScanSourcePropEnum, v)
+	}
+}
+
+const (
+
+	// PatchmgmtOSAssessmentScanScanSourceWSUS captures enum value "WSUS"
+	PatchmgmtOSAssessmentScanScanSourceWSUS string = "WSUS"
+
+	// PatchmgmtOSAssessmentScanScanSourceWindowsUpdate captures enum value "Windows Update"
+	PatchmgmtOSAssessmentScanScanSourceWindowsUpdate string = "Windows Update"
+)
+
+// prop value enum
+func (m *PatchmgmtOSAssessmentScan) validateScanSourceEnum(path, location string, value string) error {
+	if err := validate.EnumCase(path, location, value, patchmgmtOSAssessmentScanTypeScanSourcePropEnum, true); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (m *PatchmgmtOSAssessmentScan) validateScanSource(formats strfmt.Registry) error {
+	if swag.IsZero(m.ScanSource) { // not required
+		return nil
+	}
+
+	// value enum
+	if err := m.validateScanSourceEnum("scan_source", "body", m.ScanSource); err != nil {
 		return err
 	}
 

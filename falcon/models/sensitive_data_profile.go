@@ -20,20 +20,20 @@ import (
 // swagger:model SensitiveDataProfile
 type SensitiveDataProfile struct {
 
-	// When true, retrieve only exact regex matches; when false, retrieve all matches.
+	// When true, match only exact matches. Default false.
 	ApplyExactMatch bool `json:"apply_exact_match,omitempty"`
 
-	// Custom regular expressions to apply.
+	// Custom patterns to apply.
 	CustomRegex []*SensitiveDataRegex `json:"custom_regex"`
 
 	// The sensitive data profile description.
 	Description string `json:"description,omitempty"`
 
-	// The sensitive data profile name.
+	// The sensitive data profile name. Required on create, minimum 2 characters.
 	// Required: true
 	Name *string `json:"name"`
 
-	// The predefined PII detectors to apply.
+	// The built-in PII detectors to apply.
 	PredefinedPiis []*SensitiveDataPredefinedPII `json:"predefined_piis"`
 }
 

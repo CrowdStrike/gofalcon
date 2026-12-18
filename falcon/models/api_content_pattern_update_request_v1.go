@@ -18,19 +18,19 @@ import (
 type APIContentPatternUpdateRequestV1 struct {
 
 	// description
-	Description string `json:"description,omitempty"`
+	Description *string `json:"description,omitempty"`
 
 	// example
-	Example string `json:"example,omitempty"`
+	Example *string `json:"example,omitempty"`
 
 	// id
-	ID string `json:"id,omitempty"`
+	ID *string `json:"id,omitempty"`
 
 	// min match threshold
-	MinMatchThreshold int32 `json:"min_match_threshold,omitempty"`
+	MinMatchThreshold *int32 `json:"min_match_threshold,omitempty"`
 
 	// name
-	Name string `json:"name,omitempty"`
+	Name *string `json:"name,omitempty"`
 
 	// regexes
 	Regexes []string `json:"regexes"`

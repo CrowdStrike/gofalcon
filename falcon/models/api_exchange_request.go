@@ -19,6 +19,10 @@ import (
 // swagger:model api.exchangeRequest
 type APIExchangeRequest struct {
 
+	// action
+	// Required: true
+	Action *string `json:"action"`
+
 	// code
 	// Required: true
 	Code *string `json:"code"`
@@ -40,6 +44,10 @@ type APIExchangeRequest struct {
 func (m *APIExchangeRequest) Validate(formats strfmt.Registry) error {
 	var res []error
 
+	if err := m.validateAction(formats); err != nil {
+		res = append(res, err)
+	}
+
 	if err := m.validateCode(formats); err != nil {
 		res = append(res, err)
 	}
@@ -59,6 +67,15 @@ func (m *APIExchangeRequest) Validate(formats strfmt.Registry) error {
 	if len(res) > 0 {
 		return errors.CompositeValidationError(res...)
 	}
+	return nil
+}
+
+func (m *APIExchangeRequest) validateAction(formats strfmt.Registry) error {
+
+	if err := validate.Required("action", "body", m.Action); err != nil {
+		return err
+	}
+
 	return nil
 }
 

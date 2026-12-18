@@ -84,9 +84,9 @@ type CspmEvaluationsIomQueriesParams struct {
 	- `cloud_label_id`
 	- `cloud_provider`
 	- `cloud_scope`
-	- `cloud_service`
 	- `cluster_id`
 	- `cluster_name`
+	- `cluster_type`
 	- `created_at`
 	- `environment`
 	- `extension_status`
@@ -95,7 +95,9 @@ type CspmEvaluationsIomQueriesParams struct {
 	- `infrastructure_provider`
 	- `last_detected`
 	- `namespace`
+	- `node_type`
 	- `organization_id`
+	- `platform`
 	- `policy_id`
 	- `policy_name`
 	- `policy_uuid`
@@ -104,6 +106,7 @@ type CspmEvaluationsIomQueriesParams struct {
 	- `requirement_name`
 	- `resource_gcrn`
 	- `resource_id`
+	- `resource_name`
 	- `resource_parent`
 	- `resource_status`
 	- `resource_type`
@@ -161,9 +164,9 @@ type CspmEvaluationsIomQueriesParams struct {
 	- `cloud_label_id`
 	- `cloud_provider`
 	- `cloud_scope`
-	- `cloud_service`
 	- `cluster_id`
 	- `cluster_name`
+	- `cluster_type`
 	- `created_at`
 	- `environment`
 	- `extension_status`
@@ -172,7 +175,9 @@ type CspmEvaluationsIomQueriesParams struct {
 	- `infrastructure_provider`
 	- `last_detected`
 	- `namespace`
+	- `node_type`
 	- `organization_id`
+	- `platform`
 	- `policy_id`
 	- `policy_name`
 	- `policy_uuid`
@@ -181,6 +186,7 @@ type CspmEvaluationsIomQueriesParams struct {
 	- `requirement_name`
 	- `resource_gcrn`
 	- `resource_id`
+	- `resource_name`
 	- `resource_parent`
 	- `resource_status`
 	- `resource_type`

@@ -19,7 +19,7 @@ import (
 // swagger:model SensitiveDataRegex
 type SensitiveDataRegex struct {
 
-	// Custom regex name.
+	// A name for the custom pattern.
 	// Required: true
 	Name *string `json:"name"`
 
@@ -27,7 +27,7 @@ type SensitiveDataRegex struct {
 	// Required: true
 	Regex *string `json:"regex"`
 
-	// Minimum number of occurrences. Minimum 1.
+	// Minimum number of occurrences. Minimum 1, default 1.
 	// Required: true
 	Threshold *int32 `json:"threshold"`
 }

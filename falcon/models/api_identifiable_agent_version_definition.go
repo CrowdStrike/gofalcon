@@ -80,6 +80,15 @@ type APIIdentifiableAgentVersionDefinition struct {
 	// Required: true
 	ParentVersionIds []string `json:"parent_version_ids"`
 
+	// published at
+	// Required: true
+	// Format: date-time
+	PublishedAt *strfmt.DateTime `json:"published_at"`
+
+	// published by
+	// Required: true
+	PublishedBy *APIUser `json:"published_by"`
+
 	// semantic version
 	SemanticVersion string `json:"semantic_version,omitempty"`
 
@@ -170,6 +179,14 @@ func (m *APIIdentifiableAgentVersionDefinition) Validate(formats strfmt.Registry
 	}
 
 	if err := m.validateParentVersionIds(formats); err != nil {
+		res = append(res, err)
+	}
+
+	if err := m.validatePublishedAt(formats); err != nil {
+		res = append(res, err)
+	}
+
+	if err := m.validatePublishedBy(formats); err != nil {
 		res = append(res, err)
 	}
 
@@ -407,6 +424,39 @@ func (m *APIIdentifiableAgentVersionDefinition) validateParentVersionIds(formats
 	return nil
 }
 
+func (m *APIIdentifiableAgentVersionDefinition) validatePublishedAt(formats strfmt.Registry) error {
+
+	if err := validate.Required("published_at", "body", m.PublishedAt); err != nil {
+		return err
+	}
+
+	if err := validate.FormatOf("published_at", "body", "date-time", m.PublishedAt.String(), formats); err != nil {
+		return err
+	}
+
+	return nil
+}
+
+func (m *APIIdentifiableAgentVersionDefinition) validatePublishedBy(formats strfmt.Registry) error {
+
+	if err := validate.Required("published_by", "body", m.PublishedBy); err != nil {
+		return err
+	}
+
+	if m.PublishedBy != nil {
+		if err := m.PublishedBy.Validate(formats); err != nil {
+			if ve, ok := err.(*errors.Validation); ok {
+				return ve.ValidateName("published_by")
+			} else if ce, ok := err.(*errors.CompositeError); ok {
+				return ce.ValidateName("published_by")
+			}
+			return err
+		}
+	}
+
+	return nil
+}
+
 func (m *APIIdentifiableAgentVersionDefinition) validateSkillIds(formats strfmt.Registry) error {
 
 	if err := validate.Required("skill_ids", "body", m.SkillIds); err != nil {
@@ -533,6 +583,10 @@ func (m *APIIdentifiableAgentVersionDefinition) ContextValidate(ctx context.Cont
 		res = append(res, err)
 	}
 
+	if err := m.contextValidatePublishedBy(ctx, formats); err != nil {
+		res = append(res, err)
+	}
+
 	if err := m.contextValidateTargetingConfig(ctx, formats); err != nil {
 		res = append(res, err)
 	}
@@ -649,6 +703,23 @@ func (m *APIIdentifiableAgentVersionDefinition) contextValidateOutputFormat(ctx 
 				return ve.ValidateName("output_format")
 			} else if ce, ok := err.(*errors.CompositeError); ok {
 				return ce.ValidateName("output_format")
+			}
+			return err
+		}
+	}
+
+	return nil
+}
+
+func (m *APIIdentifiableAgentVersionDefinition) contextValidatePublishedBy(ctx context.Context, formats strfmt.Registry) error {
+
+	if m.PublishedBy != nil {
+
+		if err := m.PublishedBy.ContextValidate(ctx, formats); err != nil {
+			if ve, ok := err.(*errors.Validation); ok {
+				return ve.ValidateName("published_by")
+			} else if ce, ok := err.(*errors.CompositeError); ok {
+				return ce.ValidateName("published_by")
 			}
 			return err
 		}

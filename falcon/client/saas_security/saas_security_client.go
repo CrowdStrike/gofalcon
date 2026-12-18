@@ -110,6 +110,8 @@ type ClientService interface {
 
 	IntegrationBuilderUploadV3(params *IntegrationBuilderUploadV3Params, opts ...ClientOption) (*IntegrationBuilderUploadV3OK, error)
 
+	IntegrationBuilderUsePreviousDataV3(params *IntegrationBuilderUsePreviousDataV3Params, opts ...ClientOption) (*IntegrationBuilderUsePreviousDataV3OK, error)
+
 	RestoreAffectedEntityV3(params *RestoreAffectedEntityV3Params, opts ...ClientOption) (*RestoreAffectedEntityV3OK, error)
 
 	RestoreSecurityCheckV3(params *RestoreSecurityCheckV3Params, opts ...ClientOption) (*RestoreSecurityCheckV3OK, error)
@@ -408,7 +410,7 @@ func (a *Client) DismissAffectedEntityV3(params *DismissAffectedEntityV3Params, 
 /*
 DismissSecurityCheckV3 ps o s t dismiss security check by ID
 
-Perform dismiss to a security check
+Dismiss a security check in any status (Failed, Passed or already Dismissed), as the console's Dismiss does. Dismissing an already-dismissed check replaces its reason and snooze duration
 */
 func (a *Client) DismissSecurityCheckV3(params *DismissSecurityCheckV3Params, opts ...ClientOption) (*DismissSecurityCheckV3OK, error) {
 	// TODO: Validate the params before sending
@@ -1722,6 +1724,46 @@ func (a *Client) IntegrationBuilderUploadV3(params *IntegrationBuilderUploadV3Pa
 	// unexpected success response
 	// safeguard: normally, absent a default response, unknown success responses return an error above: so this is a codegen issue
 	msg := fmt.Sprintf("unexpected success response for IntegrationBuilderUploadV3: API contract not enforced by server. Client expected to get an error, but got: %T", result)
+	panic(msg)
+}
+
+/*
+IntegrationBuilderUsePreviousDataV3 ps o s t use previous data
+
+Mark a source in a custom integration to reuse its data from the last processed transaction
+*/
+func (a *Client) IntegrationBuilderUsePreviousDataV3(params *IntegrationBuilderUsePreviousDataV3Params, opts ...ClientOption) (*IntegrationBuilderUsePreviousDataV3OK, error) {
+	// TODO: Validate the params before sending
+	if params == nil {
+		params = NewIntegrationBuilderUsePreviousDataV3Params()
+	}
+	op := &runtime.ClientOperation{
+		ID:                 "IntegrationBuilderUsePreviousDataV3",
+		Method:             "POST",
+		PathPattern:        "/saas-security/entities/custom-integration-previous-data/v3",
+		ProducesMediaTypes: []string{"application/json"},
+		ConsumesMediaTypes: []string{"application/json"},
+		Schemes:            []string{"http", "https"},
+		Params:             params,
+		Reader:             &IntegrationBuilderUsePreviousDataV3Reader{formats: a.formats},
+		Context:            params.Context,
+		Client:             params.HTTPClient,
+	}
+	for _, opt := range opts {
+		opt(op)
+	}
+
+	result, err := a.transport.Submit(op)
+	if err != nil {
+		return nil, err
+	}
+	success, ok := result.(*IntegrationBuilderUsePreviousDataV3OK)
+	if ok {
+		return success, nil
+	}
+	// unexpected success response
+	// safeguard: normally, absent a default response, unknown success responses return an error above: so this is a codegen issue
+	msg := fmt.Sprintf("unexpected success response for IntegrationBuilderUsePreviousDataV3: API contract not enforced by server. Client expected to get an error, but got: %T", result)
 	panic(msg)
 }
 

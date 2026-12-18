@@ -37,6 +37,9 @@ type APIInvokeAgentVersionExternalRequest struct {
 	// project id
 	ProjectID string `json:"project_id,omitempty"`
 
+	// teamspace id
+	TeamspaceID string `json:"teamspace_id,omitempty"`
+
 	// version id
 	// Required: true
 	VersionID *string `json:"version_id"`

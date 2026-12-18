@@ -22,13 +22,19 @@ import (
 	"github.com/crowdstrike/gofalcon/falcon/client/alerts"
 	"github.com/crowdstrike/gofalcon/falcon/client/api_clients"
 	"github.com/crowdstrike/gofalcon/falcon/client/api_integrations"
+	"github.com/crowdstrike/gofalcon/falcon/client/app_deployment_configs"
+	"github.com/crowdstrike/gofalcon/falcon/client/app_deployment_executions"
+	"github.com/crowdstrike/gofalcon/falcon/client/app_host_deployment_patches"
+	"github.com/crowdstrike/gofalcon/falcon/client/app_host_deployments"
 	"github.com/crowdstrike/gofalcon/falcon/client/application_abuse_exclusions"
 	"github.com/crowdstrike/gofalcon/falcon/client/aspmapi"
+	"github.com/crowdstrike/gofalcon/falcon/client/asset_platform"
 	"github.com/crowdstrike/gofalcon/falcon/client/audit"
 	"github.com/crowdstrike/gofalcon/falcon/client/cao_hunting"
 	"github.com/crowdstrike/gofalcon/falcon/client/case_files"
 	"github.com/crowdstrike/gofalcon/falcon/client/case_management"
 	"github.com/crowdstrike/gofalcon/falcon/client/cases"
+	"github.com/crowdstrike/gofalcon/falcon/client/cdrapi"
 	"github.com/crowdstrike/gofalcon/falcon/client/certificate_based_exclusions"
 	"github.com/crowdstrike/gofalcon/falcon/client/cloud_aws_registration"
 	"github.com/crowdstrike/gofalcon/falcon/client/cloud_azure_registration"
@@ -59,6 +65,7 @@ import (
 	"github.com/crowdstrike/gofalcon/falcon/client/correlation_rules_admin"
 	"github.com/crowdstrike/gofalcon/falcon/client/cspg_iacapi"
 	"github.com/crowdstrike/gofalcon/falcon/client/cspm_registration"
+	"github.com/crowdstrike/gofalcon/falcon/client/custom_benchmarks"
 	"github.com/crowdstrike/gofalcon/falcon/client/custom_ioa"
 	"github.com/crowdstrike/gofalcon/falcon/client/custom_storage"
 	"github.com/crowdstrike/gofalcon/falcon/client/d4c_registration"
@@ -89,13 +96,16 @@ import (
 	"github.com/crowdstrike/gofalcon/falcon/client/falcon_container_image"
 	"github.com/crowdstrike/gofalcon/falcon/client/falcon_id"
 	"github.com/crowdstrike/gofalcon/falcon/client/falconx_sandbox"
+	"github.com/crowdstrike/gofalcon/falcon/client/fdr_feed_credentials_external"
 	"github.com/crowdstrike/gofalcon/falcon/client/federated_connections"
 	"github.com/crowdstrike/gofalcon/falcon/client/field_schema"
 	"github.com/crowdstrike/gofalcon/falcon/client/filevantage"
 	"github.com/crowdstrike/gofalcon/falcon/client/firewall_management"
 	"github.com/crowdstrike/gofalcon/falcon/client/firewall_policies"
+	"github.com/crowdstrike/gofalcon/falcon/client/forensics"
 	"github.com/crowdstrike/gofalcon/falcon/client/foundry_logscale"
 	"github.com/crowdstrike/gofalcon/falcon/client/foundry_lookup_files"
+	"github.com/crowdstrike/gofalcon/falcon/client/host_deployment_errors"
 	"github.com/crowdstrike/gofalcon/falcon/client/host_deployment_patches"
 	"github.com/crowdstrike/gofalcon/falcon/client/host_deployments"
 	"github.com/crowdstrike/gofalcon/falcon/client/host_group"
@@ -137,6 +147,7 @@ import (
 	"github.com/crowdstrike/gofalcon/falcon/client/oauth2"
 	"github.com/crowdstrike/gofalcon/falcon/client/ods"
 	"github.com/crowdstrike/gofalcon/falcon/client/operations"
+	"github.com/crowdstrike/gofalcon/falcon/client/p_i_o_a"
 	"github.com/crowdstrike/gofalcon/falcon/client/patch_mgmt"
 	"github.com/crowdstrike/gofalcon/falcon/client/prevention_policies"
 	"github.com/crowdstrike/gofalcon/falcon/client/profile_groups"
@@ -171,6 +182,7 @@ import (
 	"github.com/crowdstrike/gofalcon/falcon/client/spotlight_vulnerability_metadata"
 	"github.com/crowdstrike/gofalcon/falcon/client/stream"
 	"github.com/crowdstrike/gofalcon/falcon/client/tailored_intelligence"
+	"github.com/crowdstrike/gofalcon/falcon/client/telemetry"
 	"github.com/crowdstrike/gofalcon/falcon/client/threatgraph"
 	"github.com/crowdstrike/gofalcon/falcon/client/tools"
 	"github.com/crowdstrike/gofalcon/falcon/client/unidentified_containers"
@@ -233,13 +245,19 @@ func New(transport runtime.ClientTransport, formats strfmt.Registry) *CrowdStrik
 	cli.Alerts = alerts.New(transport, formats)
 	cli.APIClients = api_clients.New(transport, formats)
 	cli.APIIntegrations = api_integrations.New(transport, formats)
+	cli.AppDeploymentConfigs = app_deployment_configs.New(transport, formats)
+	cli.AppDeploymentExecutions = app_deployment_executions.New(transport, formats)
+	cli.AppHostDeploymentPatches = app_host_deployment_patches.New(transport, formats)
+	cli.AppHostDeployments = app_host_deployments.New(transport, formats)
 	cli.ApplicationAbuseExclusions = application_abuse_exclusions.New(transport, formats)
 	cli.Aspmapi = aspmapi.New(transport, formats)
+	cli.AssetPlatform = asset_platform.New(transport, formats)
 	cli.Audit = audit.New(transport, formats)
 	cli.CaoHunting = cao_hunting.New(transport, formats)
 	cli.CaseFiles = case_files.New(transport, formats)
 	cli.CaseManagement = case_management.New(transport, formats)
 	cli.Cases = cases.New(transport, formats)
+	cli.Cdrapi = cdrapi.New(transport, formats)
 	cli.CertificateBasedExclusions = certificate_based_exclusions.New(transport, formats)
 	cli.CloudAwsRegistration = cloud_aws_registration.New(transport, formats)
 	cli.CloudAzureRegistration = cloud_azure_registration.New(transport, formats)
@@ -270,6 +288,7 @@ func New(transport runtime.ClientTransport, formats strfmt.Registry) *CrowdStrik
 	cli.CorrelationRulesAdmin = correlation_rules_admin.New(transport, formats)
 	cli.CspgIacapi = cspg_iacapi.New(transport, formats)
 	cli.CspmRegistration = cspm_registration.New(transport, formats)
+	cli.CustomBenchmarks = custom_benchmarks.New(transport, formats)
 	cli.CustomIoa = custom_ioa.New(transport, formats)
 	cli.CustomStorage = custom_storage.New(transport, formats)
 	cli.D4cRegistration = d4c_registration.New(transport, formats)
@@ -300,13 +319,16 @@ func New(transport runtime.ClientTransport, formats strfmt.Registry) *CrowdStrik
 	cli.FalconContainerImage = falcon_container_image.New(transport, formats)
 	cli.FalconID = falcon_id.New(transport, formats)
 	cli.FalconxSandbox = falconx_sandbox.New(transport, formats)
+	cli.FdrFeedCredentialsExternal = fdr_feed_credentials_external.New(transport, formats)
 	cli.FederatedConnections = federated_connections.New(transport, formats)
 	cli.FieldSchema = field_schema.New(transport, formats)
 	cli.Filevantage = filevantage.New(transport, formats)
 	cli.FirewallManagement = firewall_management.New(transport, formats)
 	cli.FirewallPolicies = firewall_policies.New(transport, formats)
+	cli.Forensics = forensics.New(transport, formats)
 	cli.FoundryLogscale = foundry_logscale.New(transport, formats)
 	cli.FoundryLookupFiles = foundry_lookup_files.New(transport, formats)
+	cli.HostDeploymentErrors = host_deployment_errors.New(transport, formats)
 	cli.HostDeploymentPatches = host_deployment_patches.New(transport, formats)
 	cli.HostDeployments = host_deployments.New(transport, formats)
 	cli.HostGroup = host_group.New(transport, formats)
@@ -348,6 +370,7 @@ func New(transport runtime.ClientTransport, formats strfmt.Registry) *CrowdStrik
 	cli.Oauth2 = oauth2.New(transport, formats)
 	cli.Ods = ods.New(transport, formats)
 	cli.Operations = operations.New(transport, formats)
+	cli.Pioa = p_i_o_a.New(transport, formats)
 	cli.PatchMgmt = patch_mgmt.New(transport, formats)
 	cli.PreventionPolicies = prevention_policies.New(transport, formats)
 	cli.ProfileGroups = profile_groups.New(transport, formats)
@@ -382,6 +405,7 @@ func New(transport runtime.ClientTransport, formats strfmt.Registry) *CrowdStrik
 	cli.SpotlightVulnerabilityMetadata = spotlight_vulnerability_metadata.New(transport, formats)
 	cli.Stream = stream.New(transport, formats)
 	cli.TailoredIntelligence = tailored_intelligence.New(transport, formats)
+	cli.Telemetry = telemetry.New(transport, formats)
 	cli.Threatgraph = threatgraph.New(transport, formats)
 	cli.Tools = tools.New(transport, formats)
 	cli.UnidentifiedContainers = unidentified_containers.New(transport, formats)
@@ -456,9 +480,19 @@ type CrowdStrikeAPISpecification struct {
 
 	APIIntegrations api_integrations.ClientService
 
+	AppDeploymentConfigs app_deployment_configs.ClientService
+
+	AppDeploymentExecutions app_deployment_executions.ClientService
+
+	AppHostDeploymentPatches app_host_deployment_patches.ClientService
+
+	AppHostDeployments app_host_deployments.ClientService
+
 	ApplicationAbuseExclusions application_abuse_exclusions.ClientService
 
 	Aspmapi aspmapi.ClientService
+
+	AssetPlatform asset_platform.ClientService
 
 	Audit audit.ClientService
 
@@ -469,6 +503,8 @@ type CrowdStrikeAPISpecification struct {
 	CaseManagement case_management.ClientService
 
 	Cases cases.ClientService
+
+	Cdrapi cdrapi.ClientService
 
 	CertificateBasedExclusions certificate_based_exclusions.ClientService
 
@@ -530,6 +566,8 @@ type CrowdStrikeAPISpecification struct {
 
 	CspmRegistration cspm_registration.ClientService
 
+	CustomBenchmarks custom_benchmarks.ClientService
+
 	CustomIoa custom_ioa.ClientService
 
 	CustomStorage custom_storage.ClientService
@@ -590,6 +628,8 @@ type CrowdStrikeAPISpecification struct {
 
 	FalconxSandbox falconx_sandbox.ClientService
 
+	FdrFeedCredentialsExternal fdr_feed_credentials_external.ClientService
+
 	FederatedConnections federated_connections.ClientService
 
 	FieldSchema field_schema.ClientService
@@ -600,9 +640,13 @@ type CrowdStrikeAPISpecification struct {
 
 	FirewallPolicies firewall_policies.ClientService
 
+	Forensics forensics.ClientService
+
 	FoundryLogscale foundry_logscale.ClientService
 
 	FoundryLookupFiles foundry_lookup_files.ClientService
+
+	HostDeploymentErrors host_deployment_errors.ClientService
 
 	HostDeploymentPatches host_deployment_patches.ClientService
 
@@ -686,6 +730,8 @@ type CrowdStrikeAPISpecification struct {
 
 	Operations operations.ClientService
 
+	Pioa p_i_o_a.ClientService
+
 	PatchMgmt patch_mgmt.ClientService
 
 	PreventionPolicies prevention_policies.ClientService
@@ -754,6 +800,8 @@ type CrowdStrikeAPISpecification struct {
 
 	TailoredIntelligence tailored_intelligence.ClientService
 
+	Telemetry telemetry.ClientService
+
 	Threatgraph threatgraph.ClientService
 
 	Tools tools.ClientService
@@ -784,13 +832,19 @@ func (c *CrowdStrikeAPISpecification) SetTransport(transport runtime.ClientTrans
 	c.Alerts.SetTransport(transport)
 	c.APIClients.SetTransport(transport)
 	c.APIIntegrations.SetTransport(transport)
+	c.AppDeploymentConfigs.SetTransport(transport)
+	c.AppDeploymentExecutions.SetTransport(transport)
+	c.AppHostDeploymentPatches.SetTransport(transport)
+	c.AppHostDeployments.SetTransport(transport)
 	c.ApplicationAbuseExclusions.SetTransport(transport)
 	c.Aspmapi.SetTransport(transport)
+	c.AssetPlatform.SetTransport(transport)
 	c.Audit.SetTransport(transport)
 	c.CaoHunting.SetTransport(transport)
 	c.CaseFiles.SetTransport(transport)
 	c.CaseManagement.SetTransport(transport)
 	c.Cases.SetTransport(transport)
+	c.Cdrapi.SetTransport(transport)
 	c.CertificateBasedExclusions.SetTransport(transport)
 	c.CloudAwsRegistration.SetTransport(transport)
 	c.CloudAzureRegistration.SetTransport(transport)
@@ -821,6 +875,7 @@ func (c *CrowdStrikeAPISpecification) SetTransport(transport runtime.ClientTrans
 	c.CorrelationRulesAdmin.SetTransport(transport)
 	c.CspgIacapi.SetTransport(transport)
 	c.CspmRegistration.SetTransport(transport)
+	c.CustomBenchmarks.SetTransport(transport)
 	c.CustomIoa.SetTransport(transport)
 	c.CustomStorage.SetTransport(transport)
 	c.D4cRegistration.SetTransport(transport)
@@ -851,13 +906,16 @@ func (c *CrowdStrikeAPISpecification) SetTransport(transport runtime.ClientTrans
 	c.FalconContainerImage.SetTransport(transport)
 	c.FalconID.SetTransport(transport)
 	c.FalconxSandbox.SetTransport(transport)
+	c.FdrFeedCredentialsExternal.SetTransport(transport)
 	c.FederatedConnections.SetTransport(transport)
 	c.FieldSchema.SetTransport(transport)
 	c.Filevantage.SetTransport(transport)
 	c.FirewallManagement.SetTransport(transport)
 	c.FirewallPolicies.SetTransport(transport)
+	c.Forensics.SetTransport(transport)
 	c.FoundryLogscale.SetTransport(transport)
 	c.FoundryLookupFiles.SetTransport(transport)
+	c.HostDeploymentErrors.SetTransport(transport)
 	c.HostDeploymentPatches.SetTransport(transport)
 	c.HostDeployments.SetTransport(transport)
 	c.HostGroup.SetTransport(transport)
@@ -899,6 +957,7 @@ func (c *CrowdStrikeAPISpecification) SetTransport(transport runtime.ClientTrans
 	c.Oauth2.SetTransport(transport)
 	c.Ods.SetTransport(transport)
 	c.Operations.SetTransport(transport)
+	c.Pioa.SetTransport(transport)
 	c.PatchMgmt.SetTransport(transport)
 	c.PreventionPolicies.SetTransport(transport)
 	c.ProfileGroups.SetTransport(transport)
@@ -933,6 +992,7 @@ func (c *CrowdStrikeAPISpecification) SetTransport(transport runtime.ClientTrans
 	c.SpotlightVulnerabilityMetadata.SetTransport(transport)
 	c.Stream.SetTransport(transport)
 	c.TailoredIntelligence.SetTransport(transport)
+	c.Telemetry.SetTransport(transport)
 	c.Threatgraph.SetTransport(transport)
 	c.Tools.SetTransport(transport)
 	c.UnidentifiedContainers.SetTransport(transport)

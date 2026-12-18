@@ -108,6 +108,9 @@ type DomainCloudAWSAccountV1 struct {
 	// Up to 34 character AWS provided unique identifier for the organization.
 	OrganizationID string `json:"organization_id,omitempty"`
 
+	// Parent OU or root ID of the account within its AWS organization.
+	OrganizationalUnit string `json:"organizational_unit,omitempty"`
+
 	// products
 	// Required: true
 	Products []*DomainProductFeatures `json:"products"`

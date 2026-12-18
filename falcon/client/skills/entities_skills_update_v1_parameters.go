@@ -79,6 +79,12 @@ type EntitiesSkillsUpdateV1Params struct {
 	*/
 	SkillBlob runtime.NamedReadCloser
 
+	/* TeamspaceID.
+
+	   The skill's teamspace; a skill cannot be moved to another one
+	*/
+	TeamspaceID *string
+
 	timeout    time.Duration
 	Context    context.Context
 	HTTPClient *http.Client
@@ -165,6 +171,17 @@ func (o *EntitiesSkillsUpdateV1Params) SetSkillBlob(skillBlob runtime.NamedReadC
 	o.SkillBlob = skillBlob
 }
 
+// WithTeamspaceID adds the teamspaceID to the entities skills update v1 params
+func (o *EntitiesSkillsUpdateV1Params) WithTeamspaceID(teamspaceID *string) *EntitiesSkillsUpdateV1Params {
+	o.SetTeamspaceID(teamspaceID)
+	return o
+}
+
+// SetTeamspaceID adds the teamspaceId to the entities skills update v1 params
+func (o *EntitiesSkillsUpdateV1Params) SetTeamspaceID(teamspaceID *string) {
+	o.TeamspaceID = teamspaceID
+}
+
 // WriteToRequest writes these params to a swagger request
 func (o *EntitiesSkillsUpdateV1Params) WriteToRequest(r runtime.ClientRequest, reg strfmt.Registry) error {
 
@@ -199,6 +216,21 @@ func (o *EntitiesSkillsUpdateV1Params) WriteToRequest(r runtime.ClientRequest, r
 	// form file param skill_blob
 	if err := r.SetFileParam("skill_blob", o.SkillBlob); err != nil {
 		return err
+	}
+
+	if o.TeamspaceID != nil {
+
+		// form param teamspace_id
+		var frTeamspaceID string
+		if o.TeamspaceID != nil {
+			frTeamspaceID = *o.TeamspaceID
+		}
+		fTeamspaceID := frTeamspaceID
+		if fTeamspaceID != "" {
+			if err := r.SetFormParam("teamspace_id", fTeamspaceID); err != nil {
+				return err
+			}
+		}
 	}
 
 	if len(res) > 0 {

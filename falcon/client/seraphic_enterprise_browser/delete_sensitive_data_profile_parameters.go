@@ -63,7 +63,7 @@ type DeleteSensitiveDataProfileParams struct {
 
 	/* ID.
 
-	   The resource ID.
+	   The ID of the sensitive data profile to delete.
 	*/
 	ID string
 

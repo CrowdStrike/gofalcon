@@ -65,7 +65,6 @@ type KubernetesIomByDateRangeParams struct {
 
 	     Filter Kubernetes IOMs using a query in Falcon Query Language (FQL). Supported filter fields:
 	- `cid`
-	- `created_timestamp`
 	- `detect_timestamp`
 	- `prevented`
 	- `severity`

@@ -19,6 +19,12 @@ import (
 // swagger:model sdk.AnalysisResultsUserRecordVM
 type SdkAnalysisResultsUserRecordVM struct {
 
+	// asset id
+	AssetID string `json:"asset_id,omitempty"`
+
+	// csrn
+	Csrn string `json:"csrn,omitempty"`
+
 	// email addresses
 	// Required: true
 	EmailAddresses []string `json:"email_addresses"`
@@ -26,6 +32,9 @@ type SdkAnalysisResultsUserRecordVM struct {
 	// idp user id
 	// Required: true
 	IdpUserID *string `json:"idp_user_id"`
+
+	// qualified csrn
+	QualifiedCsrn string `json:"qualified_csrn,omitempty"`
 
 	// sid
 	// Required: true

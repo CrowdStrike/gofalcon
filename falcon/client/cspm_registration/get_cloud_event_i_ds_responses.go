@@ -96,7 +96,7 @@ type GetCloudEventIDsOK struct {
 	 */
 	XRateLimitRemaining int64
 
-	Payload *models.CdrioamanagerGetCloudEventIDsResponse
+	Payload *models.CdrioamanagerDeprecatedGetCloudEventIDsResponse
 }
 
 // IsSuccess returns true when this get cloud event i ds o k response has a 2xx status code
@@ -137,7 +137,7 @@ func (o *GetCloudEventIDsOK) String() string {
 	return fmt.Sprintf("[GET /detects/queries/cloud-events/v1][%d] getCloudEventIDsOK  %+v", 200, o.Payload)
 }
 
-func (o *GetCloudEventIDsOK) GetPayload() *models.CdrioamanagerGetCloudEventIDsResponse {
+func (o *GetCloudEventIDsOK) GetPayload() *models.CdrioamanagerDeprecatedGetCloudEventIDsResponse {
 	return o.Payload
 }
 
@@ -172,7 +172,7 @@ func (o *GetCloudEventIDsOK) readResponse(response runtime.ClientResponse, consu
 		o.XRateLimitRemaining = valxRateLimitRemaining
 	}
 
-	o.Payload = new(models.CdrioamanagerGetCloudEventIDsResponse)
+	o.Payload = new(models.CdrioamanagerDeprecatedGetCloudEventIDsResponse)
 
 	// response payload
 	if err := consumer.Consume(response.Body(), o.Payload); err != nil && err != io.EOF {

@@ -29,7 +29,7 @@ type PatchdeployerapiGetDeploymentConfigResponse struct {
 
 	// Array of resource objects returned by the API.
 	// Required: true
-	Resources []*PatchdeployerapiDeploymentExecution `json:"resources"`
+	Resources []*PatchdeployerapiDeploymentConfigResponseV1 `json:"resources"`
 }
 
 // Validate validates this patchdeployerapi get deployment config response

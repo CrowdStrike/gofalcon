@@ -69,7 +69,29 @@ type GetSearchStatusV1Params struct {
 
 	/* Repository.
 
-	   name of repository
+	     Name of the view or repository (search domain) to use.
+
+	Common views, with their name in Advanced Event Search in parentheses:
+
+	- search-all (All)
+	- investigate_view (Falcon)
+	- third-party (Third Party)
+	- falcon_for_it_view (IT Automation)
+
+	Additional views:
+
+	- forensics_view (Forensics)
+	- saas_security_view (SaaS Security)
+	- audit_view (Query Audit)
+	- risks_view (Risks)
+	- aidr_view (AIDR Prompts)
+	- aidr_metadata_view (AIDR Metadata)
+	- rtr_responses_view (RTR Sensor Responses)
+	- fcs_cloud_logs (FCS Cloud Logs)
+	- falcon_idp_view (Identity Protection)
+	- ai_gateway_view (AI Gateway)
+
+	The event_search_all view is deprecated and should not be queried, use search-all instead. Not every value of the #repo field shown in results can be used here. The views available depend on the subscriptions and permissions of the API client. Other repositories may also be available based on customer-specific configuration.
 	*/
 	Repository string
 

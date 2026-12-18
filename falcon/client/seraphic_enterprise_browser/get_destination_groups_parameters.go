@@ -64,7 +64,7 @@ type GetDestinationGroupsParams struct {
 
 	/* Ids.
 
-	   One or more resource IDs.
+	   The IDs of the destination groups to retrieve. Comma-separate several IDs.
 	*/
 	Ids []string
 

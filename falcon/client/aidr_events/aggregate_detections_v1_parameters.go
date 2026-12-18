@@ -64,7 +64,7 @@ type AggregateDetectionsV1Params struct {
 
 	/* AgentID.
 
-	   Filter by agent ID (see endpoint notes: some use the 64-hex AIAgent.Id, detections use the 32-hex SensorId)
+	   Filter by the detection's agent host: the 32-hex SensorId (aid) from GET /aidr/queries/agents/v1 — NOT the agent `Id`
 	*/
 	AgentID *string
 

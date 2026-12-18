@@ -64,7 +64,7 @@ type GetSensitiveDataProfilesParams struct {
 
 	/* Ids.
 
-	   One or more resource IDs.
+	   The IDs of the sensitive data profiles to retrieve. Comma-separate several IDs.
 	*/
 	Ids []string
 

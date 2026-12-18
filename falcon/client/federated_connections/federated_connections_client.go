@@ -30,13 +30,103 @@ type ClientOption func(*runtime.ClientOperation)
 
 // ClientService is the interface for Client methods
 type ClientService interface {
+	CreateFederatedConnection(params *CreateFederatedConnectionParams, opts ...ClientOption) (*CreateFederatedConnectionOK, error)
+
+	DeleteFederatedConnectionByID(params *DeleteFederatedConnectionByIDParams, opts ...ClientOption) (*DeleteFederatedConnectionByIDOK, error)
+
 	DeleteFederatedConnectionsConfig(params *DeleteFederatedConnectionsConfigParams, opts ...ClientOption) (*DeleteFederatedConnectionsConfigNoContent, error)
+
+	GetFederatedConnectionsByIDs(params *GetFederatedConnectionsByIDsParams, opts ...ClientOption) (*GetFederatedConnectionsByIDsOK, error)
 
 	PatchFederatedConnectionsConfig(params *PatchFederatedConnectionsConfigParams, opts ...ClientOption) (*PatchFederatedConnectionsConfigOK, error)
 
 	PostFederatedConnectionsConfig(params *PostFederatedConnectionsConfigParams, opts ...ClientOption) (*PostFederatedConnectionsConfigOK, error)
 
+	QueryFederatedConnectionIDs(params *QueryFederatedConnectionIDsParams, opts ...ClientOption) (*QueryFederatedConnectionIDsOK, error)
+
+	UpdateFederatedConnection(params *UpdateFederatedConnectionParams, opts ...ClientOption) (*UpdateFederatedConnectionOK, error)
+
 	SetTransport(transport runtime.ClientTransport)
+}
+
+/*
+CreateFederatedConnection creates a federated connection
+
+Creates a federated connection for a federated connector so its data can be searched from Falcon Next-Gen SIEM. `app_id` and `name` are required. The response contains the new connection.
+*/
+func (a *Client) CreateFederatedConnection(params *CreateFederatedConnectionParams, opts ...ClientOption) (*CreateFederatedConnectionOK, error) {
+	// TODO: Validate the params before sending
+	if params == nil {
+		params = NewCreateFederatedConnectionParams()
+	}
+	op := &runtime.ClientOperation{
+		ID:                 "CreateFederatedConnection",
+		Method:             "POST",
+		PathPattern:        "/ngsiem/entities/federated-connections-schemas/v1",
+		ProducesMediaTypes: []string{"application/json"},
+		ConsumesMediaTypes: []string{"application/json"},
+		Schemes:            []string{"http", "https"},
+		Params:             params,
+		Reader:             &CreateFederatedConnectionReader{formats: a.formats},
+		Context:            params.Context,
+		Client:             params.HTTPClient,
+	}
+	for _, opt := range opts {
+		opt(op)
+	}
+
+	result, err := a.transport.Submit(op)
+	if err != nil {
+		return nil, err
+	}
+	success, ok := result.(*CreateFederatedConnectionOK)
+	if ok {
+		return success, nil
+	}
+	// unexpected success response
+	// safeguard: normally, absent a default response, unknown success responses return an error above: so this is a codegen issue
+	msg := fmt.Sprintf("unexpected success response for CreateFederatedConnection: API contract not enforced by server. Client expected to get an error, but got: %T", result)
+	panic(msg)
+}
+
+/*
+DeleteFederatedConnectionByID deletes a federated connection
+
+Deletes a federated connection. Its data can no longer be searched from Falcon Next-Gen SIEM. The response contains the deleted connection.
+*/
+func (a *Client) DeleteFederatedConnectionByID(params *DeleteFederatedConnectionByIDParams, opts ...ClientOption) (*DeleteFederatedConnectionByIDOK, error) {
+	// TODO: Validate the params before sending
+	if params == nil {
+		params = NewDeleteFederatedConnectionByIDParams()
+	}
+	op := &runtime.ClientOperation{
+		ID:                 "DeleteFederatedConnectionByID",
+		Method:             "DELETE",
+		PathPattern:        "/ngsiem/entities/federated-connections/v1",
+		ProducesMediaTypes: []string{"application/json"},
+		ConsumesMediaTypes: []string{"application/json"},
+		Schemes:            []string{"http", "https"},
+		Params:             params,
+		Reader:             &DeleteFederatedConnectionByIDReader{formats: a.formats},
+		Context:            params.Context,
+		Client:             params.HTTPClient,
+	}
+	for _, opt := range opts {
+		opt(op)
+	}
+
+	result, err := a.transport.Submit(op)
+	if err != nil {
+		return nil, err
+	}
+	success, ok := result.(*DeleteFederatedConnectionByIDOK)
+	if ok {
+		return success, nil
+	}
+	// unexpected success response
+	// safeguard: normally, absent a default response, unknown success responses return an error above: so this is a codegen issue
+	msg := fmt.Sprintf("unexpected success response for DeleteFederatedConnectionByID: API contract not enforced by server. Client expected to get an error, but got: %T", result)
+	panic(msg)
 }
 
 /*
@@ -74,6 +164,46 @@ func (a *Client) DeleteFederatedConnectionsConfig(params *DeleteFederatedConnect
 	// unexpected success response
 	// safeguard: normally, absent a default response, unknown success responses return an error above: so this is a codegen issue
 	msg := fmt.Sprintf("unexpected success response for DeleteFederatedConnectionsConfig: API contract not enforced by server. Client expected to get an error, but got: %T", result)
+	panic(msg)
+}
+
+/*
+GetFederatedConnectionsByIDs gets details of federated connections by ID
+
+Returns the details of up to 100 federated connections. If any ID doesn't match a connection, the response status is 404, the missing IDs are listed in `errors`, and the connections that were found are still returned in `resources`.
+*/
+func (a *Client) GetFederatedConnectionsByIDs(params *GetFederatedConnectionsByIDsParams, opts ...ClientOption) (*GetFederatedConnectionsByIDsOK, error) {
+	// TODO: Validate the params before sending
+	if params == nil {
+		params = NewGetFederatedConnectionsByIDsParams()
+	}
+	op := &runtime.ClientOperation{
+		ID:                 "GetFederatedConnectionsByIDs",
+		Method:             "GET",
+		PathPattern:        "/ngsiem/entities/federated-connections/v1",
+		ProducesMediaTypes: []string{"application/json"},
+		ConsumesMediaTypes: []string{"application/json"},
+		Schemes:            []string{"http", "https"},
+		Params:             params,
+		Reader:             &GetFederatedConnectionsByIDsReader{formats: a.formats},
+		Context:            params.Context,
+		Client:             params.HTTPClient,
+	}
+	for _, opt := range opts {
+		opt(op)
+	}
+
+	result, err := a.transport.Submit(op)
+	if err != nil {
+		return nil, err
+	}
+	success, ok := result.(*GetFederatedConnectionsByIDsOK)
+	if ok {
+		return success, nil
+	}
+	// unexpected success response
+	// safeguard: normally, absent a default response, unknown success responses return an error above: so this is a codegen issue
+	msg := fmt.Sprintf("unexpected success response for GetFederatedConnectionsByIDs: API contract not enforced by server. Client expected to get an error, but got: %T", result)
 	panic(msg)
 }
 
@@ -150,6 +280,90 @@ func (a *Client) PostFederatedConnectionsConfig(params *PostFederatedConnections
 	// unexpected success response
 	// safeguard: normally, absent a default response, unknown success responses return an error above: so this is a codegen issue
 	msg := fmt.Sprintf("unexpected success response for PostFederatedConnectionsConfig: API contract not enforced by server. Client expected to get an error, but got: %T", result)
+	panic(msg)
+}
+
+/*
+	QueryFederatedConnectionIDs searches for federated connections and return their i ds
+
+	Returns the IDs of federated connections that match the filter. Pass the IDs to GET /ngsiem/entities/federated-connections/v1 to get connection details.
+
+Supported filter fields: `name`, `status` (`active`, `idle` or `error`) and `vendor_name`. A `name` filter matches connections whose name contains the value, ignoring case. Example: `status:'active'+name:'prod'`
+
+`offset` can be up to 10000.
+*/
+func (a *Client) QueryFederatedConnectionIDs(params *QueryFederatedConnectionIDsParams, opts ...ClientOption) (*QueryFederatedConnectionIDsOK, error) {
+	// TODO: Validate the params before sending
+	if params == nil {
+		params = NewQueryFederatedConnectionIDsParams()
+	}
+	op := &runtime.ClientOperation{
+		ID:                 "QueryFederatedConnectionIDs",
+		Method:             "GET",
+		PathPattern:        "/ngsiem/queries/federated-connections/v1",
+		ProducesMediaTypes: []string{"application/json"},
+		ConsumesMediaTypes: []string{"application/json"},
+		Schemes:            []string{"http", "https"},
+		Params:             params,
+		Reader:             &QueryFederatedConnectionIDsReader{formats: a.formats},
+		Context:            params.Context,
+		Client:             params.HTTPClient,
+	}
+	for _, opt := range opts {
+		opt(op)
+	}
+
+	result, err := a.transport.Submit(op)
+	if err != nil {
+		return nil, err
+	}
+	success, ok := result.(*QueryFederatedConnectionIDsOK)
+	if ok {
+		return success, nil
+	}
+	// unexpected success response
+	// safeguard: normally, absent a default response, unknown success responses return an error above: so this is a codegen issue
+	msg := fmt.Sprintf("unexpected success response for QueryFederatedConnectionIDs: API contract not enforced by server. Client expected to get an error, but got: %T", result)
+	panic(msg)
+}
+
+/*
+UpdateFederatedConnection updates a federated connection
+
+Updates the `description` or `plugin_config_id` of a federated connection. Omitted or empty fields are left unchanged. A connection's name can't be changed, and `app_id` is ignored. The response contains the ID of the updated connection.
+*/
+func (a *Client) UpdateFederatedConnection(params *UpdateFederatedConnectionParams, opts ...ClientOption) (*UpdateFederatedConnectionOK, error) {
+	// TODO: Validate the params before sending
+	if params == nil {
+		params = NewUpdateFederatedConnectionParams()
+	}
+	op := &runtime.ClientOperation{
+		ID:                 "UpdateFederatedConnection",
+		Method:             "PATCH",
+		PathPattern:        "/ngsiem/entities/federated-connections-schemas/v1",
+		ProducesMediaTypes: []string{"application/json"},
+		ConsumesMediaTypes: []string{"application/json"},
+		Schemes:            []string{"http", "https"},
+		Params:             params,
+		Reader:             &UpdateFederatedConnectionReader{formats: a.formats},
+		Context:            params.Context,
+		Client:             params.HTTPClient,
+	}
+	for _, opt := range opts {
+		opt(op)
+	}
+
+	result, err := a.transport.Submit(op)
+	if err != nil {
+		return nil, err
+	}
+	success, ok := result.(*UpdateFederatedConnectionOK)
+	if ok {
+		return success, nil
+	}
+	// unexpected success response
+	// safeguard: normally, absent a default response, unknown success responses return an error above: so this is a codegen issue
+	msg := fmt.Sprintf("unexpected success response for UpdateFederatedConnection: API contract not enforced by server. Client expected to get an error, but got: %T", result)
 	panic(msg)
 }
 

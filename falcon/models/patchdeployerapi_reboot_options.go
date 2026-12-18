@@ -25,9 +25,8 @@ type PatchdeployerapiRebootOptions struct {
 	AllowEndUserToDefer *bool `json:"allow_end_user_to_defer"`
 
 	// When to reboot the host
-	// Required: true
 	// Enum: [always when_required]
-	Occurrence *string `json:"occurrence"`
+	Occurrence string `json:"occurrence,omitempty"`
 
 	// Whether hosts should reboot after patch installation
 	// Required: true
@@ -44,10 +43,10 @@ type PatchdeployerapiRebootOptions struct {
 	// Required: true
 	UserNotification *bool `json:"user_notification"`
 
-	// Message for user notification
+	// Message for user notification (max 200 characters)
 	UserNotificationMessage string `json:"user_notification_message,omitempty"`
 
-	// Title for user notification
+	// Title for user notification (max 40 characters)
 	UserNotificationTitle string `json:"user_notification_title,omitempty"`
 }
 
@@ -120,13 +119,12 @@ func (m *PatchdeployerapiRebootOptions) validateOccurrenceEnum(path, location st
 }
 
 func (m *PatchdeployerapiRebootOptions) validateOccurrence(formats strfmt.Registry) error {
-
-	if err := validate.Required("occurrence", "body", m.Occurrence); err != nil {
-		return err
+	if swag.IsZero(m.Occurrence) { // not required
+		return nil
 	}
 
 	// value enum
-	if err := m.validateOccurrenceEnum("occurrence", "body", *m.Occurrence); err != nil {
+	if err := m.validateOccurrenceEnum("occurrence", "body", m.Occurrence); err != nil {
 		return err
 	}
 

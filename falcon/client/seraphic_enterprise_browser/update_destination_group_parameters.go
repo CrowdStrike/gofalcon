@@ -71,7 +71,7 @@ type UpdateDestinationGroupParams struct {
 
 	/* ID.
 
-	   The resource ID.
+	   The ID of the destination group.
 	*/
 	ID string
 

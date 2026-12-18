@@ -7,6 +7,7 @@ package models
 
 import (
 	"context"
+	"encoding/json"
 
 	"github.com/go-openapi/errors"
 	"github.com/go-openapi/strfmt"
@@ -14,7 +15,7 @@ import (
 	"github.com/go-openapi/validate"
 )
 
-// CorrelationrulesapiRuleSearchV1 correlationrulesapi rule search v1
+// CorrelationrulesapiRuleSearchV1 For anomaly rules (type='anomaly'), execution_mode MUST be 'real_time'. Any other value is rejected with a validation error. 'scheduled' and 'logscale_scheduled' are only valid for non-anomaly rules.
 //
 // swagger:model correlationrulesapi.RuleSearchV1
 type CorrelationrulesapiRuleSearchV1 struct {
@@ -22,8 +23,9 @@ type CorrelationrulesapiRuleSearchV1 struct {
 	// case template id
 	CaseTemplateID string `json:"case_template_id,omitempty"`
 
-	// execution mode
+	// How the rule's query is executed. For anomaly rules this MUST be 'real_time'; for non-anomaly rules, 'scheduled', 'logscale_scheduled', and 'real_time' are all permitted.
 	// Required: true
+	// Enum: [scheduled logscale_scheduled real_time]
 	ExecutionMode *string `json:"execution_mode"`
 
 	// filter
@@ -76,9 +78,46 @@ func (m *CorrelationrulesapiRuleSearchV1) Validate(formats strfmt.Registry) erro
 	return nil
 }
 
+var correlationrulesapiRuleSearchV1TypeExecutionModePropEnum []interface{}
+
+func init() {
+	var res []string
+	if err := json.Unmarshal([]byte(`["scheduled","logscale_scheduled","real_time"]`), &res); err != nil {
+		panic(err)
+	}
+	for _, v := range res {
+		correlationrulesapiRuleSearchV1TypeExecutionModePropEnum = append(correlationrulesapiRuleSearchV1TypeExecutionModePropEnum, v)
+	}
+}
+
+const (
+
+	// CorrelationrulesapiRuleSearchV1ExecutionModeScheduled captures enum value "scheduled"
+	CorrelationrulesapiRuleSearchV1ExecutionModeScheduled string = "scheduled"
+
+	// CorrelationrulesapiRuleSearchV1ExecutionModeLogscaleScheduled captures enum value "logscale_scheduled"
+	CorrelationrulesapiRuleSearchV1ExecutionModeLogscaleScheduled string = "logscale_scheduled"
+
+	// CorrelationrulesapiRuleSearchV1ExecutionModeRealTime captures enum value "real_time"
+	CorrelationrulesapiRuleSearchV1ExecutionModeRealTime string = "real_time"
+)
+
+// prop value enum
+func (m *CorrelationrulesapiRuleSearchV1) validateExecutionModeEnum(path, location string, value string) error {
+	if err := validate.EnumCase(path, location, value, correlationrulesapiRuleSearchV1TypeExecutionModePropEnum, true); err != nil {
+		return err
+	}
+	return nil
+}
+
 func (m *CorrelationrulesapiRuleSearchV1) validateExecutionMode(formats strfmt.Registry) error {
 
 	if err := validate.Required("execution_mode", "body", m.ExecutionMode); err != nil {
+		return err
+	}
+
+	// value enum
+	if err := m.validateExecutionModeEnum("execution_mode", "body", *m.ExecutionMode); err != nil {
 		return err
 	}
 

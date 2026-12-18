@@ -121,6 +121,12 @@ type WorkflowMockExecuteParams struct {
 	*/
 	ValidateOnly *bool
 
+	/* WarnOnValidation.
+
+	   When enabled, mock schema validation mismatches are returned as warnings instead of blocking errors, and the execution proceeds.
+	*/
+	WarnOnValidation *bool
+
 	timeout    time.Duration
 	Context    context.Context
 	HTTPClient *http.Client
@@ -144,12 +150,15 @@ func (o *WorkflowMockExecuteParams) SetDefaults() {
 		skipValidationDefault = bool(false)
 
 		validateOnlyDefault = bool(false)
+
+		warnOnValidationDefault = bool(false)
 	)
 
 	val := WorkflowMockExecuteParams{
 		IgnoreActivityMockReferences: &ignoreActivityMockReferencesDefault,
 		SkipValidation:               &skipValidationDefault,
 		ValidateOnly:                 &validateOnlyDefault,
+		WarnOnValidation:             &warnOnValidationDefault,
 	}
 
 	val.timeout = o.timeout
@@ -299,6 +308,17 @@ func (o *WorkflowMockExecuteParams) WithValidateOnly(validateOnly *bool) *Workfl
 // SetValidateOnly adds the validateOnly to the workflow mock execute params
 func (o *WorkflowMockExecuteParams) SetValidateOnly(validateOnly *bool) {
 	o.ValidateOnly = validateOnly
+}
+
+// WithWarnOnValidation adds the warnOnValidation to the workflow mock execute params
+func (o *WorkflowMockExecuteParams) WithWarnOnValidation(warnOnValidation *bool) *WorkflowMockExecuteParams {
+	o.SetWarnOnValidation(warnOnValidation)
+	return o
+}
+
+// SetWarnOnValidation adds the warnOnValidation to the workflow mock execute params
+func (o *WorkflowMockExecuteParams) SetWarnOnValidation(warnOnValidation *bool) {
+	o.WarnOnValidation = warnOnValidation
 }
 
 // WriteToRequest writes these params to a swagger request
@@ -456,6 +476,23 @@ func (o *WorkflowMockExecuteParams) WriteToRequest(r runtime.ClientRequest, reg 
 		if qValidateOnly != "" {
 
 			if err := r.SetQueryParam("validate_only", qValidateOnly); err != nil {
+				return err
+			}
+		}
+	}
+
+	if o.WarnOnValidation != nil {
+
+		// query param warn_on_validation
+		var qrWarnOnValidation bool
+
+		if o.WarnOnValidation != nil {
+			qrWarnOnValidation = *o.WarnOnValidation
+		}
+		qWarnOnValidation := swag.FormatBool(qrWarnOnValidation)
+		if qWarnOnValidation != "" {
+
+			if err := r.SetQueryParam("warn_on_validation", qWarnOnValidation); err != nil {
 				return err
 			}
 		}

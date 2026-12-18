@@ -36,6 +36,9 @@ type APIInvokePublishedAgentExternalRequest struct {
 
 	// project id
 	ProjectID string `json:"project_id,omitempty"`
+
+	// teamspace id
+	TeamspaceID string `json:"teamspace_id,omitempty"`
 }
 
 // Validate validates this api invoke published agent external request

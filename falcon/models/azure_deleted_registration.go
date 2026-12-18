@@ -54,6 +54,9 @@ type AzureDeletedRegistration struct {
 	// Required: true
 	EnterpriseAppURL *string `json:"enterprise_app_url"`
 
+	// eventhub registered elsewhere
+	EventhubRegisteredElsewhere []*AzureSharedEventHub `json:"eventhub_registered_elsewhere"`
+
 	// products
 	// Required: true
 	Products []*DomainProductFeatures `json:"products"`
@@ -108,6 +111,10 @@ func (m *AzureDeletedRegistration) Validate(formats strfmt.Registry) error {
 	}
 
 	if err := m.validateEnterpriseAppURL(formats); err != nil {
+		res = append(res, err)
+	}
+
+	if err := m.validateEventhubRegisteredElsewhere(formats); err != nil {
 		res = append(res, err)
 	}
 
@@ -219,6 +226,32 @@ func (m *AzureDeletedRegistration) validateEnterpriseAppURL(formats strfmt.Regis
 	return nil
 }
 
+func (m *AzureDeletedRegistration) validateEventhubRegisteredElsewhere(formats strfmt.Registry) error {
+	if swag.IsZero(m.EventhubRegisteredElsewhere) { // not required
+		return nil
+	}
+
+	for i := 0; i < len(m.EventhubRegisteredElsewhere); i++ {
+		if swag.IsZero(m.EventhubRegisteredElsewhere[i]) { // not required
+			continue
+		}
+
+		if m.EventhubRegisteredElsewhere[i] != nil {
+			if err := m.EventhubRegisteredElsewhere[i].Validate(formats); err != nil {
+				if ve, ok := err.(*errors.Validation); ok {
+					return ve.ValidateName("eventhub_registered_elsewhere" + "." + strconv.Itoa(i))
+				} else if ce, ok := err.(*errors.CompositeError); ok {
+					return ce.ValidateName("eventhub_registered_elsewhere" + "." + strconv.Itoa(i))
+				}
+				return err
+			}
+		}
+
+	}
+
+	return nil
+}
+
 func (m *AzureDeletedRegistration) validateProducts(formats strfmt.Registry) error {
 
 	if err := validate.Required("products", "body", m.Products); err != nil {
@@ -308,6 +341,10 @@ func (m *AzureDeletedRegistration) ContextValidate(ctx context.Context, formats 
 		res = append(res, err)
 	}
 
+	if err := m.contextValidateEventhubRegisteredElsewhere(ctx, formats); err != nil {
+		res = append(res, err)
+	}
+
 	if err := m.contextValidateProducts(ctx, formats); err != nil {
 		res = append(res, err)
 	}
@@ -338,6 +375,31 @@ func (m *AzureDeletedRegistration) contextValidateDeprovisionScripts(ctx context
 			}
 			return err
 		}
+	}
+
+	return nil
+}
+
+func (m *AzureDeletedRegistration) contextValidateEventhubRegisteredElsewhere(ctx context.Context, formats strfmt.Registry) error {
+
+	for i := 0; i < len(m.EventhubRegisteredElsewhere); i++ {
+
+		if m.EventhubRegisteredElsewhere[i] != nil {
+
+			if swag.IsZero(m.EventhubRegisteredElsewhere[i]) { // not required
+				return nil
+			}
+
+			if err := m.EventhubRegisteredElsewhere[i].ContextValidate(ctx, formats); err != nil {
+				if ve, ok := err.(*errors.Validation); ok {
+					return ve.ValidateName("eventhub_registered_elsewhere" + "." + strconv.Itoa(i))
+				} else if ce, ok := err.(*errors.CompositeError); ok {
+					return ce.ValidateName("eventhub_registered_elsewhere" + "." + strconv.Itoa(i))
+				}
+				return err
+			}
+		}
+
 	}
 
 	return nil

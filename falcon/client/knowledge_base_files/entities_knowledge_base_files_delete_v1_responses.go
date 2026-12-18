@@ -426,7 +426,7 @@ type EntitiesKnowledgeBaseFilesDeleteV1Forbidden struct {
 	 */
 	XRateLimitRemaining int64
 
-	Payload *models.MsaReplyMetaOnly
+	Payload *models.APIErrorResponse
 }
 
 // IsSuccess returns true when this entities knowledge base files delete v1 forbidden response has a 2xx status code
@@ -467,7 +467,7 @@ func (o *EntitiesKnowledgeBaseFilesDeleteV1Forbidden) String() string {
 	return fmt.Sprintf("[DELETE /agentic-studio/entities/knowledge_base_files/v1][%d] entitiesKnowledgeBaseFilesDeleteV1Forbidden  %+v", 403, o.Payload)
 }
 
-func (o *EntitiesKnowledgeBaseFilesDeleteV1Forbidden) GetPayload() *models.MsaReplyMetaOnly {
+func (o *EntitiesKnowledgeBaseFilesDeleteV1Forbidden) GetPayload() *models.APIErrorResponse {
 	return o.Payload
 }
 
@@ -502,7 +502,7 @@ func (o *EntitiesKnowledgeBaseFilesDeleteV1Forbidden) readResponse(response runt
 		o.XRateLimitRemaining = valxRateLimitRemaining
 	}
 
-	o.Payload = new(models.MsaReplyMetaOnly)
+	o.Payload = new(models.APIErrorResponse)
 
 	// response payload
 	if err := consumer.Consume(response.Body(), o.Payload); err != nil && err != io.EOF {

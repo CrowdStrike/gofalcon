@@ -35,6 +35,9 @@ type GraphWebhookTriggerDefinition struct {
 	// Required: true
 	Name *string `json:"name"`
 
+	// Project ID this webhook trigger belongs to. Any non-empty value marks a Kestrel resource.
+	ProjectID string `json:"project_id,omitempty"`
+
 	// user defined overrides for webhook response
 	ResponseConfig *GraphResponseConfig `json:"response_config,omitempty"`
 

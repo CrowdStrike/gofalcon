@@ -75,7 +75,7 @@ type CloudRegistrationGcpCheckWorkspaceAvailabilityParams struct {
 
 	/* OrganizationID.
 
-	   Google Cloud organization ID to check. A match is informational and does not block registration.
+	   Google Cloud organization ID to check. A match is registered only when its Google Workspace is complete.
 	*/
 	OrganizationID *string
 

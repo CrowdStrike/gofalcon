@@ -90,7 +90,7 @@ type CreateDeploymentConfigCreated struct {
 	 */
 	XRateLimitRemaining int64
 
-	Payload *models.PatchdeployerapiDeploymentConfigResponseV1
+	Payload *models.PatchdeployerapiGetDeploymentConfigResponse
 }
 
 // IsSuccess returns true when this create deployment config created response has a 2xx status code
@@ -131,7 +131,7 @@ func (o *CreateDeploymentConfigCreated) String() string {
 	return fmt.Sprintf("[POST /patch-mgmt/entities/deployment-configs/v1][%d] createDeploymentConfigCreated  %+v", 201, o.Payload)
 }
 
-func (o *CreateDeploymentConfigCreated) GetPayload() *models.PatchdeployerapiDeploymentConfigResponseV1 {
+func (o *CreateDeploymentConfigCreated) GetPayload() *models.PatchdeployerapiGetDeploymentConfigResponse {
 	return o.Payload
 }
 
@@ -166,7 +166,7 @@ func (o *CreateDeploymentConfigCreated) readResponse(response runtime.ClientResp
 		o.XRateLimitRemaining = valxRateLimitRemaining
 	}
 
-	o.Payload = new(models.PatchdeployerapiDeploymentConfigResponseV1)
+	o.Payload = new(models.PatchdeployerapiGetDeploymentConfigResponse)
 
 	// response payload
 	if err := consumer.Consume(response.Body(), o.Payload); err != nil && err != io.EOF {

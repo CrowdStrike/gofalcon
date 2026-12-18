@@ -20,13 +20,14 @@ import (
 // CloudRegistrationGcpPostTerraformScriptReader is a Reader for the CloudRegistrationGcpPostTerraformScript structure.
 type CloudRegistrationGcpPostTerraformScriptReader struct {
 	formats strfmt.Registry
+	writer  io.Writer
 }
 
 // ReadResponse reads a server response into the received o.
 func (o *CloudRegistrationGcpPostTerraformScriptReader) ReadResponse(response runtime.ClientResponse, consumer runtime.Consumer) (interface{}, error) {
 	switch response.Code() {
 	case 200:
-		result := NewCloudRegistrationGcpPostTerraformScriptOK()
+		result := NewCloudRegistrationGcpPostTerraformScriptOK(o.writer)
 		if err := result.readResponse(response, consumer, o.formats); err != nil {
 			return nil, err
 		}
@@ -73,8 +74,11 @@ func (o *CloudRegistrationGcpPostTerraformScriptReader) ReadResponse(response ru
 }
 
 // NewCloudRegistrationGcpPostTerraformScriptOK creates a CloudRegistrationGcpPostTerraformScriptOK with default headers values
-func NewCloudRegistrationGcpPostTerraformScriptOK() *CloudRegistrationGcpPostTerraformScriptOK {
-	return &CloudRegistrationGcpPostTerraformScriptOK{}
+func NewCloudRegistrationGcpPostTerraformScriptOK(writer io.Writer) *CloudRegistrationGcpPostTerraformScriptOK {
+	return &CloudRegistrationGcpPostTerraformScriptOK{
+
+		Payload: writer,
+	}
 }
 
 /*
@@ -95,6 +99,8 @@ type CloudRegistrationGcpPostTerraformScriptOK struct {
 	/* The number of requests remaining for the sliding one minute window.
 	 */
 	XRateLimitRemaining int64
+
+	Payload io.Writer
 }
 
 // IsSuccess returns true when this cloud registration gcp post terraform script o k response has a 2xx status code
@@ -128,11 +134,15 @@ func (o *CloudRegistrationGcpPostTerraformScriptOK) Code() int {
 }
 
 func (o *CloudRegistrationGcpPostTerraformScriptOK) Error() string {
-	return fmt.Sprintf("[POST /cloud-security-registration-google-cloud/entities/scripts-terraform/v1][%d] cloudRegistrationGcpPostTerraformScriptOK ", 200)
+	return fmt.Sprintf("[POST /cloud-security-registration-google-cloud/entities/scripts-terraform/v1][%d] cloudRegistrationGcpPostTerraformScriptOK  %+v", 200, o.Payload)
 }
 
 func (o *CloudRegistrationGcpPostTerraformScriptOK) String() string {
-	return fmt.Sprintf("[POST /cloud-security-registration-google-cloud/entities/scripts-terraform/v1][%d] cloudRegistrationGcpPostTerraformScriptOK ", 200)
+	return fmt.Sprintf("[POST /cloud-security-registration-google-cloud/entities/scripts-terraform/v1][%d] cloudRegistrationGcpPostTerraformScriptOK  %+v", 200, o.Payload)
+}
+
+func (o *CloudRegistrationGcpPostTerraformScriptOK) GetPayload() io.Writer {
+	return o.Payload
 }
 
 func (o *CloudRegistrationGcpPostTerraformScriptOK) readResponse(response runtime.ClientResponse, consumer runtime.Consumer, formats strfmt.Registry) error {
@@ -164,6 +174,11 @@ func (o *CloudRegistrationGcpPostTerraformScriptOK) readResponse(response runtim
 			return errors.InvalidType("X-RateLimit-Remaining", "header", "int64", hdrXRateLimitRemaining)
 		}
 		o.XRateLimitRemaining = valxRateLimitRemaining
+	}
+
+	// response payload
+	if err := consumer.Consume(response.Body(), o.Payload); err != nil && err != io.EOF {
+		return err
 	}
 
 	return nil

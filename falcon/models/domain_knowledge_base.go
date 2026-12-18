@@ -58,6 +58,9 @@ type DomainKnowledgeBase struct {
 	// project id
 	ProjectID string `json:"project_id,omitempty"`
 
+	// teamspace id
+	TeamspaceID string `json:"teamspace_id,omitempty"`
+
 	// updated at
 	// Required: true
 	// Format: date-time

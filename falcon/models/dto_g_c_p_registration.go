@@ -23,15 +23,12 @@ type DtoGCPRegistration struct {
 	// additional properties
 	AdditionalProperties DtoGCPRegistrationBaseAdditionalProperties `json:"additional_properties,omitempty"`
 
+	// cid has google workspace
+	CidHasGoogleWorkspace bool `json:"cid_has_google_workspace,omitempty"`
+
 	// cloud registration enabled
 	// Required: true
 	CloudRegistrationEnabled *bool `json:"cloud_registration_enabled"`
-
-	// connected through registration id
-	ConnectedThroughRegistrationID string `json:"connected_through_registration_id,omitempty"`
-
-	// connected through registration name
-	ConnectedThroughRegistrationName string `json:"connected_through_registration_name,omitempty"`
 
 	// created
 	// Format: date-time

@@ -68,6 +68,12 @@ type QueriesEvalDatasetEntriesV1Params struct {
 	*/
 	Filter *string
 
+	/* IncludeDeleted.
+
+	   Include deleted dataset entries in the result. Defaults to false.
+	*/
+	IncludeDeleted *bool
+
 	/* Limit.
 
 	   Number of IDs to return. Offset + limit should NOT be above 10K.
@@ -81,12 +87,6 @@ type QueriesEvalDatasetEntriesV1Params struct {
 	   Starting index of overall result set from which to return ids.
 	*/
 	Offset *int64
-
-	/* ProjectID.
-
-	   Scope the operation to a project.
-	*/
-	ProjectID *string
 
 	/* Sort.
 
@@ -112,11 +112,14 @@ func (o *QueriesEvalDatasetEntriesV1Params) WithDefaults() *QueriesEvalDatasetEn
 // All values with no default are reset to their zero value.
 func (o *QueriesEvalDatasetEntriesV1Params) SetDefaults() {
 	var (
+		includeDeletedDefault = bool(false)
+
 		limitDefault = int64(30)
 	)
 
 	val := QueriesEvalDatasetEntriesV1Params{
-		Limit: &limitDefault,
+		IncludeDeleted: &includeDeletedDefault,
+		Limit:          &limitDefault,
 	}
 
 	val.timeout = o.timeout
@@ -169,6 +172,17 @@ func (o *QueriesEvalDatasetEntriesV1Params) SetFilter(filter *string) {
 	o.Filter = filter
 }
 
+// WithIncludeDeleted adds the includeDeleted to the queries eval dataset entries v1 params
+func (o *QueriesEvalDatasetEntriesV1Params) WithIncludeDeleted(includeDeleted *bool) *QueriesEvalDatasetEntriesV1Params {
+	o.SetIncludeDeleted(includeDeleted)
+	return o
+}
+
+// SetIncludeDeleted adds the includeDeleted to the queries eval dataset entries v1 params
+func (o *QueriesEvalDatasetEntriesV1Params) SetIncludeDeleted(includeDeleted *bool) {
+	o.IncludeDeleted = includeDeleted
+}
+
 // WithLimit adds the limit to the queries eval dataset entries v1 params
 func (o *QueriesEvalDatasetEntriesV1Params) WithLimit(limit *int64) *QueriesEvalDatasetEntriesV1Params {
 	o.SetLimit(limit)
@@ -189,17 +203,6 @@ func (o *QueriesEvalDatasetEntriesV1Params) WithOffset(offset *int64) *QueriesEv
 // SetOffset adds the offset to the queries eval dataset entries v1 params
 func (o *QueriesEvalDatasetEntriesV1Params) SetOffset(offset *int64) {
 	o.Offset = offset
-}
-
-// WithProjectID adds the projectID to the queries eval dataset entries v1 params
-func (o *QueriesEvalDatasetEntriesV1Params) WithProjectID(projectID *string) *QueriesEvalDatasetEntriesV1Params {
-	o.SetProjectID(projectID)
-	return o
-}
-
-// SetProjectID adds the projectId to the queries eval dataset entries v1 params
-func (o *QueriesEvalDatasetEntriesV1Params) SetProjectID(projectID *string) {
-	o.ProjectID = projectID
 }
 
 // WithSort adds the sort to the queries eval dataset entries v1 params
@@ -238,6 +241,23 @@ func (o *QueriesEvalDatasetEntriesV1Params) WriteToRequest(r runtime.ClientReque
 		}
 	}
 
+	if o.IncludeDeleted != nil {
+
+		// query param include_deleted
+		var qrIncludeDeleted bool
+
+		if o.IncludeDeleted != nil {
+			qrIncludeDeleted = *o.IncludeDeleted
+		}
+		qIncludeDeleted := swag.FormatBool(qrIncludeDeleted)
+		if qIncludeDeleted != "" {
+
+			if err := r.SetQueryParam("include_deleted", qIncludeDeleted); err != nil {
+				return err
+			}
+		}
+	}
+
 	if o.Limit != nil {
 
 		// query param limit
@@ -267,23 +287,6 @@ func (o *QueriesEvalDatasetEntriesV1Params) WriteToRequest(r runtime.ClientReque
 		if qOffset != "" {
 
 			if err := r.SetQueryParam("offset", qOffset); err != nil {
-				return err
-			}
-		}
-	}
-
-	if o.ProjectID != nil {
-
-		// query param project_id
-		var qrProjectID string
-
-		if o.ProjectID != nil {
-			qrProjectID = *o.ProjectID
-		}
-		qProjectID := qrProjectID
-		if qProjectID != "" {
-
-			if err := r.SetQueryParam("project_id", qProjectID); err != nil {
 				return err
 			}
 		}

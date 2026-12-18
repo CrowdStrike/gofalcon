@@ -7,6 +7,7 @@ package models
 
 import (
 	"context"
+	"encoding/json"
 	"strconv"
 
 	"github.com/go-openapi/errors"
@@ -42,6 +43,12 @@ type PatchdeployerapiHostDeployment struct {
 	// device type
 	// Required: true
 	DeviceType *string `json:"device_type"`
+
+	// Error categories associated with this host deployment
+	ErrorCategories []string `json:"error_categories"`
+
+	// Deployment stages in which errors occurred
+	ErrorStages []string `json:"error_stages"`
 
 	// host groups
 	// Required: true
@@ -83,6 +90,7 @@ type PatchdeployerapiHostDeployment struct {
 
 	// status
 	// Required: true
+	// Enum: [Initiated Running Completed RebootPending Offline Active Succeeded Incomplete Failed Canceled]
 	Status *string `json:"status"`
 
 	// tags
@@ -114,6 +122,14 @@ func (m *PatchdeployerapiHostDeployment) Validate(formats strfmt.Registry) error
 	}
 
 	if err := m.validateDeviceType(formats); err != nil {
+		res = append(res, err)
+	}
+
+	if err := m.validateErrorCategories(formats); err != nil {
+		res = append(res, err)
+	}
+
+	if err := m.validateErrorStages(formats); err != nil {
 		res = append(res, err)
 	}
 
@@ -206,6 +222,78 @@ func (m *PatchdeployerapiHostDeployment) validateDeviceType(formats strfmt.Regis
 
 	if err := validate.Required("device_type", "body", m.DeviceType); err != nil {
 		return err
+	}
+
+	return nil
+}
+
+var patchdeployerapiHostDeploymentErrorCategoriesItemsEnum []interface{}
+
+func init() {
+	var res []string
+	if err := json.Unmarshal([]byte(`["Patch","Script","Host","Internal"]`), &res); err != nil {
+		panic(err)
+	}
+	for _, v := range res {
+		patchdeployerapiHostDeploymentErrorCategoriesItemsEnum = append(patchdeployerapiHostDeploymentErrorCategoriesItemsEnum, v)
+	}
+}
+
+func (m *PatchdeployerapiHostDeployment) validateErrorCategoriesItemsEnum(path, location string, value string) error {
+	if err := validate.EnumCase(path, location, value, patchdeployerapiHostDeploymentErrorCategoriesItemsEnum, true); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (m *PatchdeployerapiHostDeployment) validateErrorCategories(formats strfmt.Registry) error {
+	if swag.IsZero(m.ErrorCategories) { // not required
+		return nil
+	}
+
+	for i := 0; i < len(m.ErrorCategories); i++ {
+
+		// value enum
+		if err := m.validateErrorCategoriesItemsEnum("error_categories"+"."+strconv.Itoa(i), "body", m.ErrorCategories[i]); err != nil {
+			return err
+		}
+
+	}
+
+	return nil
+}
+
+var patchdeployerapiHostDeploymentErrorStagesItemsEnum []interface{}
+
+func init() {
+	var res []string
+	if err := json.Unmarshal([]byte(`["PreStaging","PrePatchScript","Installation","PostPatchScript","Reboot","None"]`), &res); err != nil {
+		panic(err)
+	}
+	for _, v := range res {
+		patchdeployerapiHostDeploymentErrorStagesItemsEnum = append(patchdeployerapiHostDeploymentErrorStagesItemsEnum, v)
+	}
+}
+
+func (m *PatchdeployerapiHostDeployment) validateErrorStagesItemsEnum(path, location string, value string) error {
+	if err := validate.EnumCase(path, location, value, patchdeployerapiHostDeploymentErrorStagesItemsEnum, true); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (m *PatchdeployerapiHostDeployment) validateErrorStages(formats strfmt.Registry) error {
+	if swag.IsZero(m.ErrorStages) { // not required
+		return nil
+	}
+
+	for i := 0; i < len(m.ErrorStages); i++ {
+
+		// value enum
+		if err := m.validateErrorStagesItemsEnum("error_stages"+"."+strconv.Itoa(i), "body", m.ErrorStages[i]); err != nil {
+			return err
+		}
+
 	}
 
 	return nil
@@ -304,9 +392,67 @@ func (m *PatchdeployerapiHostDeployment) validateStartedAt(formats strfmt.Regist
 	return nil
 }
 
+var patchdeployerapiHostDeploymentTypeStatusPropEnum []interface{}
+
+func init() {
+	var res []string
+	if err := json.Unmarshal([]byte(`["Initiated","Running","Completed","RebootPending","Offline","Active","Succeeded","Incomplete","Failed","Canceled"]`), &res); err != nil {
+		panic(err)
+	}
+	for _, v := range res {
+		patchdeployerapiHostDeploymentTypeStatusPropEnum = append(patchdeployerapiHostDeploymentTypeStatusPropEnum, v)
+	}
+}
+
+const (
+
+	// PatchdeployerapiHostDeploymentStatusInitiated captures enum value "Initiated"
+	PatchdeployerapiHostDeploymentStatusInitiated string = "Initiated"
+
+	// PatchdeployerapiHostDeploymentStatusRunning captures enum value "Running"
+	PatchdeployerapiHostDeploymentStatusRunning string = "Running"
+
+	// PatchdeployerapiHostDeploymentStatusCompleted captures enum value "Completed"
+	PatchdeployerapiHostDeploymentStatusCompleted string = "Completed"
+
+	// PatchdeployerapiHostDeploymentStatusRebootPending captures enum value "RebootPending"
+	PatchdeployerapiHostDeploymentStatusRebootPending string = "RebootPending"
+
+	// PatchdeployerapiHostDeploymentStatusOffline captures enum value "Offline"
+	PatchdeployerapiHostDeploymentStatusOffline string = "Offline"
+
+	// PatchdeployerapiHostDeploymentStatusActive captures enum value "Active"
+	PatchdeployerapiHostDeploymentStatusActive string = "Active"
+
+	// PatchdeployerapiHostDeploymentStatusSucceeded captures enum value "Succeeded"
+	PatchdeployerapiHostDeploymentStatusSucceeded string = "Succeeded"
+
+	// PatchdeployerapiHostDeploymentStatusIncomplete captures enum value "Incomplete"
+	PatchdeployerapiHostDeploymentStatusIncomplete string = "Incomplete"
+
+	// PatchdeployerapiHostDeploymentStatusFailed captures enum value "Failed"
+	PatchdeployerapiHostDeploymentStatusFailed string = "Failed"
+
+	// PatchdeployerapiHostDeploymentStatusCanceled captures enum value "Canceled"
+	PatchdeployerapiHostDeploymentStatusCanceled string = "Canceled"
+)
+
+// prop value enum
+func (m *PatchdeployerapiHostDeployment) validateStatusEnum(path, location string, value string) error {
+	if err := validate.EnumCase(path, location, value, patchdeployerapiHostDeploymentTypeStatusPropEnum, true); err != nil {
+		return err
+	}
+	return nil
+}
+
 func (m *PatchdeployerapiHostDeployment) validateStatus(formats strfmt.Registry) error {
 
 	if err := validate.Required("status", "body", m.Status); err != nil {
+		return err
+	}
+
+	// value enum
+	if err := m.validateStatusEnum("status", "body", *m.Status); err != nil {
 		return err
 	}
 

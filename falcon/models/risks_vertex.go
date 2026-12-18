@@ -7,6 +7,7 @@ package models
 
 import (
 	"context"
+	"strconv"
 
 	"github.com/go-openapi/errors"
 	"github.com/go-openapi/strfmt"
@@ -23,6 +24,9 @@ type RisksVertex struct {
 	// Required: true
 	Properties interface{} `json:"properties"`
 
+	// signals
+	Signals []*RisksNodeSignal `json:"signals"`
+
 	// type
 	// Required: true
 	Type *string `json:"type"`
@@ -37,6 +41,10 @@ func (m *RisksVertex) Validate(formats strfmt.Registry) error {
 	var res []error
 
 	if err := m.validateProperties(formats); err != nil {
+		res = append(res, err)
+	}
+
+	if err := m.validateSignals(formats); err != nil {
 		res = append(res, err)
 	}
 
@@ -63,6 +71,32 @@ func (m *RisksVertex) validateProperties(formats strfmt.Registry) error {
 	return nil
 }
 
+func (m *RisksVertex) validateSignals(formats strfmt.Registry) error {
+	if swag.IsZero(m.Signals) { // not required
+		return nil
+	}
+
+	for i := 0; i < len(m.Signals); i++ {
+		if swag.IsZero(m.Signals[i]) { // not required
+			continue
+		}
+
+		if m.Signals[i] != nil {
+			if err := m.Signals[i].Validate(formats); err != nil {
+				if ve, ok := err.(*errors.Validation); ok {
+					return ve.ValidateName("signals" + "." + strconv.Itoa(i))
+				} else if ce, ok := err.(*errors.CompositeError); ok {
+					return ce.ValidateName("signals" + "." + strconv.Itoa(i))
+				}
+				return err
+			}
+		}
+
+	}
+
+	return nil
+}
+
 func (m *RisksVertex) validateType(formats strfmt.Registry) error {
 
 	if err := validate.Required("type", "body", m.Type); err != nil {
@@ -81,8 +115,42 @@ func (m *RisksVertex) validateVertexID(formats strfmt.Registry) error {
 	return nil
 }
 
-// ContextValidate validates this risks vertex based on context it is used
+// ContextValidate validate this risks vertex based on the context it is used
 func (m *RisksVertex) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+	var res []error
+
+	if err := m.contextValidateSignals(ctx, formats); err != nil {
+		res = append(res, err)
+	}
+
+	if len(res) > 0 {
+		return errors.CompositeValidationError(res...)
+	}
+	return nil
+}
+
+func (m *RisksVertex) contextValidateSignals(ctx context.Context, formats strfmt.Registry) error {
+
+	for i := 0; i < len(m.Signals); i++ {
+
+		if m.Signals[i] != nil {
+
+			if swag.IsZero(m.Signals[i]) { // not required
+				return nil
+			}
+
+			if err := m.Signals[i].ContextValidate(ctx, formats); err != nil {
+				if ve, ok := err.(*errors.Validation); ok {
+					return ve.ValidateName("signals" + "." + strconv.Itoa(i))
+				} else if ce, ok := err.(*errors.CompositeError); ok {
+					return ce.ValidateName("signals" + "." + strconv.Itoa(i))
+				}
+				return err
+			}
+		}
+
+	}
+
 	return nil
 }
 

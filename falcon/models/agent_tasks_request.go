@@ -20,11 +20,11 @@ import (
 // swagger:model AgentTasksRequest
 type AgentTasksRequest struct {
 
-	// Actions to perform on agent.
+	// The actions to queue on the agent. Required.
 	// Required: true
 	Actions []*AgentTaskAction `json:"actions"`
 
-	// Time to live (in hours) for the tasks request.
+	// How long the queued actions stay valid, in hours. Default 72, range 1-168.
 	TTLHours int32 `json:"ttlHours,omitempty"`
 }
 

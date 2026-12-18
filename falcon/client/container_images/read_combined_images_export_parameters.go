@@ -95,6 +95,7 @@ type ReadCombinedImagesExportParams struct {
 	- `image_id`
 	- `include_base_image_vuln`
 	- `index_digest`
+	- `kev_vulnerability_count`
 	- `layer_digest`
 	- `multi_arch`
 	- `package_name_version`
@@ -137,6 +138,7 @@ type ReadCombinedImagesExportParams struct {
 	- `image_digest`
 	- `image_id`
 	- `index_digest`
+	- `kev_vulnerabilities`
 	- `last_seen`
 	- `layers_with_vulnerabilities`
 	- `multi_arch`

@@ -43,8 +43,32 @@ func (o *EntitiesEvalRunsActionV1Reader) ReadResponse(response runtime.ClientRes
 			return nil, err
 		}
 		return nil, result
+	case 402:
+		result := NewEntitiesEvalRunsActionV1PaymentRequired()
+		if err := result.readResponse(response, consumer, o.formats); err != nil {
+			return nil, err
+		}
+		return nil, result
 	case 403:
 		result := NewEntitiesEvalRunsActionV1Forbidden()
+		if err := result.readResponse(response, consumer, o.formats); err != nil {
+			return nil, err
+		}
+		return nil, result
+	case 404:
+		result := NewEntitiesEvalRunsActionV1NotFound()
+		if err := result.readResponse(response, consumer, o.formats); err != nil {
+			return nil, err
+		}
+		return nil, result
+	case 409:
+		result := NewEntitiesEvalRunsActionV1Conflict()
+		if err := result.readResponse(response, consumer, o.formats); err != nil {
+			return nil, err
+		}
+		return nil, result
+	case 410:
+		result := NewEntitiesEvalRunsActionV1Gone()
 		if err := result.readResponse(response, consumer, o.formats); err != nil {
 			return nil, err
 		}
@@ -396,6 +420,116 @@ func (o *EntitiesEvalRunsActionV1Unauthorized) readResponse(response runtime.Cli
 	return nil
 }
 
+// NewEntitiesEvalRunsActionV1PaymentRequired creates a EntitiesEvalRunsActionV1PaymentRequired with default headers values
+func NewEntitiesEvalRunsActionV1PaymentRequired() *EntitiesEvalRunsActionV1PaymentRequired {
+	return &EntitiesEvalRunsActionV1PaymentRequired{}
+}
+
+/*
+EntitiesEvalRunsActionV1PaymentRequired describes a response with status code 402, with default header values.
+
+Payment Required
+*/
+type EntitiesEvalRunsActionV1PaymentRequired struct {
+
+	/* Trace-ID: submit to support if resolving an issue
+	 */
+	XCSTRACEID string
+
+	/* Request limit per minute.
+	 */
+	XRateLimitLimit int64
+
+	/* The number of requests remaining for the sliding one minute window.
+	 */
+	XRateLimitRemaining int64
+
+	Payload *models.MsaspecResponseFields
+}
+
+// IsSuccess returns true when this entities eval runs action v1 payment required response has a 2xx status code
+func (o *EntitiesEvalRunsActionV1PaymentRequired) IsSuccess() bool {
+	return false
+}
+
+// IsRedirect returns true when this entities eval runs action v1 payment required response has a 3xx status code
+func (o *EntitiesEvalRunsActionV1PaymentRequired) IsRedirect() bool {
+	return false
+}
+
+// IsClientError returns true when this entities eval runs action v1 payment required response has a 4xx status code
+func (o *EntitiesEvalRunsActionV1PaymentRequired) IsClientError() bool {
+	return true
+}
+
+// IsServerError returns true when this entities eval runs action v1 payment required response has a 5xx status code
+func (o *EntitiesEvalRunsActionV1PaymentRequired) IsServerError() bool {
+	return false
+}
+
+// IsCode returns true when this entities eval runs action v1 payment required response a status code equal to that given
+func (o *EntitiesEvalRunsActionV1PaymentRequired) IsCode(code int) bool {
+	return code == 402
+}
+
+// Code gets the status code for the entities eval runs action v1 payment required response
+func (o *EntitiesEvalRunsActionV1PaymentRequired) Code() int {
+	return 402
+}
+
+func (o *EntitiesEvalRunsActionV1PaymentRequired) Error() string {
+	return fmt.Sprintf("[POST /agentic-studio-evals/entities/runs/v1/action][%d] entitiesEvalRunsActionV1PaymentRequired  %+v", 402, o.Payload)
+}
+
+func (o *EntitiesEvalRunsActionV1PaymentRequired) String() string {
+	return fmt.Sprintf("[POST /agentic-studio-evals/entities/runs/v1/action][%d] entitiesEvalRunsActionV1PaymentRequired  %+v", 402, o.Payload)
+}
+
+func (o *EntitiesEvalRunsActionV1PaymentRequired) GetPayload() *models.MsaspecResponseFields {
+	return o.Payload
+}
+
+func (o *EntitiesEvalRunsActionV1PaymentRequired) readResponse(response runtime.ClientResponse, consumer runtime.Consumer, formats strfmt.Registry) error {
+
+	// hydrates response header X-CS-TRACEID
+	hdrXCSTRACEID := response.GetHeader("X-CS-TRACEID")
+
+	if hdrXCSTRACEID != "" {
+		o.XCSTRACEID = hdrXCSTRACEID
+	}
+
+	// hydrates response header X-RateLimit-Limit
+	hdrXRateLimitLimit := response.GetHeader("X-RateLimit-Limit")
+
+	if hdrXRateLimitLimit != "" {
+		valxRateLimitLimit, err := swag.ConvertInt64(hdrXRateLimitLimit)
+		if err != nil {
+			return errors.InvalidType("X-RateLimit-Limit", "header", "int64", hdrXRateLimitLimit)
+		}
+		o.XRateLimitLimit = valxRateLimitLimit
+	}
+
+	// hydrates response header X-RateLimit-Remaining
+	hdrXRateLimitRemaining := response.GetHeader("X-RateLimit-Remaining")
+
+	if hdrXRateLimitRemaining != "" {
+		valxRateLimitRemaining, err := swag.ConvertInt64(hdrXRateLimitRemaining)
+		if err != nil {
+			return errors.InvalidType("X-RateLimit-Remaining", "header", "int64", hdrXRateLimitRemaining)
+		}
+		o.XRateLimitRemaining = valxRateLimitRemaining
+	}
+
+	o.Payload = new(models.MsaspecResponseFields)
+
+	// response payload
+	if err := consumer.Consume(response.Body(), o.Payload); err != nil && err != io.EOF {
+		return err
+	}
+
+	return nil
+}
+
 // NewEntitiesEvalRunsActionV1Forbidden creates a EntitiesEvalRunsActionV1Forbidden with default headers values
 func NewEntitiesEvalRunsActionV1Forbidden() *EntitiesEvalRunsActionV1Forbidden {
 	return &EntitiesEvalRunsActionV1Forbidden{}
@@ -420,7 +554,7 @@ type EntitiesEvalRunsActionV1Forbidden struct {
 	 */
 	XRateLimitRemaining int64
 
-	Payload *models.MsaReplyMetaOnly
+	Payload *models.MsaspecResponseFields
 }
 
 // IsSuccess returns true when this entities eval runs action v1 forbidden response has a 2xx status code
@@ -461,7 +595,7 @@ func (o *EntitiesEvalRunsActionV1Forbidden) String() string {
 	return fmt.Sprintf("[POST /agentic-studio-evals/entities/runs/v1/action][%d] entitiesEvalRunsActionV1Forbidden  %+v", 403, o.Payload)
 }
 
-func (o *EntitiesEvalRunsActionV1Forbidden) GetPayload() *models.MsaReplyMetaOnly {
+func (o *EntitiesEvalRunsActionV1Forbidden) GetPayload() *models.MsaspecResponseFields {
 	return o.Payload
 }
 
@@ -496,7 +630,337 @@ func (o *EntitiesEvalRunsActionV1Forbidden) readResponse(response runtime.Client
 		o.XRateLimitRemaining = valxRateLimitRemaining
 	}
 
-	o.Payload = new(models.MsaReplyMetaOnly)
+	o.Payload = new(models.MsaspecResponseFields)
+
+	// response payload
+	if err := consumer.Consume(response.Body(), o.Payload); err != nil && err != io.EOF {
+		return err
+	}
+
+	return nil
+}
+
+// NewEntitiesEvalRunsActionV1NotFound creates a EntitiesEvalRunsActionV1NotFound with default headers values
+func NewEntitiesEvalRunsActionV1NotFound() *EntitiesEvalRunsActionV1NotFound {
+	return &EntitiesEvalRunsActionV1NotFound{}
+}
+
+/*
+EntitiesEvalRunsActionV1NotFound describes a response with status code 404, with default header values.
+
+Not Found
+*/
+type EntitiesEvalRunsActionV1NotFound struct {
+
+	/* Trace-ID: submit to support if resolving an issue
+	 */
+	XCSTRACEID string
+
+	/* Request limit per minute.
+	 */
+	XRateLimitLimit int64
+
+	/* The number of requests remaining for the sliding one minute window.
+	 */
+	XRateLimitRemaining int64
+
+	Payload *models.MsaspecResponseFields
+}
+
+// IsSuccess returns true when this entities eval runs action v1 not found response has a 2xx status code
+func (o *EntitiesEvalRunsActionV1NotFound) IsSuccess() bool {
+	return false
+}
+
+// IsRedirect returns true when this entities eval runs action v1 not found response has a 3xx status code
+func (o *EntitiesEvalRunsActionV1NotFound) IsRedirect() bool {
+	return false
+}
+
+// IsClientError returns true when this entities eval runs action v1 not found response has a 4xx status code
+func (o *EntitiesEvalRunsActionV1NotFound) IsClientError() bool {
+	return true
+}
+
+// IsServerError returns true when this entities eval runs action v1 not found response has a 5xx status code
+func (o *EntitiesEvalRunsActionV1NotFound) IsServerError() bool {
+	return false
+}
+
+// IsCode returns true when this entities eval runs action v1 not found response a status code equal to that given
+func (o *EntitiesEvalRunsActionV1NotFound) IsCode(code int) bool {
+	return code == 404
+}
+
+// Code gets the status code for the entities eval runs action v1 not found response
+func (o *EntitiesEvalRunsActionV1NotFound) Code() int {
+	return 404
+}
+
+func (o *EntitiesEvalRunsActionV1NotFound) Error() string {
+	return fmt.Sprintf("[POST /agentic-studio-evals/entities/runs/v1/action][%d] entitiesEvalRunsActionV1NotFound  %+v", 404, o.Payload)
+}
+
+func (o *EntitiesEvalRunsActionV1NotFound) String() string {
+	return fmt.Sprintf("[POST /agentic-studio-evals/entities/runs/v1/action][%d] entitiesEvalRunsActionV1NotFound  %+v", 404, o.Payload)
+}
+
+func (o *EntitiesEvalRunsActionV1NotFound) GetPayload() *models.MsaspecResponseFields {
+	return o.Payload
+}
+
+func (o *EntitiesEvalRunsActionV1NotFound) readResponse(response runtime.ClientResponse, consumer runtime.Consumer, formats strfmt.Registry) error {
+
+	// hydrates response header X-CS-TRACEID
+	hdrXCSTRACEID := response.GetHeader("X-CS-TRACEID")
+
+	if hdrXCSTRACEID != "" {
+		o.XCSTRACEID = hdrXCSTRACEID
+	}
+
+	// hydrates response header X-RateLimit-Limit
+	hdrXRateLimitLimit := response.GetHeader("X-RateLimit-Limit")
+
+	if hdrXRateLimitLimit != "" {
+		valxRateLimitLimit, err := swag.ConvertInt64(hdrXRateLimitLimit)
+		if err != nil {
+			return errors.InvalidType("X-RateLimit-Limit", "header", "int64", hdrXRateLimitLimit)
+		}
+		o.XRateLimitLimit = valxRateLimitLimit
+	}
+
+	// hydrates response header X-RateLimit-Remaining
+	hdrXRateLimitRemaining := response.GetHeader("X-RateLimit-Remaining")
+
+	if hdrXRateLimitRemaining != "" {
+		valxRateLimitRemaining, err := swag.ConvertInt64(hdrXRateLimitRemaining)
+		if err != nil {
+			return errors.InvalidType("X-RateLimit-Remaining", "header", "int64", hdrXRateLimitRemaining)
+		}
+		o.XRateLimitRemaining = valxRateLimitRemaining
+	}
+
+	o.Payload = new(models.MsaspecResponseFields)
+
+	// response payload
+	if err := consumer.Consume(response.Body(), o.Payload); err != nil && err != io.EOF {
+		return err
+	}
+
+	return nil
+}
+
+// NewEntitiesEvalRunsActionV1Conflict creates a EntitiesEvalRunsActionV1Conflict with default headers values
+func NewEntitiesEvalRunsActionV1Conflict() *EntitiesEvalRunsActionV1Conflict {
+	return &EntitiesEvalRunsActionV1Conflict{}
+}
+
+/*
+EntitiesEvalRunsActionV1Conflict describes a response with status code 409, with default header values.
+
+Conflict
+*/
+type EntitiesEvalRunsActionV1Conflict struct {
+
+	/* Trace-ID: submit to support if resolving an issue
+	 */
+	XCSTRACEID string
+
+	/* Request limit per minute.
+	 */
+	XRateLimitLimit int64
+
+	/* The number of requests remaining for the sliding one minute window.
+	 */
+	XRateLimitRemaining int64
+
+	Payload *models.MsaspecResponseFields
+}
+
+// IsSuccess returns true when this entities eval runs action v1 conflict response has a 2xx status code
+func (o *EntitiesEvalRunsActionV1Conflict) IsSuccess() bool {
+	return false
+}
+
+// IsRedirect returns true when this entities eval runs action v1 conflict response has a 3xx status code
+func (o *EntitiesEvalRunsActionV1Conflict) IsRedirect() bool {
+	return false
+}
+
+// IsClientError returns true when this entities eval runs action v1 conflict response has a 4xx status code
+func (o *EntitiesEvalRunsActionV1Conflict) IsClientError() bool {
+	return true
+}
+
+// IsServerError returns true when this entities eval runs action v1 conflict response has a 5xx status code
+func (o *EntitiesEvalRunsActionV1Conflict) IsServerError() bool {
+	return false
+}
+
+// IsCode returns true when this entities eval runs action v1 conflict response a status code equal to that given
+func (o *EntitiesEvalRunsActionV1Conflict) IsCode(code int) bool {
+	return code == 409
+}
+
+// Code gets the status code for the entities eval runs action v1 conflict response
+func (o *EntitiesEvalRunsActionV1Conflict) Code() int {
+	return 409
+}
+
+func (o *EntitiesEvalRunsActionV1Conflict) Error() string {
+	return fmt.Sprintf("[POST /agentic-studio-evals/entities/runs/v1/action][%d] entitiesEvalRunsActionV1Conflict  %+v", 409, o.Payload)
+}
+
+func (o *EntitiesEvalRunsActionV1Conflict) String() string {
+	return fmt.Sprintf("[POST /agentic-studio-evals/entities/runs/v1/action][%d] entitiesEvalRunsActionV1Conflict  %+v", 409, o.Payload)
+}
+
+func (o *EntitiesEvalRunsActionV1Conflict) GetPayload() *models.MsaspecResponseFields {
+	return o.Payload
+}
+
+func (o *EntitiesEvalRunsActionV1Conflict) readResponse(response runtime.ClientResponse, consumer runtime.Consumer, formats strfmt.Registry) error {
+
+	// hydrates response header X-CS-TRACEID
+	hdrXCSTRACEID := response.GetHeader("X-CS-TRACEID")
+
+	if hdrXCSTRACEID != "" {
+		o.XCSTRACEID = hdrXCSTRACEID
+	}
+
+	// hydrates response header X-RateLimit-Limit
+	hdrXRateLimitLimit := response.GetHeader("X-RateLimit-Limit")
+
+	if hdrXRateLimitLimit != "" {
+		valxRateLimitLimit, err := swag.ConvertInt64(hdrXRateLimitLimit)
+		if err != nil {
+			return errors.InvalidType("X-RateLimit-Limit", "header", "int64", hdrXRateLimitLimit)
+		}
+		o.XRateLimitLimit = valxRateLimitLimit
+	}
+
+	// hydrates response header X-RateLimit-Remaining
+	hdrXRateLimitRemaining := response.GetHeader("X-RateLimit-Remaining")
+
+	if hdrXRateLimitRemaining != "" {
+		valxRateLimitRemaining, err := swag.ConvertInt64(hdrXRateLimitRemaining)
+		if err != nil {
+			return errors.InvalidType("X-RateLimit-Remaining", "header", "int64", hdrXRateLimitRemaining)
+		}
+		o.XRateLimitRemaining = valxRateLimitRemaining
+	}
+
+	o.Payload = new(models.MsaspecResponseFields)
+
+	// response payload
+	if err := consumer.Consume(response.Body(), o.Payload); err != nil && err != io.EOF {
+		return err
+	}
+
+	return nil
+}
+
+// NewEntitiesEvalRunsActionV1Gone creates a EntitiesEvalRunsActionV1Gone with default headers values
+func NewEntitiesEvalRunsActionV1Gone() *EntitiesEvalRunsActionV1Gone {
+	return &EntitiesEvalRunsActionV1Gone{}
+}
+
+/*
+EntitiesEvalRunsActionV1Gone describes a response with status code 410, with default header values.
+
+Gone
+*/
+type EntitiesEvalRunsActionV1Gone struct {
+
+	/* Trace-ID: submit to support if resolving an issue
+	 */
+	XCSTRACEID string
+
+	/* Request limit per minute.
+	 */
+	XRateLimitLimit int64
+
+	/* The number of requests remaining for the sliding one minute window.
+	 */
+	XRateLimitRemaining int64
+
+	Payload *models.MsaspecResponseFields
+}
+
+// IsSuccess returns true when this entities eval runs action v1 gone response has a 2xx status code
+func (o *EntitiesEvalRunsActionV1Gone) IsSuccess() bool {
+	return false
+}
+
+// IsRedirect returns true when this entities eval runs action v1 gone response has a 3xx status code
+func (o *EntitiesEvalRunsActionV1Gone) IsRedirect() bool {
+	return false
+}
+
+// IsClientError returns true when this entities eval runs action v1 gone response has a 4xx status code
+func (o *EntitiesEvalRunsActionV1Gone) IsClientError() bool {
+	return true
+}
+
+// IsServerError returns true when this entities eval runs action v1 gone response has a 5xx status code
+func (o *EntitiesEvalRunsActionV1Gone) IsServerError() bool {
+	return false
+}
+
+// IsCode returns true when this entities eval runs action v1 gone response a status code equal to that given
+func (o *EntitiesEvalRunsActionV1Gone) IsCode(code int) bool {
+	return code == 410
+}
+
+// Code gets the status code for the entities eval runs action v1 gone response
+func (o *EntitiesEvalRunsActionV1Gone) Code() int {
+	return 410
+}
+
+func (o *EntitiesEvalRunsActionV1Gone) Error() string {
+	return fmt.Sprintf("[POST /agentic-studio-evals/entities/runs/v1/action][%d] entitiesEvalRunsActionV1Gone  %+v", 410, o.Payload)
+}
+
+func (o *EntitiesEvalRunsActionV1Gone) String() string {
+	return fmt.Sprintf("[POST /agentic-studio-evals/entities/runs/v1/action][%d] entitiesEvalRunsActionV1Gone  %+v", 410, o.Payload)
+}
+
+func (o *EntitiesEvalRunsActionV1Gone) GetPayload() *models.MsaspecResponseFields {
+	return o.Payload
+}
+
+func (o *EntitiesEvalRunsActionV1Gone) readResponse(response runtime.ClientResponse, consumer runtime.Consumer, formats strfmt.Registry) error {
+
+	// hydrates response header X-CS-TRACEID
+	hdrXCSTRACEID := response.GetHeader("X-CS-TRACEID")
+
+	if hdrXCSTRACEID != "" {
+		o.XCSTRACEID = hdrXCSTRACEID
+	}
+
+	// hydrates response header X-RateLimit-Limit
+	hdrXRateLimitLimit := response.GetHeader("X-RateLimit-Limit")
+
+	if hdrXRateLimitLimit != "" {
+		valxRateLimitLimit, err := swag.ConvertInt64(hdrXRateLimitLimit)
+		if err != nil {
+			return errors.InvalidType("X-RateLimit-Limit", "header", "int64", hdrXRateLimitLimit)
+		}
+		o.XRateLimitLimit = valxRateLimitLimit
+	}
+
+	// hydrates response header X-RateLimit-Remaining
+	hdrXRateLimitRemaining := response.GetHeader("X-RateLimit-Remaining")
+
+	if hdrXRateLimitRemaining != "" {
+		valxRateLimitRemaining, err := swag.ConvertInt64(hdrXRateLimitRemaining)
+		if err != nil {
+			return errors.InvalidType("X-RateLimit-Remaining", "header", "int64", hdrXRateLimitRemaining)
+		}
+		o.XRateLimitRemaining = valxRateLimitRemaining
+	}
+
+	o.Payload = new(models.MsaspecResponseFields)
 
 	// response payload
 	if err := consumer.Consume(response.Body(), o.Payload); err != nil && err != io.EOF {
@@ -534,7 +998,7 @@ type EntitiesEvalRunsActionV1TooManyRequests struct {
 	 */
 	XRateLimitRetryAfter int64
 
-	Payload *models.MsaReplyMetaOnly
+	Payload *models.MsaspecResponseFields
 }
 
 // IsSuccess returns true when this entities eval runs action v1 too many requests response has a 2xx status code
@@ -575,7 +1039,7 @@ func (o *EntitiesEvalRunsActionV1TooManyRequests) String() string {
 	return fmt.Sprintf("[POST /agentic-studio-evals/entities/runs/v1/action][%d] entitiesEvalRunsActionV1TooManyRequests  %+v", 429, o.Payload)
 }
 
-func (o *EntitiesEvalRunsActionV1TooManyRequests) GetPayload() *models.MsaReplyMetaOnly {
+func (o *EntitiesEvalRunsActionV1TooManyRequests) GetPayload() *models.MsaspecResponseFields {
 	return o.Payload
 }
 
@@ -621,7 +1085,7 @@ func (o *EntitiesEvalRunsActionV1TooManyRequests) readResponse(response runtime.
 		o.XRateLimitRetryAfter = valxRateLimitRetryAfter
 	}
 
-	o.Payload = new(models.MsaReplyMetaOnly)
+	o.Payload = new(models.MsaspecResponseFields)
 
 	// response payload
 	if err := consumer.Consume(response.Body(), o.Payload); err != nil && err != io.EOF {

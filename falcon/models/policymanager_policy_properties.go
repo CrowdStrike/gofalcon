@@ -22,65 +22,65 @@ type PolicymanagerPolicyProperties struct {
 
 	// Windows only. Allow notifications accepts values: 'default', 'custom'
 	// Enum: [default custom]
-	AllowNotifications string `json:"allow_notifications,omitempty"`
+	AllowNotifications *string `json:"allow_notifications,omitempty"`
 
 	// Length must be at most 4096 characters
-	BeExcludeDomains string `json:"be_exclude_domains,omitempty"`
+	BeExcludeDomains *string `json:"be_exclude_domains,omitempty"`
 
 	// Must be a non-negative integer and max 65536 bytes with consideration to the unit specified in be_paste_clipboard_max_size_unit
-	BePasteClipboardMaxSize float64 `json:"be_paste_clipboard_max_size,omitempty"`
+	BePasteClipboardMaxSize *float64 `json:"be_paste_clipboard_max_size,omitempty"`
 
 	// Accepts values: 'Bytes', 'KiB'
 	// Enum: [Bytes KiB]
-	BePasteClipboardMaxSizeUnit string `json:"be_paste_clipboard_max_size_unit,omitempty"`
+	BePasteClipboardMaxSizeUnit *string `json:"be_paste_clipboard_max_size_unit,omitempty"`
 
 	// Must be a non-negative integer and max 65536 bytes with consideration to the unit specified in be_paste_clipboard_min_size_unit
-	BePasteClipboardMinSize float64 `json:"be_paste_clipboard_min_size,omitempty"`
+	BePasteClipboardMinSize *float64 `json:"be_paste_clipboard_min_size,omitempty"`
 
 	// Accepts values: 'Bytes', 'KiB'
 	// Enum: [Bytes KiB]
-	BePasteClipboardMinSizeUnit string `json:"be_paste_clipboard_min_size_unit,omitempty"`
+	BePasteClipboardMinSizeUnit *string `json:"be_paste_clipboard_min_size_unit,omitempty"`
 
 	// be paste clipboard over size behaviour block
 	BePasteClipboardOverSizeBehaviourBlock *bool `json:"be_paste_clipboard_over_size_behaviour_block,omitempty"`
 
 	// Must be a non-negative integer, between 1 and 10000
-	BePasteTimeoutDurationMilliseconds int32 `json:"be_paste_timeout_duration_milliseconds,omitempty"`
+	BePasteTimeoutDurationMilliseconds *int32 `json:"be_paste_timeout_duration_milliseconds,omitempty"`
 
 	// Accepts values: 'block', 'allow'
 	// Enum: [block allow]
-	BePasteTimeoutResponse string `json:"be_paste_timeout_response,omitempty"`
+	BePasteTimeoutResponse *string `json:"be_paste_timeout_response,omitempty"`
 
 	// Length must be at most 256, must follow pattern '^([^
 	// ]*
 	// ){0,3}[^
 	// ]*$'
-	BeSplashCustomMessage string `json:"be_splash_custom_message,omitempty"`
+	BeSplashCustomMessage *string `json:"be_splash_custom_message,omitempty"`
 
 	// be splash enabled
 	BeSplashEnabled *bool `json:"be_splash_enabled,omitempty"`
 
 	// Accepts values: 'default', 'custom'
 	// Enum: [default custom]
-	BeSplashMessageSource string `json:"be_splash_message_source,omitempty"`
+	BeSplashMessageSource *string `json:"be_splash_message_source,omitempty"`
 
 	// Must be a non-negative integer, must be between 1 and 300
-	BeUploadTimeoutDurationSeconds int32 `json:"be_upload_timeout_duration_seconds,omitempty"`
+	BeUploadTimeoutDurationSeconds *int32 `json:"be_upload_timeout_duration_seconds,omitempty"`
 
 	// Accepts values: 'block', 'allow'
 	// Enum: [block allow]
-	BeUploadTimeoutResponse string `json:"be_upload_timeout_response,omitempty"`
+	BeUploadTimeoutResponse *string `json:"be_upload_timeout_response,omitempty"`
 
 	// block all data access
 	BlockAllDataAccess *bool `json:"block_all_data_access,omitempty"`
 
 	// Windows only. Block notifications accepts values: 'default', 'custom'
 	// Enum: [default custom]
-	BlockNotifications string `json:"block_notifications,omitempty"`
+	BlockNotifications *string `json:"block_notifications,omitempty"`
 
 	// Define behaviour of browsers without active extension, accepts values: 'allow', 'block_policy'.
 	// Enum: [allow block_policy]
-	BrowsersWithoutActiveExtension string `json:"browsers_without_active_extension,omitempty"`
+	BrowsersWithoutActiveExtension *string `json:"browsers_without_active_extension,omitempty"`
 
 	// classifications
 	// Required: true
@@ -90,19 +90,19 @@ type PolicymanagerPolicyProperties struct {
 	// ]*
 	// ){0,3}[^
 	// ]*$'
-	CustomAllowNotification string `json:"custom_allow_notification,omitempty"`
+	CustomAllowNotification *string `json:"custom_allow_notification,omitempty"`
 
 	// Windows only. Length must be at least 2 and at max 256, must follow pattern '^([^
 	// ]*
 	// ){0,3}[^
 	// ]*$'
-	CustomBlockNotification string `json:"custom_block_notification,omitempty"`
+	CustomBlockNotification *string `json:"custom_block_notification,omitempty"`
 
 	// enable clipboard inspection
 	EnableClipboardInspection *bool `json:"enable_clipboard_inspection,omitempty"`
 
 	// Track and attribute web sources for clipboard content when copying from web applications. Requires context inspection to be enabled
-	EnableClipboardWebOrigin bool `json:"enable_clipboard_web_origin,omitempty"`
+	EnableClipboardWebOrigin *bool `json:"enable_clipboard_web_origin,omitempty"`
 
 	// enable content inspection
 	EnableContentInspection *bool `json:"enable_content_inspection,omitempty"`
@@ -117,24 +117,24 @@ type PolicymanagerPolicyProperties struct {
 	EnableNetworkInspection *bool `json:"enable_network_inspection,omitempty"`
 
 	// Mac only. Enable or disable OCR
-	EnableOcr bool `json:"enable_ocr,omitempty"`
+	EnableOcr *bool `json:"enable_ocr,omitempty"`
 
 	// Windows only. Enable or disable print monitoring
-	EnablePrintMonitor bool `json:"enable_print_monitor,omitempty"`
+	EnablePrintMonitor *bool `json:"enable_print_monitor,omitempty"`
 
 	// Windows only. Enable screen capture before and after egress event
-	EnableScreenCapture bool `json:"enable_screen_capture,omitempty"`
+	EnableScreenCapture *bool `json:"enable_screen_capture,omitempty"`
 
 	// Length must be at least 0 and at max 150000, must be a valid png base64 image, which matches this regular expression '^data:image\/png(?:;charset=utf-8)?;base64,(?:[A-Za-z0-9]|[+\/])+={0,2}'
-	EujDialogBoxLogo string `json:"euj_dialog_box_logo,omitempty"`
+	EujDialogBoxLogo *string `json:"euj_dialog_box_logo,omitempty"`
 
 	// Configurable between 60 and 420 sec. This property sets the timeout for the end user justification dialog box. If the user fails to provide a justification, the egress will be blocked.
-	EujDialogTimeout int32 `json:"euj_dialog_timeout,omitempty"`
+	EujDialogTimeout *int32 `json:"euj_dialog_timeout,omitempty"`
 
 	// Must have at least 2 and at most 4 options. The first two options must be 'Business purposes' and 'Personal use' in that order
 	EujDropdownOptions *PolicymanagerEUJDropdownOptions `json:"euj_dropdown_options,omitempty"`
 
-	// Must have 2 options. The first option must be 'The action you are trying to perform is blocked by your organization's data protection policy. Provide a justification to proceed'
+	// Must contain exactly 2 headers. The first is the default header: set default to true; its header text is ignored and always set by Falcon. The second is your custom header: set default to false. Set selected to true on exactly one of them to choose which header end users see; the other must have selected set to false.
 	EujHeaderText *PolicymanagerEUJHeaderText `json:"euj_header_text,omitempty"`
 
 	// If enabled, the user must provide additional details to justify the egress
@@ -150,47 +150,47 @@ type PolicymanagerPolicyProperties struct {
 	EvidenceEncryptedEnabled *bool `json:"evidence_encrypted_enabled,omitempty"`
 
 	// Must be between 1 and 90
-	EvidenceStorageFreeDiskPerc float64 `json:"evidence_storage_free_disk_perc,omitempty"`
+	EvidenceStorageFreeDiskPerc *float64 `json:"evidence_storage_free_disk_perc,omitempty"`
 
 	// Must be between 1 and 100
-	EvidenceStorageMaxSize float64 `json:"evidence_storage_max_size,omitempty"`
+	EvidenceStorageMaxSize *float64 `json:"evidence_storage_max_size,omitempty"`
 
 	// Inspection depth accepts values : 'balanced', 'high_performance', 'deep_scan'
 	// Enum: [balanced high_performance deep_scan]
-	InspectionDepth string `json:"inspection_depth,omitempty"`
+	InspectionDepth *string `json:"inspection_depth,omitempty"`
 
 	// Must be between 512 and 524288000 bytes, with consideration to the unit specified in max_file_size_to_inspect_unit
-	MaxFileSizeToInspect float64 `json:"max_file_size_to_inspect,omitempty"`
+	MaxFileSizeToInspect *float64 `json:"max_file_size_to_inspect,omitempty"`
 
 	// Must be either 'Bytes, KB or MB'
 	// Enum: [Bytes KB MB]
-	MaxFileSizeToInspectUnit string `json:"max_file_size_to_inspect_unit,omitempty"`
+	MaxFileSizeToInspectUnit *string `json:"max_file_size_to_inspect_unit,omitempty"`
 
 	// Confidence level accepts values: 'low', 'medium', 'high'
 	// Enum: [low medium high]
-	MinConfidenceLevel string `json:"min_confidence_level,omitempty"`
+	MinConfidenceLevel *string `json:"min_confidence_level,omitempty"`
 
 	// Windows only. Network inspection exclusion list with at most 200 unique items
 	NetworkInspectionExcludeListV2 []string `json:"network_inspection_exclude_list_v2"`
 
 	// Windows only. Network inspection files exceeding size limit accepts values: 'block', 'allow'
 	// Enum: [block allow]
-	NetworkInspectionFilesExceedingSizeLimit string `json:"network_inspection_files_exceeding_size_limit,omitempty"`
+	NetworkInspectionFilesExceedingSizeLimit *string `json:"network_inspection_files_exceeding_size_limit,omitempty"`
 
 	// Windows only. Screen capture duration in seconds after egress event. Only accepts '3', '5', or '10'
 	// Enum: [3 5 10]
-	ScreenCaptureDurationPostEvent string `json:"screen_capture_duration_post_event,omitempty"`
+	ScreenCaptureDurationPostEvent *string `json:"screen_capture_duration_post_event,omitempty"`
 
 	// Windows only. Screen capture duration in seconds before egress event. Only accepts '3', '5', or '10'
 	// Enum: [3 5 10]
-	ScreenCaptureDurationPreEvent string `json:"screen_capture_duration_pre_event,omitempty"`
+	ScreenCaptureDurationPreEvent *string `json:"screen_capture_duration_pre_event,omitempty"`
 
 	// similarity detection
 	SimilarityDetection *bool `json:"similarity_detection,omitempty"`
 
 	// Similarity threshold percentage values from 10 to 100
 	// Enum: [10 20 30 40 50 60 70 80 90 100]
-	SimilarityThreshold string `json:"similarity_threshold,omitempty"`
+	SimilarityThreshold *string `json:"similarity_threshold,omitempty"`
 }
 
 // Validate validates this policymanager policy properties
@@ -310,7 +310,7 @@ func (m *PolicymanagerPolicyProperties) validateAllowNotifications(formats strfm
 	}
 
 	// value enum
-	if err := m.validateAllowNotificationsEnum("allow_notifications", "body", m.AllowNotifications); err != nil {
+	if err := m.validateAllowNotificationsEnum("allow_notifications", "body", *m.AllowNotifications); err != nil {
 		return err
 	}
 
@@ -352,7 +352,7 @@ func (m *PolicymanagerPolicyProperties) validateBePasteClipboardMaxSizeUnit(form
 	}
 
 	// value enum
-	if err := m.validateBePasteClipboardMaxSizeUnitEnum("be_paste_clipboard_max_size_unit", "body", m.BePasteClipboardMaxSizeUnit); err != nil {
+	if err := m.validateBePasteClipboardMaxSizeUnitEnum("be_paste_clipboard_max_size_unit", "body", *m.BePasteClipboardMaxSizeUnit); err != nil {
 		return err
 	}
 
@@ -394,7 +394,7 @@ func (m *PolicymanagerPolicyProperties) validateBePasteClipboardMinSizeUnit(form
 	}
 
 	// value enum
-	if err := m.validateBePasteClipboardMinSizeUnitEnum("be_paste_clipboard_min_size_unit", "body", m.BePasteClipboardMinSizeUnit); err != nil {
+	if err := m.validateBePasteClipboardMinSizeUnitEnum("be_paste_clipboard_min_size_unit", "body", *m.BePasteClipboardMinSizeUnit); err != nil {
 		return err
 	}
 
@@ -436,7 +436,7 @@ func (m *PolicymanagerPolicyProperties) validateBePasteTimeoutResponse(formats s
 	}
 
 	// value enum
-	if err := m.validateBePasteTimeoutResponseEnum("be_paste_timeout_response", "body", m.BePasteTimeoutResponse); err != nil {
+	if err := m.validateBePasteTimeoutResponseEnum("be_paste_timeout_response", "body", *m.BePasteTimeoutResponse); err != nil {
 		return err
 	}
 
@@ -478,7 +478,7 @@ func (m *PolicymanagerPolicyProperties) validateBeSplashMessageSource(formats st
 	}
 
 	// value enum
-	if err := m.validateBeSplashMessageSourceEnum("be_splash_message_source", "body", m.BeSplashMessageSource); err != nil {
+	if err := m.validateBeSplashMessageSourceEnum("be_splash_message_source", "body", *m.BeSplashMessageSource); err != nil {
 		return err
 	}
 
@@ -520,7 +520,7 @@ func (m *PolicymanagerPolicyProperties) validateBeUploadTimeoutResponse(formats 
 	}
 
 	// value enum
-	if err := m.validateBeUploadTimeoutResponseEnum("be_upload_timeout_response", "body", m.BeUploadTimeoutResponse); err != nil {
+	if err := m.validateBeUploadTimeoutResponseEnum("be_upload_timeout_response", "body", *m.BeUploadTimeoutResponse); err != nil {
 		return err
 	}
 
@@ -562,7 +562,7 @@ func (m *PolicymanagerPolicyProperties) validateBlockNotifications(formats strfm
 	}
 
 	// value enum
-	if err := m.validateBlockNotificationsEnum("block_notifications", "body", m.BlockNotifications); err != nil {
+	if err := m.validateBlockNotificationsEnum("block_notifications", "body", *m.BlockNotifications); err != nil {
 		return err
 	}
 
@@ -604,7 +604,7 @@ func (m *PolicymanagerPolicyProperties) validateBrowsersWithoutActiveExtension(f
 	}
 
 	// value enum
-	if err := m.validateBrowsersWithoutActiveExtensionEnum("browsers_without_active_extension", "body", m.BrowsersWithoutActiveExtension); err != nil {
+	if err := m.validateBrowsersWithoutActiveExtensionEnum("browsers_without_active_extension", "body", *m.BrowsersWithoutActiveExtension); err != nil {
 		return err
 	}
 
@@ -696,7 +696,7 @@ func (m *PolicymanagerPolicyProperties) validateInspectionDepth(formats strfmt.R
 	}
 
 	// value enum
-	if err := m.validateInspectionDepthEnum("inspection_depth", "body", m.InspectionDepth); err != nil {
+	if err := m.validateInspectionDepthEnum("inspection_depth", "body", *m.InspectionDepth); err != nil {
 		return err
 	}
 
@@ -741,7 +741,7 @@ func (m *PolicymanagerPolicyProperties) validateMaxFileSizeToInspectUnit(formats
 	}
 
 	// value enum
-	if err := m.validateMaxFileSizeToInspectUnitEnum("max_file_size_to_inspect_unit", "body", m.MaxFileSizeToInspectUnit); err != nil {
+	if err := m.validateMaxFileSizeToInspectUnitEnum("max_file_size_to_inspect_unit", "body", *m.MaxFileSizeToInspectUnit); err != nil {
 		return err
 	}
 
@@ -786,7 +786,7 @@ func (m *PolicymanagerPolicyProperties) validateMinConfidenceLevel(formats strfm
 	}
 
 	// value enum
-	if err := m.validateMinConfidenceLevelEnum("min_confidence_level", "body", m.MinConfidenceLevel); err != nil {
+	if err := m.validateMinConfidenceLevelEnum("min_confidence_level", "body", *m.MinConfidenceLevel); err != nil {
 		return err
 	}
 
@@ -828,7 +828,7 @@ func (m *PolicymanagerPolicyProperties) validateNetworkInspectionFilesExceedingS
 	}
 
 	// value enum
-	if err := m.validateNetworkInspectionFilesExceedingSizeLimitEnum("network_inspection_files_exceeding_size_limit", "body", m.NetworkInspectionFilesExceedingSizeLimit); err != nil {
+	if err := m.validateNetworkInspectionFilesExceedingSizeLimitEnum("network_inspection_files_exceeding_size_limit", "body", *m.NetworkInspectionFilesExceedingSizeLimit); err != nil {
 		return err
 	}
 
@@ -873,7 +873,7 @@ func (m *PolicymanagerPolicyProperties) validateScreenCaptureDurationPostEvent(f
 	}
 
 	// value enum
-	if err := m.validateScreenCaptureDurationPostEventEnum("screen_capture_duration_post_event", "body", m.ScreenCaptureDurationPostEvent); err != nil {
+	if err := m.validateScreenCaptureDurationPostEventEnum("screen_capture_duration_post_event", "body", *m.ScreenCaptureDurationPostEvent); err != nil {
 		return err
 	}
 
@@ -918,7 +918,7 @@ func (m *PolicymanagerPolicyProperties) validateScreenCaptureDurationPreEvent(fo
 	}
 
 	// value enum
-	if err := m.validateScreenCaptureDurationPreEventEnum("screen_capture_duration_pre_event", "body", m.ScreenCaptureDurationPreEvent); err != nil {
+	if err := m.validateScreenCaptureDurationPreEventEnum("screen_capture_duration_pre_event", "body", *m.ScreenCaptureDurationPreEvent); err != nil {
 		return err
 	}
 
@@ -984,7 +984,7 @@ func (m *PolicymanagerPolicyProperties) validateSimilarityThreshold(formats strf
 	}
 
 	// value enum
-	if err := m.validateSimilarityThresholdEnum("similarity_threshold", "body", m.SimilarityThreshold); err != nil {
+	if err := m.validateSimilarityThresholdEnum("similarity_threshold", "body", *m.SimilarityThreshold); err != nil {
 		return err
 	}
 

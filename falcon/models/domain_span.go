@@ -69,6 +69,9 @@ type DomainSpan struct {
 	// Required: true
 	Status *string `json:"status"`
 
+	// teamspace id
+	TeamspaceID string `json:"teamspace_id,omitempty"`
+
 	// trace id
 	// Required: true
 	TraceID *string `json:"trace_id"`

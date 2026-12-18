@@ -90,7 +90,7 @@ type UpdateDeploymentConfigOK struct {
 	 */
 	XRateLimitRemaining int64
 
-	Payload *models.PatchdeployerapiDeploymentConfigResponseV1
+	Payload *models.PatchdeployerapiGetDeploymentConfigResponse
 }
 
 // IsSuccess returns true when this update deployment config o k response has a 2xx status code
@@ -131,7 +131,7 @@ func (o *UpdateDeploymentConfigOK) String() string {
 	return fmt.Sprintf("[PATCH /patch-mgmt/entities/deployment-configs/v1][%d] updateDeploymentConfigOK  %+v", 200, o.Payload)
 }
 
-func (o *UpdateDeploymentConfigOK) GetPayload() *models.PatchdeployerapiDeploymentConfigResponseV1 {
+func (o *UpdateDeploymentConfigOK) GetPayload() *models.PatchdeployerapiGetDeploymentConfigResponse {
 	return o.Payload
 }
 
@@ -166,7 +166,7 @@ func (o *UpdateDeploymentConfigOK) readResponse(response runtime.ClientResponse,
 		o.XRateLimitRemaining = valxRateLimitRemaining
 	}
 
-	o.Payload = new(models.PatchdeployerapiDeploymentConfigResponseV1)
+	o.Payload = new(models.PatchdeployerapiGetDeploymentConfigResponse)
 
 	// response payload
 	if err := consumer.Consume(response.Body(), o.Payload); err != nil && err != io.EOF {

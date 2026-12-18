@@ -68,6 +68,8 @@ type ReadCombinedVulnerabilitiesParams struct {
 	- `ai_related`
 	- `base_os`
 	- `cid`
+	- `cisa_kev_date_added`
+	- `cisa_kev_date_due`
 	- `container_id`
 	- `container_running_status`
 	- `containers_impacted_range`
@@ -83,6 +85,7 @@ type ReadCombinedVulnerabilitiesParams struct {
 	- `images_impacted_range`
 	- `include_base_image_vuln`
 	- `index_digest`
+	- `is_on_cisa_kev`
 	- `package_name_version`
 	- `registry`
 	- `repository`
@@ -108,11 +111,14 @@ type ReadCombinedVulnerabilitiesParams struct {
 	/* Sort.
 
 	     The fields to sort the records on. Supported columns:
+	- `cisa_kev_date_added`
+	- `cisa_kev_date_due`
 	- `cps_current_rating`
 	- `cve_id`
 	- `cvss_score`
 	- `description`
 	- `images_impacted`
+	- `is_on_cisa_kev`
 	- `packages_impacted`
 	- `severity`
 	*/

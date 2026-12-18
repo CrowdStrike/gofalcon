@@ -426,7 +426,7 @@ type EntitiesKnowledgeBasesUpdateV1Forbidden struct {
 	 */
 	XRateLimitRemaining int64
 
-	Payload *models.MsaReplyMetaOnly
+	Payload *models.APIErrorResponse
 }
 
 // IsSuccess returns true when this entities knowledge bases update v1 forbidden response has a 2xx status code
@@ -467,7 +467,7 @@ func (o *EntitiesKnowledgeBasesUpdateV1Forbidden) String() string {
 	return fmt.Sprintf("[PATCH /agentic-studio/entities/knowledge_bases/v1][%d] entitiesKnowledgeBasesUpdateV1Forbidden  %+v", 403, o.Payload)
 }
 
-func (o *EntitiesKnowledgeBasesUpdateV1Forbidden) GetPayload() *models.MsaReplyMetaOnly {
+func (o *EntitiesKnowledgeBasesUpdateV1Forbidden) GetPayload() *models.APIErrorResponse {
 	return o.Payload
 }
 
@@ -502,7 +502,7 @@ func (o *EntitiesKnowledgeBasesUpdateV1Forbidden) readResponse(response runtime.
 		o.XRateLimitRemaining = valxRateLimitRemaining
 	}
 
-	o.Payload = new(models.MsaReplyMetaOnly)
+	o.Payload = new(models.APIErrorResponse)
 
 	// response payload
 	if err := consumer.Consume(response.Body(), o.Payload); err != nil && err != io.EOF {

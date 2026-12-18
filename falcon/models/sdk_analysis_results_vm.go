@@ -39,6 +39,10 @@ type SdkAnalysisResultsVM struct {
 	// Required: true
 	Files *SdkAnalysisResultsFilesVM `json:"files"`
 
+	// hashes
+	// Required: true
+	Hashes *SdkAnalysisResultsHashesVM `json:"hashes"`
+
 	// hosts
 	// Required: true
 	Hosts *SdkAnalysisResultsHostsVM `json:"hosts"`
@@ -73,6 +77,10 @@ func (m *SdkAnalysisResultsVM) Validate(formats strfmt.Registry) error {
 	}
 
 	if err := m.validateFiles(formats); err != nil {
+		res = append(res, err)
+	}
+
+	if err := m.validateHashes(formats); err != nil {
 		res = append(res, err)
 	}
 
@@ -183,6 +191,26 @@ func (m *SdkAnalysisResultsVM) validateFiles(formats strfmt.Registry) error {
 	return nil
 }
 
+func (m *SdkAnalysisResultsVM) validateHashes(formats strfmt.Registry) error {
+
+	if err := validate.Required("hashes", "body", m.Hashes); err != nil {
+		return err
+	}
+
+	if m.Hashes != nil {
+		if err := m.Hashes.Validate(formats); err != nil {
+			if ve, ok := err.(*errors.Validation); ok {
+				return ve.ValidateName("hashes")
+			} else if ce, ok := err.(*errors.CompositeError); ok {
+				return ce.ValidateName("hashes")
+			}
+			return err
+		}
+	}
+
+	return nil
+}
+
 func (m *SdkAnalysisResultsVM) validateHosts(formats strfmt.Registry) error {
 
 	if err := validate.Required("hosts", "body", m.Hosts); err != nil {
@@ -260,6 +288,10 @@ func (m *SdkAnalysisResultsVM) ContextValidate(ctx context.Context, formats strf
 	}
 
 	if err := m.contextValidateFiles(ctx, formats); err != nil {
+		res = append(res, err)
+	}
+
+	if err := m.contextValidateHashes(ctx, formats); err != nil {
 		res = append(res, err)
 	}
 
@@ -341,6 +373,23 @@ func (m *SdkAnalysisResultsVM) contextValidateFiles(ctx context.Context, formats
 				return ve.ValidateName("files")
 			} else if ce, ok := err.(*errors.CompositeError); ok {
 				return ce.ValidateName("files")
+			}
+			return err
+		}
+	}
+
+	return nil
+}
+
+func (m *SdkAnalysisResultsVM) contextValidateHashes(ctx context.Context, formats strfmt.Registry) error {
+
+	if m.Hashes != nil {
+
+		if err := m.Hashes.ContextValidate(ctx, formats); err != nil {
+			if ve, ok := err.(*errors.Validation); ok {
+				return ve.ValidateName("hashes")
+			} else if ce, ok := err.(*errors.CompositeError); ok {
+				return ce.ValidateName("hashes")
 			}
 			return err
 		}

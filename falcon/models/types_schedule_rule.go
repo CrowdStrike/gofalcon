@@ -27,17 +27,26 @@ type TypesScheduleRule struct {
 	// all regions
 	AllRegions bool `json:"all_regions,omitempty"`
 
+	// asset filter fql
+	AssetFilterFql string `json:"asset_filter_fql,omitempty"`
+
 	// cadence
 	Cadence *CadenceCadence `json:"cadence,omitempty"`
 
 	// cloud group ids
 	CloudGroupIds []string `json:"cloud_group_ids"`
 
+	// current scan id
+	CurrentScanID string `json:"current_scan_id,omitempty"`
+
 	// enabled
 	Enabled bool `json:"enabled,omitempty"`
 
 	// last run
 	LastRun string `json:"last_run,omitempty"`
+
+	// last scan id
+	LastScanID string `json:"last_scan_id,omitempty"`
 
 	// name
 	Name string `json:"name,omitempty"`

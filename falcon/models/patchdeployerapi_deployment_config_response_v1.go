@@ -20,7 +20,7 @@ import (
 // swagger:model patchdeployerapi.DeploymentConfigResponseV1
 type PatchdeployerapiDeploymentConfigResponseV1 struct {
 
-	// References to block filter groups (is_block=true, additive to global)
+	// References to block filter groups (is_block=true, additive to global) of the deployment's type (OS or app)
 	// Required: true
 	BlockFilterGroupIds []string `json:"block_filter_group_ids"`
 
@@ -47,9 +47,8 @@ type PatchdeployerapiDeploymentConfigResponseV1 struct {
 	ID *string `json:"id"`
 
 	// last run
-	// Required: true
 	// Format: date-time
-	LastRun *strfmt.DateTime `json:"last_run"`
+	LastRun strfmt.DateTime `json:"last_run,omitempty"`
 
 	// modified at
 	// Required: true
@@ -65,11 +64,10 @@ type PatchdeployerapiDeploymentConfigResponseV1 struct {
 	Name *string `json:"name"`
 
 	// next run
-	// Required: true
 	// Format: date-time
-	NextRun *strfmt.DateTime `json:"next_run"`
+	NextRun strfmt.DateTime `json:"next_run,omitempty"`
 
-	// References to patch filter groups (is_block=false)
+	// References to patch filter groups (is_block=false) of the deployment's type (OS or app)
 	// Required: true
 	PatchFilterGroupIds []string `json:"patch_filter_group_ids"`
 
@@ -318,9 +316,8 @@ func (m *PatchdeployerapiDeploymentConfigResponseV1) validateID(formats strfmt.R
 }
 
 func (m *PatchdeployerapiDeploymentConfigResponseV1) validateLastRun(formats strfmt.Registry) error {
-
-	if err := validate.Required("last_run", "body", m.LastRun); err != nil {
-		return err
+	if swag.IsZero(m.LastRun) { // not required
+		return nil
 	}
 
 	if err := validate.FormatOf("last_run", "body", "date-time", m.LastRun.String(), formats); err != nil {
@@ -362,9 +359,8 @@ func (m *PatchdeployerapiDeploymentConfigResponseV1) validateName(formats strfmt
 }
 
 func (m *PatchdeployerapiDeploymentConfigResponseV1) validateNextRun(formats strfmt.Registry) error {
-
-	if err := validate.Required("next_run", "body", m.NextRun); err != nil {
-		return err
+	if swag.IsZero(m.NextRun) { // not required
+		return nil
 	}
 
 	if err := validate.FormatOf("next_run", "body", "date-time", m.NextRun.String(), formats); err != nil {

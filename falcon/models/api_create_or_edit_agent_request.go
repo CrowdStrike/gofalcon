@@ -28,6 +28,9 @@ type APICreateOrEditAgentRequest struct {
 	// project id
 	ProjectID string `json:"project_id,omitempty"`
 
+	// teamspace id
+	TeamspaceID string `json:"teamspace_id,omitempty"`
+
 	// template id
 	TemplateID string `json:"template_id,omitempty"`
 

@@ -55,6 +55,9 @@ type JsonschemaUIExtensions struct {
 	// label for each entry of a group-array input, e.g. Indicator
 	ItemLabel string `json:"itemLabel,omitempty"`
 
+	// field to be used as label for each entry of a group-array input, e.g. name, id, description
+	ItemLabelField string `json:"itemLabelField,omitempty"`
+
 	// specify the position of the label relative to its associated element
 	LabelPosition string `json:"labelPosition,omitempty"`
 

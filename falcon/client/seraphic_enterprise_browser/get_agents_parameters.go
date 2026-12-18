@@ -64,7 +64,7 @@ type GetAgentsParams struct {
 
 	/* Ids.
 
-	   One or more resource IDs.
+	   The IDs of the agents to retrieve. Comma-separate several IDs.
 	*/
 	Ids []string
 

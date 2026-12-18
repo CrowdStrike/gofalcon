@@ -78,9 +78,9 @@ type CspmEvaluationsCombinedIomByRuleParams struct {
 	- `cloud_label_id`
 	- `cloud_provider`
 	- `cloud_scope`
-	- `cloud_service`
 	- `cluster_id`
 	- `cluster_name`
+	- `cluster_type`
 	- `created_at`
 	- `environment`
 	- `extension_status`
@@ -89,13 +89,16 @@ type CspmEvaluationsCombinedIomByRuleParams struct {
 	- `infrastructure_provider`
 	- `last_detected`
 	- `namespace`
+	- `node_type`
 	- `organization_id`
+	- `platform`
 	- `policy_id`
 	- `policy_name`
 	- `region`
 	- `requirement`
 	- `resource_gcrn`
 	- `resource_id`
+	- `resource_name`
 	- `resource_parent`
 	- `resource_status`
 	- `resource_type`

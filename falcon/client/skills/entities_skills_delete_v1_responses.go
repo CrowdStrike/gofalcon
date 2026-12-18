@@ -426,7 +426,7 @@ type EntitiesSkillsDeleteV1Forbidden struct {
 	 */
 	XRateLimitRemaining int64
 
-	Payload *models.MsaReplyMetaOnly
+	Payload *models.APIErrorResponse
 }
 
 // IsSuccess returns true when this entities skills delete v1 forbidden response has a 2xx status code
@@ -467,7 +467,7 @@ func (o *EntitiesSkillsDeleteV1Forbidden) String() string {
 	return fmt.Sprintf("[DELETE /agentic-studio/entities/skills/v1][%d] entitiesSkillsDeleteV1Forbidden  %+v", 403, o.Payload)
 }
 
-func (o *EntitiesSkillsDeleteV1Forbidden) GetPayload() *models.MsaReplyMetaOnly {
+func (o *EntitiesSkillsDeleteV1Forbidden) GetPayload() *models.APIErrorResponse {
 	return o.Payload
 }
 
@@ -502,7 +502,7 @@ func (o *EntitiesSkillsDeleteV1Forbidden) readResponse(response runtime.ClientRe
 		o.XRateLimitRemaining = valxRateLimitRemaining
 	}
 
-	o.Payload = new(models.MsaReplyMetaOnly)
+	o.Payload = new(models.APIErrorResponse)
 
 	// response payload
 	if err := consumer.Consume(response.Body(), o.Payload); err != nil && err != io.EOF {

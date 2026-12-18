@@ -548,7 +548,7 @@ type PatchAgentExternalV3Forbidden struct {
 	 */
 	XRateLimitRemaining int64
 
-	Payload *models.MsaReplyMetaOnly
+	Payload *models.APIErrorResponse
 }
 
 // IsSuccess returns true when this patch agent external v3 forbidden response has a 2xx status code
@@ -589,7 +589,7 @@ func (o *PatchAgentExternalV3Forbidden) String() string {
 	return fmt.Sprintf("[PATCH /agentic-studio/entities/agents/v3][%d] patchAgentExternalV3Forbidden  %+v", 403, o.Payload)
 }
 
-func (o *PatchAgentExternalV3Forbidden) GetPayload() *models.MsaReplyMetaOnly {
+func (o *PatchAgentExternalV3Forbidden) GetPayload() *models.APIErrorResponse {
 	return o.Payload
 }
 
@@ -624,7 +624,7 @@ func (o *PatchAgentExternalV3Forbidden) readResponse(response runtime.ClientResp
 		o.XRateLimitRemaining = valxRateLimitRemaining
 	}
 
-	o.Payload = new(models.MsaReplyMetaOnly)
+	o.Payload = new(models.APIErrorResponse)
 
 	// response payload
 	if err := consumer.Consume(response.Body(), o.Payload); err != nil && err != io.EOF {
@@ -752,7 +752,7 @@ func NewPatchAgentExternalV3Conflict() *PatchAgentExternalV3Conflict {
 /*
 PatchAgentExternalV3Conflict describes a response with status code 409, with default header values.
 
-Version conflict — the agent was modified concurrently
+Conflict
 */
 type PatchAgentExternalV3Conflict struct {
 

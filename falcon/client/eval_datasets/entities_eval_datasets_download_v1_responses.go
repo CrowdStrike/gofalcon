@@ -413,7 +413,7 @@ type EntitiesEvalDatasetsDownloadV1Forbidden struct {
 	 */
 	XRateLimitRemaining int64
 
-	Payload *models.MsaReplyMetaOnly
+	Payload *models.MsaspecResponseFields
 }
 
 // IsSuccess returns true when this entities eval datasets download v1 forbidden response has a 2xx status code
@@ -454,7 +454,7 @@ func (o *EntitiesEvalDatasetsDownloadV1Forbidden) String() string {
 	return fmt.Sprintf("[GET /agentic-studio-evals/entities/datasets/download/v1][%d] entitiesEvalDatasetsDownloadV1Forbidden  %+v", 403, o.Payload)
 }
 
-func (o *EntitiesEvalDatasetsDownloadV1Forbidden) GetPayload() *models.MsaReplyMetaOnly {
+func (o *EntitiesEvalDatasetsDownloadV1Forbidden) GetPayload() *models.MsaspecResponseFields {
 	return o.Payload
 }
 
@@ -489,7 +489,7 @@ func (o *EntitiesEvalDatasetsDownloadV1Forbidden) readResponse(response runtime.
 		o.XRateLimitRemaining = valxRateLimitRemaining
 	}
 
-	o.Payload = new(models.MsaReplyMetaOnly)
+	o.Payload = new(models.MsaspecResponseFields)
 
 	// response payload
 	if err := consumer.Consume(response.Body(), o.Payload); err != nil && err != io.EOF {
@@ -637,7 +637,7 @@ type EntitiesEvalDatasetsDownloadV1TooManyRequests struct {
 	 */
 	XRateLimitRetryAfter int64
 
-	Payload *models.MsaReplyMetaOnly
+	Payload *models.MsaspecResponseFields
 }
 
 // IsSuccess returns true when this entities eval datasets download v1 too many requests response has a 2xx status code
@@ -678,7 +678,7 @@ func (o *EntitiesEvalDatasetsDownloadV1TooManyRequests) String() string {
 	return fmt.Sprintf("[GET /agentic-studio-evals/entities/datasets/download/v1][%d] entitiesEvalDatasetsDownloadV1TooManyRequests  %+v", 429, o.Payload)
 }
 
-func (o *EntitiesEvalDatasetsDownloadV1TooManyRequests) GetPayload() *models.MsaReplyMetaOnly {
+func (o *EntitiesEvalDatasetsDownloadV1TooManyRequests) GetPayload() *models.MsaspecResponseFields {
 	return o.Payload
 }
 
@@ -724,7 +724,7 @@ func (o *EntitiesEvalDatasetsDownloadV1TooManyRequests) readResponse(response ru
 		o.XRateLimitRetryAfter = valxRateLimitRetryAfter
 	}
 
-	o.Payload = new(models.MsaReplyMetaOnly)
+	o.Payload = new(models.MsaspecResponseFields)
 
 	// response payload
 	if err := consumer.Consume(response.Body(), o.Payload); err != nil && err != io.EOF {

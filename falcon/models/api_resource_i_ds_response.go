@@ -30,6 +30,9 @@ type APIResourceIDsResponse struct {
 	// resources
 	// Required: true
 	Resources []string `json:"resources"`
+
+	// warnings
+	Warnings []*MsaAPIError `json:"warnings"`
 }
 
 // Validate validates this api resource i ds response
@@ -45,6 +48,10 @@ func (m *APIResourceIDsResponse) Validate(formats strfmt.Registry) error {
 	}
 
 	if err := m.validateResources(formats); err != nil {
+		res = append(res, err)
+	}
+
+	if err := m.validateWarnings(formats); err != nil {
 		res = append(res, err)
 	}
 
@@ -109,6 +116,32 @@ func (m *APIResourceIDsResponse) validateResources(formats strfmt.Registry) erro
 	return nil
 }
 
+func (m *APIResourceIDsResponse) validateWarnings(formats strfmt.Registry) error {
+	if swag.IsZero(m.Warnings) { // not required
+		return nil
+	}
+
+	for i := 0; i < len(m.Warnings); i++ {
+		if swag.IsZero(m.Warnings[i]) { // not required
+			continue
+		}
+
+		if m.Warnings[i] != nil {
+			if err := m.Warnings[i].Validate(formats); err != nil {
+				if ve, ok := err.(*errors.Validation); ok {
+					return ve.ValidateName("warnings" + "." + strconv.Itoa(i))
+				} else if ce, ok := err.(*errors.CompositeError); ok {
+					return ce.ValidateName("warnings" + "." + strconv.Itoa(i))
+				}
+				return err
+			}
+		}
+
+	}
+
+	return nil
+}
+
 // ContextValidate validate this api resource i ds response based on the context it is used
 func (m *APIResourceIDsResponse) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
 	var res []error
@@ -118,6 +151,10 @@ func (m *APIResourceIDsResponse) ContextValidate(ctx context.Context, formats st
 	}
 
 	if err := m.contextValidateMeta(ctx, formats); err != nil {
+		res = append(res, err)
+	}
+
+	if err := m.contextValidateWarnings(ctx, formats); err != nil {
 		res = append(res, err)
 	}
 
@@ -164,6 +201,31 @@ func (m *APIResourceIDsResponse) contextValidateMeta(ctx context.Context, format
 			}
 			return err
 		}
+	}
+
+	return nil
+}
+
+func (m *APIResourceIDsResponse) contextValidateWarnings(ctx context.Context, formats strfmt.Registry) error {
+
+	for i := 0; i < len(m.Warnings); i++ {
+
+		if m.Warnings[i] != nil {
+
+			if swag.IsZero(m.Warnings[i]) { // not required
+				return nil
+			}
+
+			if err := m.Warnings[i].ContextValidate(ctx, formats); err != nil {
+				if ve, ok := err.(*errors.Validation); ok {
+					return ve.ValidateName("warnings" + "." + strconv.Itoa(i))
+				} else if ce, ok := err.(*errors.CompositeError); ok {
+					return ce.ValidateName("warnings" + "." + strconv.Itoa(i))
+				}
+				return err
+			}
+		}
+
 	}
 
 	return nil

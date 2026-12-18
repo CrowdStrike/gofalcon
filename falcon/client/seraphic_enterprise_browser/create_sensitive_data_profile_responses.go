@@ -876,7 +876,7 @@ type CreateSensitiveDataProfileCreatedBody struct {
 
 	// resources
 	// Required: true
-	Resources []*models.SensitiveDataProfileRecord `json:"resources"`
+	Resources []string `json:"resources"`
 }
 
 // Validate validates this create sensitive data profile created body
@@ -954,24 +954,6 @@ func (o *CreateSensitiveDataProfileCreatedBody) validateResources(formats strfmt
 		return err
 	}
 
-	for i := 0; i < len(o.Resources); i++ {
-		if swag.IsZero(o.Resources[i]) { // not required
-			continue
-		}
-
-		if o.Resources[i] != nil {
-			if err := o.Resources[i].Validate(formats); err != nil {
-				if ve, ok := err.(*errors.Validation); ok {
-					return ve.ValidateName("createSensitiveDataProfileCreated" + "." + "resources" + "." + strconv.Itoa(i))
-				} else if ce, ok := err.(*errors.CompositeError); ok {
-					return ce.ValidateName("createSensitiveDataProfileCreated" + "." + "resources" + "." + strconv.Itoa(i))
-				}
-				return err
-			}
-		}
-
-	}
-
 	return nil
 }
 
@@ -984,10 +966,6 @@ func (o *CreateSensitiveDataProfileCreatedBody) ContextValidate(ctx context.Cont
 	}
 
 	if err := o.contextValidateMeta(ctx, formats); err != nil {
-		res = append(res, err)
-	}
-
-	if err := o.contextValidateResources(ctx, formats); err != nil {
 		res = append(res, err)
 	}
 
@@ -1034,31 +1012,6 @@ func (o *CreateSensitiveDataProfileCreatedBody) contextValidateMeta(ctx context.
 			}
 			return err
 		}
-	}
-
-	return nil
-}
-
-func (o *CreateSensitiveDataProfileCreatedBody) contextValidateResources(ctx context.Context, formats strfmt.Registry) error {
-
-	for i := 0; i < len(o.Resources); i++ {
-
-		if o.Resources[i] != nil {
-
-			if swag.IsZero(o.Resources[i]) { // not required
-				return nil
-			}
-
-			if err := o.Resources[i].ContextValidate(ctx, formats); err != nil {
-				if ve, ok := err.(*errors.Validation); ok {
-					return ve.ValidateName("createSensitiveDataProfileCreated" + "." + "resources" + "." + strconv.Itoa(i))
-				} else if ce, ok := err.(*errors.CompositeError); ok {
-					return ce.ValidateName("createSensitiveDataProfileCreated" + "." + "resources" + "." + strconv.Itoa(i))
-				}
-				return err
-			}
-		}
-
 	}
 
 	return nil

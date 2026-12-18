@@ -96,7 +96,7 @@ type QueriesKnowledgeBasesV1Params struct {
 
 	/* Sort.
 
-	   Possible order by fields: name, created_at. Ex: 'created_at|desc' or 'name|asc'.
+	   Possible order by fields: name, created_at, updated_at. Ex: 'updated_at|desc' or 'name|asc'.
 	*/
 	Sort *string
 

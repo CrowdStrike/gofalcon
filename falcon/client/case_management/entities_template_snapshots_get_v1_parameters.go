@@ -62,6 +62,12 @@ EntitiesTemplateSnapshotsGetV1Params contains all the parameters to send to the 
 */
 type EntitiesTemplateSnapshotsGetV1Params struct {
 
+	/* Cid.
+
+	   For Flight Control customers, improves performance by restricting snapshot lookup to a specific CID.
+	*/
+	Cid *string
+
 	/* Ids.
 
 	   Snapshot IDs
@@ -133,6 +139,17 @@ func (o *EntitiesTemplateSnapshotsGetV1Params) SetHTTPClient(client *http.Client
 	o.HTTPClient = client
 }
 
+// WithCid adds the cid to the entities template snapshots get v1 params
+func (o *EntitiesTemplateSnapshotsGetV1Params) WithCid(cid *string) *EntitiesTemplateSnapshotsGetV1Params {
+	o.SetCid(cid)
+	return o
+}
+
+// SetCid adds the cid to the entities template snapshots get v1 params
+func (o *EntitiesTemplateSnapshotsGetV1Params) SetCid(cid *string) {
+	o.Cid = cid
+}
+
 // WithIds adds the ids to the entities template snapshots get v1 params
 func (o *EntitiesTemplateSnapshotsGetV1Params) WithIds(ids []string) *EntitiesTemplateSnapshotsGetV1Params {
 	o.SetIds(ids)
@@ -173,6 +190,23 @@ func (o *EntitiesTemplateSnapshotsGetV1Params) WriteToRequest(r runtime.ClientRe
 		return err
 	}
 	var res []error
+
+	if o.Cid != nil {
+
+		// query param cid
+		var qrCid string
+
+		if o.Cid != nil {
+			qrCid = *o.Cid
+		}
+		qCid := qrCid
+		if qCid != "" {
+
+			if err := r.SetQueryParam("cid", qCid); err != nil {
+				return err
+			}
+		}
+	}
 
 	if o.Ids != nil {
 

@@ -7,11 +7,11 @@ package models
 
 import (
 	"context"
+	"strconv"
 
 	"github.com/go-openapi/errors"
 	"github.com/go-openapi/strfmt"
 	"github.com/go-openapi/swag"
-	"github.com/go-openapi/validate"
 )
 
 // DomainUpdateRuleRequestV1 domain update rule request v1
@@ -19,97 +19,68 @@ import (
 // swagger:model domain.UpdateRuleRequestV1
 type DomainUpdateRuleRequestV1 struct {
 
-	// The minimum risk score threshold at or above which AI summaries are generated for matches. `off` excludes the rule from AI summarization. Possible values: [`off`, `auto`, `low`, `medium`, `high`, `critical`].
-	AiSummariesRiskScoreThreshold string `json:"ai_summaries_risk_score_threshold,omitempty"`
+	// additional information
+	AdditionalInformation string `json:"additional_information,omitempty"`
 
-	// Monitor only for exposed data. Must be accompanied by breach_monitoring_enabled:true.
-	// Required: true
-	BreachMonitorOnly *bool `json:"breach_monitor_only"`
+	// audit procedure
+	AuditProcedure string `json:"audit_procedure,omitempty"`
 
-	// Whether to monitor for exposed data. Available only for `Company Domains` and `Email addresses` rule topics.
-	// Required: true
-	BreachMonitoringEnabled *bool `json:"breach_monitoring_enabled"`
+	// authority
+	Authority string `json:"authority,omitempty"`
 
-	// exposed data match type
-	ExposedDataMatchType string `json:"exposed_data_match_type,omitempty"`
+	// cce
+	Cce string `json:"cce,omitempty"`
 
-	// The FQL filter to be used for searching
-	// Required: true
-	Filter *string `json:"filter"`
+	// compliance mappings
+	ComplianceMappings []*DomainAPIComplianceMappingV1 `json:"compliance_mappings"`
 
-	// The rule ID to be updated
-	// Required: true
-	ID *string `json:"id"`
+	// critical controls
+	CriticalControls []*DomainAPICriticalControlV1 `json:"critical_controls"`
 
-	// Which result types to monitor for. Can be set to only monitor domains or subdomains, as well as both. Only available for the `Typosquatting` rule topic.
-	// Required: true
-	MatchOnTsqResultTypes []string `json:"match_on_tsq_result_types"`
+	// description
+	Description string `json:"description,omitempty"`
 
-	// The name of a given rule
-	// Required: true
-	Name *string `json:"name"`
+	// impact statement
+	ImpactStatement string `json:"impact_statement,omitempty"`
 
-	// The permissions for a given rule which specifies the rule's access by other users. Possible values: [`public`, `private`]
-	// Required: true
-	Permissions *string `json:"permissions"`
+	// mitre attack tactics
+	MitreAttackTactics []*DomainAPIMitreAttackTacticV1 `json:"mitre_attack_tactics"`
 
-	// The PIR(priority intelligence requirement) IDs associated with the rule. One rule can pertain to multiple PIRs
-	// Required: true
-	PirIds []string `json:"pir_ids"`
+	// name
+	Name string `json:"name,omitempty"`
 
-	// The priority for a given rule. Possible values: [`none`, `low`, `medium`, `high`, `critical`]
-	// Required: true
-	Priority *string `json:"priority"`
+	// rationale statement
+	RationaleStatement string `json:"rationale_statement,omitempty"`
 
-	// Whether to monitor for substring matches. Only available for the `Typosquatting` topic.
-	// Required: true
-	SubstringMatchingEnabled *bool `json:"substring_matching_enabled"`
+	// recommendation id
+	RecommendationID string `json:"recommendation_id,omitempty"`
 
-	// The edit distance to be used with the loosely_matches(~) filter operator(eg: typosquatting_term:~'yourdomain') in the context of Typosquatting topic rules. Possible values: [`auto`, `1`, `2`]. Not permitted with other rule topics and/or operators.
-	TsqMatchEditDistance string `json:"tsq_match_edit_distance,omitempty"`
+	// references
+	References []string `json:"references"`
+
+	// remediation procedure
+	RemediationProcedure string `json:"remediation_procedure,omitempty"`
+
+	// script uuid
+	ScriptUUID string `json:"script_uuid,omitempty"`
+
+	// severity
+	Severity string `json:"severity,omitempty"`
 }
 
 // Validate validates this domain update rule request v1
 func (m *DomainUpdateRuleRequestV1) Validate(formats strfmt.Registry) error {
 	var res []error
 
-	if err := m.validateBreachMonitorOnly(formats); err != nil {
+	if err := m.validateComplianceMappings(formats); err != nil {
 		res = append(res, err)
 	}
 
-	if err := m.validateBreachMonitoringEnabled(formats); err != nil {
+	if err := m.validateCriticalControls(formats); err != nil {
 		res = append(res, err)
 	}
 
-	if err := m.validateFilter(formats); err != nil {
-		res = append(res, err)
-	}
-
-	if err := m.validateID(formats); err != nil {
-		res = append(res, err)
-	}
-
-	if err := m.validateMatchOnTsqResultTypes(formats); err != nil {
-		res = append(res, err)
-	}
-
-	if err := m.validateName(formats); err != nil {
-		res = append(res, err)
-	}
-
-	if err := m.validatePermissions(formats); err != nil {
-		res = append(res, err)
-	}
-
-	if err := m.validatePirIds(formats); err != nil {
-		res = append(res, err)
-	}
-
-	if err := m.validatePriority(formats); err != nil {
-		res = append(res, err)
-	}
-
-	if err := m.validateSubstringMatchingEnabled(formats); err != nil {
+	if err := m.validateMitreAttackTactics(formats); err != nil {
 		res = append(res, err)
 	}
 
@@ -119,98 +90,178 @@ func (m *DomainUpdateRuleRequestV1) Validate(formats strfmt.Registry) error {
 	return nil
 }
 
-func (m *DomainUpdateRuleRequestV1) validateBreachMonitorOnly(formats strfmt.Registry) error {
+func (m *DomainUpdateRuleRequestV1) validateComplianceMappings(formats strfmt.Registry) error {
+	if swag.IsZero(m.ComplianceMappings) { // not required
+		return nil
+	}
 
-	if err := validate.Required("breach_monitor_only", "body", m.BreachMonitorOnly); err != nil {
-		return err
+	for i := 0; i < len(m.ComplianceMappings); i++ {
+		if swag.IsZero(m.ComplianceMappings[i]) { // not required
+			continue
+		}
+
+		if m.ComplianceMappings[i] != nil {
+			if err := m.ComplianceMappings[i].Validate(formats); err != nil {
+				if ve, ok := err.(*errors.Validation); ok {
+					return ve.ValidateName("compliance_mappings" + "." + strconv.Itoa(i))
+				} else if ce, ok := err.(*errors.CompositeError); ok {
+					return ce.ValidateName("compliance_mappings" + "." + strconv.Itoa(i))
+				}
+				return err
+			}
+		}
+
 	}
 
 	return nil
 }
 
-func (m *DomainUpdateRuleRequestV1) validateBreachMonitoringEnabled(formats strfmt.Registry) error {
+func (m *DomainUpdateRuleRequestV1) validateCriticalControls(formats strfmt.Registry) error {
+	if swag.IsZero(m.CriticalControls) { // not required
+		return nil
+	}
 
-	if err := validate.Required("breach_monitoring_enabled", "body", m.BreachMonitoringEnabled); err != nil {
-		return err
+	for i := 0; i < len(m.CriticalControls); i++ {
+		if swag.IsZero(m.CriticalControls[i]) { // not required
+			continue
+		}
+
+		if m.CriticalControls[i] != nil {
+			if err := m.CriticalControls[i].Validate(formats); err != nil {
+				if ve, ok := err.(*errors.Validation); ok {
+					return ve.ValidateName("critical_controls" + "." + strconv.Itoa(i))
+				} else if ce, ok := err.(*errors.CompositeError); ok {
+					return ce.ValidateName("critical_controls" + "." + strconv.Itoa(i))
+				}
+				return err
+			}
+		}
+
 	}
 
 	return nil
 }
 
-func (m *DomainUpdateRuleRequestV1) validateFilter(formats strfmt.Registry) error {
+func (m *DomainUpdateRuleRequestV1) validateMitreAttackTactics(formats strfmt.Registry) error {
+	if swag.IsZero(m.MitreAttackTactics) { // not required
+		return nil
+	}
 
-	if err := validate.Required("filter", "body", m.Filter); err != nil {
-		return err
+	for i := 0; i < len(m.MitreAttackTactics); i++ {
+		if swag.IsZero(m.MitreAttackTactics[i]) { // not required
+			continue
+		}
+
+		if m.MitreAttackTactics[i] != nil {
+			if err := m.MitreAttackTactics[i].Validate(formats); err != nil {
+				if ve, ok := err.(*errors.Validation); ok {
+					return ve.ValidateName("mitre_attack_tactics" + "." + strconv.Itoa(i))
+				} else if ce, ok := err.(*errors.CompositeError); ok {
+					return ce.ValidateName("mitre_attack_tactics" + "." + strconv.Itoa(i))
+				}
+				return err
+			}
+		}
+
 	}
 
 	return nil
 }
 
-func (m *DomainUpdateRuleRequestV1) validateID(formats strfmt.Registry) error {
-
-	if err := validate.Required("id", "body", m.ID); err != nil {
-		return err
-	}
-
-	return nil
-}
-
-func (m *DomainUpdateRuleRequestV1) validateMatchOnTsqResultTypes(formats strfmt.Registry) error {
-
-	if err := validate.Required("match_on_tsq_result_types", "body", m.MatchOnTsqResultTypes); err != nil {
-		return err
-	}
-
-	return nil
-}
-
-func (m *DomainUpdateRuleRequestV1) validateName(formats strfmt.Registry) error {
-
-	if err := validate.Required("name", "body", m.Name); err != nil {
-		return err
-	}
-
-	return nil
-}
-
-func (m *DomainUpdateRuleRequestV1) validatePermissions(formats strfmt.Registry) error {
-
-	if err := validate.Required("permissions", "body", m.Permissions); err != nil {
-		return err
-	}
-
-	return nil
-}
-
-func (m *DomainUpdateRuleRequestV1) validatePirIds(formats strfmt.Registry) error {
-
-	if err := validate.Required("pir_ids", "body", m.PirIds); err != nil {
-		return err
-	}
-
-	return nil
-}
-
-func (m *DomainUpdateRuleRequestV1) validatePriority(formats strfmt.Registry) error {
-
-	if err := validate.Required("priority", "body", m.Priority); err != nil {
-		return err
-	}
-
-	return nil
-}
-
-func (m *DomainUpdateRuleRequestV1) validateSubstringMatchingEnabled(formats strfmt.Registry) error {
-
-	if err := validate.Required("substring_matching_enabled", "body", m.SubstringMatchingEnabled); err != nil {
-		return err
-	}
-
-	return nil
-}
-
-// ContextValidate validates this domain update rule request v1 based on context it is used
+// ContextValidate validate this domain update rule request v1 based on the context it is used
 func (m *DomainUpdateRuleRequestV1) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+	var res []error
+
+	if err := m.contextValidateComplianceMappings(ctx, formats); err != nil {
+		res = append(res, err)
+	}
+
+	if err := m.contextValidateCriticalControls(ctx, formats); err != nil {
+		res = append(res, err)
+	}
+
+	if err := m.contextValidateMitreAttackTactics(ctx, formats); err != nil {
+		res = append(res, err)
+	}
+
+	if len(res) > 0 {
+		return errors.CompositeValidationError(res...)
+	}
+	return nil
+}
+
+func (m *DomainUpdateRuleRequestV1) contextValidateComplianceMappings(ctx context.Context, formats strfmt.Registry) error {
+
+	for i := 0; i < len(m.ComplianceMappings); i++ {
+
+		if m.ComplianceMappings[i] != nil {
+
+			if swag.IsZero(m.ComplianceMappings[i]) { // not required
+				return nil
+			}
+
+			if err := m.ComplianceMappings[i].ContextValidate(ctx, formats); err != nil {
+				if ve, ok := err.(*errors.Validation); ok {
+					return ve.ValidateName("compliance_mappings" + "." + strconv.Itoa(i))
+				} else if ce, ok := err.(*errors.CompositeError); ok {
+					return ce.ValidateName("compliance_mappings" + "." + strconv.Itoa(i))
+				}
+				return err
+			}
+		}
+
+	}
+
+	return nil
+}
+
+func (m *DomainUpdateRuleRequestV1) contextValidateCriticalControls(ctx context.Context, formats strfmt.Registry) error {
+
+	for i := 0; i < len(m.CriticalControls); i++ {
+
+		if m.CriticalControls[i] != nil {
+
+			if swag.IsZero(m.CriticalControls[i]) { // not required
+				return nil
+			}
+
+			if err := m.CriticalControls[i].ContextValidate(ctx, formats); err != nil {
+				if ve, ok := err.(*errors.Validation); ok {
+					return ve.ValidateName("critical_controls" + "." + strconv.Itoa(i))
+				} else if ce, ok := err.(*errors.CompositeError); ok {
+					return ce.ValidateName("critical_controls" + "." + strconv.Itoa(i))
+				}
+				return err
+			}
+		}
+
+	}
+
+	return nil
+}
+
+func (m *DomainUpdateRuleRequestV1) contextValidateMitreAttackTactics(ctx context.Context, formats strfmt.Registry) error {
+
+	for i := 0; i < len(m.MitreAttackTactics); i++ {
+
+		if m.MitreAttackTactics[i] != nil {
+
+			if swag.IsZero(m.MitreAttackTactics[i]) { // not required
+				return nil
+			}
+
+			if err := m.MitreAttackTactics[i].ContextValidate(ctx, formats); err != nil {
+				if ve, ok := err.(*errors.Validation); ok {
+					return ve.ValidateName("mitre_attack_tactics" + "." + strconv.Itoa(i))
+				} else if ce, ok := err.(*errors.CompositeError); ok {
+					return ce.ValidateName("mitre_attack_tactics" + "." + strconv.Itoa(i))
+				}
+				return err
+			}
+		}
+
+	}
+
 	return nil
 }
 
