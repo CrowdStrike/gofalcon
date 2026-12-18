@@ -63,6 +63,8 @@ type ClientService interface {
 
 	RTRGetExtractedFileContents(params *RTRGetExtractedFileContentsParams, writer io.Writer, opts ...ClientOption) (*RTRGetExtractedFileContentsOK, error)
 
+	RTRGetExtractedFileContentsV2(params *RTRGetExtractedFileContentsV2Params, opts ...ClientOption) error
+
 	RTRInitSession(params *RTRInitSessionParams, opts ...ClientOption) (*RTRInitSessionCreated, error)
 
 	RTRListAllSessions(params *RTRListAllSessionsParams, opts ...ClientOption) (*RTRListAllSessionsOK, error)
@@ -687,6 +689,37 @@ func (a *Client) RTRGetExtractedFileContents(params *RTRGetExtractedFileContents
 	// safeguard: normally, absent a default response, unknown success responses return an error above: so this is a codegen issue
 	msg := fmt.Sprintf("unexpected success response for RTR-GetExtractedFileContents: API contract not enforced by server. Client expected to get an error, but got: %T", result)
 	panic(msg)
+}
+
+/*
+RTRGetExtractedFileContentsV2 gets a presigned URL for r t r extracted file contents for specified session and sha256
+*/
+func (a *Client) RTRGetExtractedFileContentsV2(params *RTRGetExtractedFileContentsV2Params, opts ...ClientOption) error {
+	// TODO: Validate the params before sending
+	if params == nil {
+		params = NewRTRGetExtractedFileContentsV2Params()
+	}
+	op := &runtime.ClientOperation{
+		ID:                 "RTR-GetExtractedFileContentsV2",
+		Method:             "GET",
+		PathPattern:        "/real-time-response/entities/extracted-file-contents/v2",
+		ProducesMediaTypes: []string{"application/json"},
+		ConsumesMediaTypes: []string{"application/json"},
+		Schemes:            []string{"http", "https"},
+		Params:             params,
+		Reader:             &RTRGetExtractedFileContentsV2Reader{formats: a.formats},
+		Context:            params.Context,
+		Client:             params.HTTPClient,
+	}
+	for _, opt := range opts {
+		opt(op)
+	}
+
+	_, err := a.transport.Submit(op)
+	if err != nil {
+		return err
+	}
+	return nil
 }
 
 /*

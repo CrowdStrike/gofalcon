@@ -37,6 +37,10 @@ type DomainKestrelDataExportParams struct {
 	// store headers
 	StoreHeaders map[string]DomainKestrelDataExportParamsStoreHeaders `json:"store_headers,omitempty"`
 
+	// view branch name
+	// Required: true
+	ViewBranchName *string `json:"view_branch_name"`
+
 	// view id
 	// Required: true
 	ViewID *string `json:"view_id"`
@@ -55,6 +59,10 @@ func (m *DomainKestrelDataExportParams) Validate(formats strfmt.Registry) error 
 	}
 
 	if err := m.validateGqeQuery(formats); err != nil {
+		res = append(res, err)
+	}
+
+	if err := m.validateViewBranchName(formats); err != nil {
 		res = append(res, err)
 	}
 
@@ -117,6 +125,15 @@ func (m *DomainKestrelDataExportParams) validateExportMappingV2(formats strfmt.R
 func (m *DomainKestrelDataExportParams) validateGqeQuery(formats strfmt.Registry) error {
 
 	if err := validate.Required("gqe_query", "body", m.GqeQuery); err != nil {
+		return err
+	}
+
+	return nil
+}
+
+func (m *DomainKestrelDataExportParams) validateViewBranchName(formats strfmt.Registry) error {
+
+	if err := validate.Required("view_branch_name", "body", m.ViewBranchName); err != nil {
 		return err
 	}
 

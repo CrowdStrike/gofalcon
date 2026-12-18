@@ -31,6 +31,12 @@ func (o *EntitiesEvalEvaluatorsDeleteV1Reader) ReadResponse(response runtime.Cli
 			return nil, err
 		}
 		return result, nil
+	case 400:
+		result := NewEntitiesEvalEvaluatorsDeleteV1BadRequest()
+		if err := result.readResponse(response, consumer, o.formats); err != nil {
+			return nil, err
+		}
+		return nil, result
 	case 401:
 		result := NewEntitiesEvalEvaluatorsDeleteV1Unauthorized()
 		if err := result.readResponse(response, consumer, o.formats); err != nil {
@@ -45,6 +51,12 @@ func (o *EntitiesEvalEvaluatorsDeleteV1Reader) ReadResponse(response runtime.Cli
 		return nil, result
 	case 404:
 		result := NewEntitiesEvalEvaluatorsDeleteV1NotFound()
+		if err := result.readResponse(response, consumer, o.formats); err != nil {
+			return nil, err
+		}
+		return nil, result
+	case 409:
+		result := NewEntitiesEvalEvaluatorsDeleteV1Conflict()
 		if err := result.readResponse(response, consumer, o.formats); err != nil {
 			return nil, err
 		}
@@ -136,6 +148,116 @@ func (o *EntitiesEvalEvaluatorsDeleteV1OK) GetPayload() *models.MsaspecResponseF
 }
 
 func (o *EntitiesEvalEvaluatorsDeleteV1OK) readResponse(response runtime.ClientResponse, consumer runtime.Consumer, formats strfmt.Registry) error {
+
+	// hydrates response header X-CS-TRACEID
+	hdrXCSTRACEID := response.GetHeader("X-CS-TRACEID")
+
+	if hdrXCSTRACEID != "" {
+		o.XCSTRACEID = hdrXCSTRACEID
+	}
+
+	// hydrates response header X-RateLimit-Limit
+	hdrXRateLimitLimit := response.GetHeader("X-RateLimit-Limit")
+
+	if hdrXRateLimitLimit != "" {
+		valxRateLimitLimit, err := swag.ConvertInt64(hdrXRateLimitLimit)
+		if err != nil {
+			return errors.InvalidType("X-RateLimit-Limit", "header", "int64", hdrXRateLimitLimit)
+		}
+		o.XRateLimitLimit = valxRateLimitLimit
+	}
+
+	// hydrates response header X-RateLimit-Remaining
+	hdrXRateLimitRemaining := response.GetHeader("X-RateLimit-Remaining")
+
+	if hdrXRateLimitRemaining != "" {
+		valxRateLimitRemaining, err := swag.ConvertInt64(hdrXRateLimitRemaining)
+		if err != nil {
+			return errors.InvalidType("X-RateLimit-Remaining", "header", "int64", hdrXRateLimitRemaining)
+		}
+		o.XRateLimitRemaining = valxRateLimitRemaining
+	}
+
+	o.Payload = new(models.MsaspecResponseFields)
+
+	// response payload
+	if err := consumer.Consume(response.Body(), o.Payload); err != nil && err != io.EOF {
+		return err
+	}
+
+	return nil
+}
+
+// NewEntitiesEvalEvaluatorsDeleteV1BadRequest creates a EntitiesEvalEvaluatorsDeleteV1BadRequest with default headers values
+func NewEntitiesEvalEvaluatorsDeleteV1BadRequest() *EntitiesEvalEvaluatorsDeleteV1BadRequest {
+	return &EntitiesEvalEvaluatorsDeleteV1BadRequest{}
+}
+
+/*
+EntitiesEvalEvaluatorsDeleteV1BadRequest describes a response with status code 400, with default header values.
+
+Bad Request
+*/
+type EntitiesEvalEvaluatorsDeleteV1BadRequest struct {
+
+	/* Trace-ID: submit to support if resolving an issue
+	 */
+	XCSTRACEID string
+
+	/* Request limit per minute.
+	 */
+	XRateLimitLimit int64
+
+	/* The number of requests remaining for the sliding one minute window.
+	 */
+	XRateLimitRemaining int64
+
+	Payload *models.MsaspecResponseFields
+}
+
+// IsSuccess returns true when this entities eval evaluators delete v1 bad request response has a 2xx status code
+func (o *EntitiesEvalEvaluatorsDeleteV1BadRequest) IsSuccess() bool {
+	return false
+}
+
+// IsRedirect returns true when this entities eval evaluators delete v1 bad request response has a 3xx status code
+func (o *EntitiesEvalEvaluatorsDeleteV1BadRequest) IsRedirect() bool {
+	return false
+}
+
+// IsClientError returns true when this entities eval evaluators delete v1 bad request response has a 4xx status code
+func (o *EntitiesEvalEvaluatorsDeleteV1BadRequest) IsClientError() bool {
+	return true
+}
+
+// IsServerError returns true when this entities eval evaluators delete v1 bad request response has a 5xx status code
+func (o *EntitiesEvalEvaluatorsDeleteV1BadRequest) IsServerError() bool {
+	return false
+}
+
+// IsCode returns true when this entities eval evaluators delete v1 bad request response a status code equal to that given
+func (o *EntitiesEvalEvaluatorsDeleteV1BadRequest) IsCode(code int) bool {
+	return code == 400
+}
+
+// Code gets the status code for the entities eval evaluators delete v1 bad request response
+func (o *EntitiesEvalEvaluatorsDeleteV1BadRequest) Code() int {
+	return 400
+}
+
+func (o *EntitiesEvalEvaluatorsDeleteV1BadRequest) Error() string {
+	return fmt.Sprintf("[DELETE /agentic-studio-evals/entities/evaluators/v1][%d] entitiesEvalEvaluatorsDeleteV1BadRequest  %+v", 400, o.Payload)
+}
+
+func (o *EntitiesEvalEvaluatorsDeleteV1BadRequest) String() string {
+	return fmt.Sprintf("[DELETE /agentic-studio-evals/entities/evaluators/v1][%d] entitiesEvalEvaluatorsDeleteV1BadRequest  %+v", 400, o.Payload)
+}
+
+func (o *EntitiesEvalEvaluatorsDeleteV1BadRequest) GetPayload() *models.MsaspecResponseFields {
+	return o.Payload
+}
+
+func (o *EntitiesEvalEvaluatorsDeleteV1BadRequest) readResponse(response runtime.ClientResponse, consumer runtime.Consumer, formats strfmt.Registry) error {
 
 	// hydrates response header X-CS-TRACEID
 	hdrXCSTRACEID := response.GetHeader("X-CS-TRACEID")
@@ -310,7 +432,7 @@ type EntitiesEvalEvaluatorsDeleteV1Forbidden struct {
 	 */
 	XRateLimitRemaining int64
 
-	Payload *models.MsaReplyMetaOnly
+	Payload *models.MsaspecResponseFields
 }
 
 // IsSuccess returns true when this entities eval evaluators delete v1 forbidden response has a 2xx status code
@@ -351,7 +473,7 @@ func (o *EntitiesEvalEvaluatorsDeleteV1Forbidden) String() string {
 	return fmt.Sprintf("[DELETE /agentic-studio-evals/entities/evaluators/v1][%d] entitiesEvalEvaluatorsDeleteV1Forbidden  %+v", 403, o.Payload)
 }
 
-func (o *EntitiesEvalEvaluatorsDeleteV1Forbidden) GetPayload() *models.MsaReplyMetaOnly {
+func (o *EntitiesEvalEvaluatorsDeleteV1Forbidden) GetPayload() *models.MsaspecResponseFields {
 	return o.Payload
 }
 
@@ -386,7 +508,7 @@ func (o *EntitiesEvalEvaluatorsDeleteV1Forbidden) readResponse(response runtime.
 		o.XRateLimitRemaining = valxRateLimitRemaining
 	}
 
-	o.Payload = new(models.MsaReplyMetaOnly)
+	o.Payload = new(models.MsaspecResponseFields)
 
 	// response payload
 	if err := consumer.Consume(response.Body(), o.Payload); err != nil && err != io.EOF {
@@ -506,6 +628,116 @@ func (o *EntitiesEvalEvaluatorsDeleteV1NotFound) readResponse(response runtime.C
 	return nil
 }
 
+// NewEntitiesEvalEvaluatorsDeleteV1Conflict creates a EntitiesEvalEvaluatorsDeleteV1Conflict with default headers values
+func NewEntitiesEvalEvaluatorsDeleteV1Conflict() *EntitiesEvalEvaluatorsDeleteV1Conflict {
+	return &EntitiesEvalEvaluatorsDeleteV1Conflict{}
+}
+
+/*
+EntitiesEvalEvaluatorsDeleteV1Conflict describes a response with status code 409, with default header values.
+
+Conflict
+*/
+type EntitiesEvalEvaluatorsDeleteV1Conflict struct {
+
+	/* Trace-ID: submit to support if resolving an issue
+	 */
+	XCSTRACEID string
+
+	/* Request limit per minute.
+	 */
+	XRateLimitLimit int64
+
+	/* The number of requests remaining for the sliding one minute window.
+	 */
+	XRateLimitRemaining int64
+
+	Payload *models.MsaspecResponseFields
+}
+
+// IsSuccess returns true when this entities eval evaluators delete v1 conflict response has a 2xx status code
+func (o *EntitiesEvalEvaluatorsDeleteV1Conflict) IsSuccess() bool {
+	return false
+}
+
+// IsRedirect returns true when this entities eval evaluators delete v1 conflict response has a 3xx status code
+func (o *EntitiesEvalEvaluatorsDeleteV1Conflict) IsRedirect() bool {
+	return false
+}
+
+// IsClientError returns true when this entities eval evaluators delete v1 conflict response has a 4xx status code
+func (o *EntitiesEvalEvaluatorsDeleteV1Conflict) IsClientError() bool {
+	return true
+}
+
+// IsServerError returns true when this entities eval evaluators delete v1 conflict response has a 5xx status code
+func (o *EntitiesEvalEvaluatorsDeleteV1Conflict) IsServerError() bool {
+	return false
+}
+
+// IsCode returns true when this entities eval evaluators delete v1 conflict response a status code equal to that given
+func (o *EntitiesEvalEvaluatorsDeleteV1Conflict) IsCode(code int) bool {
+	return code == 409
+}
+
+// Code gets the status code for the entities eval evaluators delete v1 conflict response
+func (o *EntitiesEvalEvaluatorsDeleteV1Conflict) Code() int {
+	return 409
+}
+
+func (o *EntitiesEvalEvaluatorsDeleteV1Conflict) Error() string {
+	return fmt.Sprintf("[DELETE /agentic-studio-evals/entities/evaluators/v1][%d] entitiesEvalEvaluatorsDeleteV1Conflict  %+v", 409, o.Payload)
+}
+
+func (o *EntitiesEvalEvaluatorsDeleteV1Conflict) String() string {
+	return fmt.Sprintf("[DELETE /agentic-studio-evals/entities/evaluators/v1][%d] entitiesEvalEvaluatorsDeleteV1Conflict  %+v", 409, o.Payload)
+}
+
+func (o *EntitiesEvalEvaluatorsDeleteV1Conflict) GetPayload() *models.MsaspecResponseFields {
+	return o.Payload
+}
+
+func (o *EntitiesEvalEvaluatorsDeleteV1Conflict) readResponse(response runtime.ClientResponse, consumer runtime.Consumer, formats strfmt.Registry) error {
+
+	// hydrates response header X-CS-TRACEID
+	hdrXCSTRACEID := response.GetHeader("X-CS-TRACEID")
+
+	if hdrXCSTRACEID != "" {
+		o.XCSTRACEID = hdrXCSTRACEID
+	}
+
+	// hydrates response header X-RateLimit-Limit
+	hdrXRateLimitLimit := response.GetHeader("X-RateLimit-Limit")
+
+	if hdrXRateLimitLimit != "" {
+		valxRateLimitLimit, err := swag.ConvertInt64(hdrXRateLimitLimit)
+		if err != nil {
+			return errors.InvalidType("X-RateLimit-Limit", "header", "int64", hdrXRateLimitLimit)
+		}
+		o.XRateLimitLimit = valxRateLimitLimit
+	}
+
+	// hydrates response header X-RateLimit-Remaining
+	hdrXRateLimitRemaining := response.GetHeader("X-RateLimit-Remaining")
+
+	if hdrXRateLimitRemaining != "" {
+		valxRateLimitRemaining, err := swag.ConvertInt64(hdrXRateLimitRemaining)
+		if err != nil {
+			return errors.InvalidType("X-RateLimit-Remaining", "header", "int64", hdrXRateLimitRemaining)
+		}
+		o.XRateLimitRemaining = valxRateLimitRemaining
+	}
+
+	o.Payload = new(models.MsaspecResponseFields)
+
+	// response payload
+	if err := consumer.Consume(response.Body(), o.Payload); err != nil && err != io.EOF {
+		return err
+	}
+
+	return nil
+}
+
 // NewEntitiesEvalEvaluatorsDeleteV1TooManyRequests creates a EntitiesEvalEvaluatorsDeleteV1TooManyRequests with default headers values
 func NewEntitiesEvalEvaluatorsDeleteV1TooManyRequests() *EntitiesEvalEvaluatorsDeleteV1TooManyRequests {
 	return &EntitiesEvalEvaluatorsDeleteV1TooManyRequests{}
@@ -534,7 +766,7 @@ type EntitiesEvalEvaluatorsDeleteV1TooManyRequests struct {
 	 */
 	XRateLimitRetryAfter int64
 
-	Payload *models.MsaReplyMetaOnly
+	Payload *models.MsaspecResponseFields
 }
 
 // IsSuccess returns true when this entities eval evaluators delete v1 too many requests response has a 2xx status code
@@ -575,7 +807,7 @@ func (o *EntitiesEvalEvaluatorsDeleteV1TooManyRequests) String() string {
 	return fmt.Sprintf("[DELETE /agentic-studio-evals/entities/evaluators/v1][%d] entitiesEvalEvaluatorsDeleteV1TooManyRequests  %+v", 429, o.Payload)
 }
 
-func (o *EntitiesEvalEvaluatorsDeleteV1TooManyRequests) GetPayload() *models.MsaReplyMetaOnly {
+func (o *EntitiesEvalEvaluatorsDeleteV1TooManyRequests) GetPayload() *models.MsaspecResponseFields {
 	return o.Payload
 }
 
@@ -621,7 +853,7 @@ func (o *EntitiesEvalEvaluatorsDeleteV1TooManyRequests) readResponse(response ru
 		o.XRateLimitRetryAfter = valxRateLimitRetryAfter
 	}
 
-	o.Payload = new(models.MsaReplyMetaOnly)
+	o.Payload = new(models.MsaspecResponseFields)
 
 	// response payload
 	if err := consumer.Consume(response.Body(), o.Payload); err != nil && err != io.EOF {

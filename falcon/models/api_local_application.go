@@ -19,6 +19,10 @@ import (
 // swagger:model api.LocalApplication
 type APILocalApplication struct {
 
+	// Whether child CIDs are allowed to override this local application. Default is true
+	// Required: true
+	AllowChildCidToOverride *bool `json:"allow_child_cid_to_override"`
+
 	// Whether rules for this application also apply to its child processes
 	// Required: true
 	ApplyRulesForChildrenProcesses *bool `json:"apply_rules_for_children_processes"`
@@ -83,6 +87,10 @@ type APILocalApplication struct {
 func (m *APILocalApplication) Validate(formats strfmt.Registry) error {
 	var res []error
 
+	if err := m.validateAllowChildCidToOverride(formats); err != nil {
+		res = append(res, err)
+	}
+
 	if err := m.validateApplyRulesForChildrenProcesses(formats); err != nil {
 		res = append(res, err)
 	}
@@ -142,6 +150,15 @@ func (m *APILocalApplication) Validate(formats strfmt.Registry) error {
 	if len(res) > 0 {
 		return errors.CompositeValidationError(res...)
 	}
+	return nil
+}
+
+func (m *APILocalApplication) validateAllowChildCidToOverride(formats strfmt.Registry) error {
+
+	if err := validate.Required("allow_child_cid_to_override", "body", m.AllowChildCidToOverride); err != nil {
+		return err
+	}
+
 	return nil
 }
 

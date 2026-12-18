@@ -28,6 +28,10 @@ type CorrelationrulesapiAnomalyV1 struct {
 	// Required: true
 	EventFieldOperation *string `json:"event_field_operation"`
 
+	// last trained on
+	// Format: date-time
+	LastTrainedOn strfmt.DateTime `json:"last_trained_on,omitempty"`
+
 	// lookback timeframe
 	// Required: true
 	LookbackTimeframe *string `json:"lookback_timeframe"`
@@ -54,6 +58,10 @@ func (m *CorrelationrulesapiAnomalyV1) Validate(formats strfmt.Registry) error {
 	}
 
 	if err := m.validateEventFieldOperation(formats); err != nil {
+		res = append(res, err)
+	}
+
+	if err := m.validateLastTrainedOn(formats); err != nil {
 		res = append(res, err)
 	}
 
@@ -91,6 +99,18 @@ func (m *CorrelationrulesapiAnomalyV1) validateEventFieldNames(formats strfmt.Re
 func (m *CorrelationrulesapiAnomalyV1) validateEventFieldOperation(formats strfmt.Registry) error {
 
 	if err := validate.Required("event_field_operation", "body", m.EventFieldOperation); err != nil {
+		return err
+	}
+
+	return nil
+}
+
+func (m *CorrelationrulesapiAnomalyV1) validateLastTrainedOn(formats strfmt.Registry) error {
+	if swag.IsZero(m.LastTrainedOn) { // not required
+		return nil
+	}
+
+	if err := validate.FormatOf("last_trained_on", "body", "date-time", m.LastTrainedOn.String(), formats); err != nil {
 		return err
 	}
 

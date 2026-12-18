@@ -7,6 +7,7 @@ package models
 
 import (
 	"context"
+	"encoding/json"
 	"strconv"
 
 	"github.com/go-openapi/errors"
@@ -98,6 +99,7 @@ type CorrelationrulesapiRuleV1 struct {
 
 	// status
 	// Required: true
+	// Enum: [active inactive creating updating deleting training_required training_enqueued training training_failed suspended unknown]
 	Status *string `json:"status"`
 
 	// status msg
@@ -494,9 +496,70 @@ func (m *CorrelationrulesapiRuleV1) validateSeverity(formats strfmt.Registry) er
 	return nil
 }
 
+var correlationrulesapiRuleV1TypeStatusPropEnum []interface{}
+
+func init() {
+	var res []string
+	if err := json.Unmarshal([]byte(`["active","inactive","creating","updating","deleting","training_required","training_enqueued","training","training_failed","suspended","unknown"]`), &res); err != nil {
+		panic(err)
+	}
+	for _, v := range res {
+		correlationrulesapiRuleV1TypeStatusPropEnum = append(correlationrulesapiRuleV1TypeStatusPropEnum, v)
+	}
+}
+
+const (
+
+	// CorrelationrulesapiRuleV1StatusActive captures enum value "active"
+	CorrelationrulesapiRuleV1StatusActive string = "active"
+
+	// CorrelationrulesapiRuleV1StatusInactive captures enum value "inactive"
+	CorrelationrulesapiRuleV1StatusInactive string = "inactive"
+
+	// CorrelationrulesapiRuleV1StatusCreating captures enum value "creating"
+	CorrelationrulesapiRuleV1StatusCreating string = "creating"
+
+	// CorrelationrulesapiRuleV1StatusUpdating captures enum value "updating"
+	CorrelationrulesapiRuleV1StatusUpdating string = "updating"
+
+	// CorrelationrulesapiRuleV1StatusDeleting captures enum value "deleting"
+	CorrelationrulesapiRuleV1StatusDeleting string = "deleting"
+
+	// CorrelationrulesapiRuleV1StatusTrainingRequired captures enum value "training_required"
+	CorrelationrulesapiRuleV1StatusTrainingRequired string = "training_required"
+
+	// CorrelationrulesapiRuleV1StatusTrainingEnqueued captures enum value "training_enqueued"
+	CorrelationrulesapiRuleV1StatusTrainingEnqueued string = "training_enqueued"
+
+	// CorrelationrulesapiRuleV1StatusTraining captures enum value "training"
+	CorrelationrulesapiRuleV1StatusTraining string = "training"
+
+	// CorrelationrulesapiRuleV1StatusTrainingFailed captures enum value "training_failed"
+	CorrelationrulesapiRuleV1StatusTrainingFailed string = "training_failed"
+
+	// CorrelationrulesapiRuleV1StatusSuspended captures enum value "suspended"
+	CorrelationrulesapiRuleV1StatusSuspended string = "suspended"
+
+	// CorrelationrulesapiRuleV1StatusUnknown captures enum value "unknown"
+	CorrelationrulesapiRuleV1StatusUnknown string = "unknown"
+)
+
+// prop value enum
+func (m *CorrelationrulesapiRuleV1) validateStatusEnum(path, location string, value string) error {
+	if err := validate.EnumCase(path, location, value, correlationrulesapiRuleV1TypeStatusPropEnum, true); err != nil {
+		return err
+	}
+	return nil
+}
+
 func (m *CorrelationrulesapiRuleV1) validateStatus(formats strfmt.Registry) error {
 
 	if err := validate.Required("status", "body", m.Status); err != nil {
+		return err
+	}
+
+	// value enum
+	if err := m.validateStatusEnum("status", "body", *m.Status); err != nil {
 		return err
 	}
 

@@ -30,6 +30,8 @@ type ClientOption func(*runtime.ClientOperation)
 
 // ClientService is the interface for Client methods
 type ClientService interface {
+
+	// Deprecated: this operation has been deprecated and may be removed in a future release.
 	CloudSecurityAssetsCombinedApplicationFindings(params *CloudSecurityAssetsCombinedApplicationFindingsParams, opts ...ClientOption) (*CloudSecurityAssetsCombinedApplicationFindingsOK, error)
 
 	CloudSecurityAssetsCombinedComplianceByAccount(params *CloudSecurityAssetsCombinedComplianceByAccountParams, opts ...ClientOption) (*CloudSecurityAssetsCombinedComplianceByAccountOK, error)
@@ -45,6 +47,10 @@ type ClientService interface {
 
 /*
 CloudSecurityAssetsCombinedApplicationFindings gets findings for an application resource with pagination
+
+DEPRECATED: use aspm-combined-application-findings (GET /aspm/combined/aspm-application-findings/v1).
+
+Deprecated: this operation has been deprecated and may be removed in a future release.
 */
 func (a *Client) CloudSecurityAssetsCombinedApplicationFindings(params *CloudSecurityAssetsCombinedApplicationFindingsParams, opts ...ClientOption) (*CloudSecurityAssetsCombinedApplicationFindingsOK, error) {
 	// TODO: Validate the params before sending

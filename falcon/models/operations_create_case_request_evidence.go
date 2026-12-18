@@ -28,6 +28,9 @@ type OperationsCreateCaseRequestEvidence struct {
 	// Required: true
 	Events []*SdkEventEvidenceSelector `json:"events"`
 
+	// investigations
+	Investigations []*SdkInvestigationEvidenceSelector `json:"investigations"`
+
 	// leads
 	// Required: true
 	Leads []*SdkLeadEvidenceSelector `json:"leads"`
@@ -42,6 +45,10 @@ func (m *OperationsCreateCaseRequestEvidence) Validate(formats strfmt.Registry) 
 	}
 
 	if err := m.validateEvents(formats); err != nil {
+		res = append(res, err)
+	}
+
+	if err := m.validateInvestigations(formats); err != nil {
 		res = append(res, err)
 	}
 
@@ -109,6 +116,32 @@ func (m *OperationsCreateCaseRequestEvidence) validateEvents(formats strfmt.Regi
 	return nil
 }
 
+func (m *OperationsCreateCaseRequestEvidence) validateInvestigations(formats strfmt.Registry) error {
+	if swag.IsZero(m.Investigations) { // not required
+		return nil
+	}
+
+	for i := 0; i < len(m.Investigations); i++ {
+		if swag.IsZero(m.Investigations[i]) { // not required
+			continue
+		}
+
+		if m.Investigations[i] != nil {
+			if err := m.Investigations[i].Validate(formats); err != nil {
+				if ve, ok := err.(*errors.Validation); ok {
+					return ve.ValidateName("investigations" + "." + strconv.Itoa(i))
+				} else if ce, ok := err.(*errors.CompositeError); ok {
+					return ce.ValidateName("investigations" + "." + strconv.Itoa(i))
+				}
+				return err
+			}
+		}
+
+	}
+
+	return nil
+}
+
 func (m *OperationsCreateCaseRequestEvidence) validateLeads(formats strfmt.Registry) error {
 
 	if err := validate.Required("leads", "body", m.Leads); err != nil {
@@ -145,6 +178,10 @@ func (m *OperationsCreateCaseRequestEvidence) ContextValidate(ctx context.Contex
 	}
 
 	if err := m.contextValidateEvents(ctx, formats); err != nil {
+		res = append(res, err)
+	}
+
+	if err := m.contextValidateInvestigations(ctx, formats); err != nil {
 		res = append(res, err)
 	}
 
@@ -198,6 +235,31 @@ func (m *OperationsCreateCaseRequestEvidence) contextValidateEvents(ctx context.
 					return ve.ValidateName("events" + "." + strconv.Itoa(i))
 				} else if ce, ok := err.(*errors.CompositeError); ok {
 					return ce.ValidateName("events" + "." + strconv.Itoa(i))
+				}
+				return err
+			}
+		}
+
+	}
+
+	return nil
+}
+
+func (m *OperationsCreateCaseRequestEvidence) contextValidateInvestigations(ctx context.Context, formats strfmt.Registry) error {
+
+	for i := 0; i < len(m.Investigations); i++ {
+
+		if m.Investigations[i] != nil {
+
+			if swag.IsZero(m.Investigations[i]) { // not required
+				return nil
+			}
+
+			if err := m.Investigations[i].ContextValidate(ctx, formats); err != nil {
+				if ve, ok := err.(*errors.Validation); ok {
+					return ve.ValidateName("investigations" + "." + strconv.Itoa(i))
+				} else if ce, ok := err.(*errors.CompositeError); ok {
+					return ce.ValidateName("investigations" + "." + strconv.Itoa(i))
 				}
 				return err
 			}

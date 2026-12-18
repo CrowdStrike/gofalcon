@@ -64,7 +64,7 @@ type GetDeploymentExecutionsByQueryV1Params struct {
 
 	/* Filter.
 
-	   The filter expression. Optionally filter by deployment_config.id:'<uuid>' or status:'<value>'.
+	   The filter expression. Optionally filter by deployment_config.id:'<uuid>', status:'<value>' or name:*'<text>*'.
 	*/
 	Filter *string
 

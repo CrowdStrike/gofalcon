@@ -65,13 +65,13 @@ type UpdateSensitiveDataProfileParams struct {
 
 	/* Body.
 
-	   The fields to change on the sensitive data profile. Every field is optional, but at least one must be present or console rejects the request.
+	   The fields to change on the sensitive data profile. Every field is optional, but at least one must be present or console rejects the request. custom_regex and predefined_piis each replace the profile's whole list, and an empty array is rejected with 400. Each custom regex must be a valid regular expression.
 	*/
 	Body *models.SensitiveDataProfile
 
 	/* ID.
 
-	   The resource ID.
+	   The ID of the sensitive data profile to update.
 	*/
 	ID string
 

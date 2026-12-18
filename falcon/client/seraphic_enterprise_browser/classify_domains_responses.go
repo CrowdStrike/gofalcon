@@ -71,7 +71,7 @@ func (o *ClassifyDomainsReader) ReadResponse(response runtime.ClientResponse, co
 		}
 		return nil, result
 	default:
-		return nil, runtime.NewAPIError("[POST /seraphic-enterprise-browser/combined/domain-classifications/v1] ClassifyDomains", response, response.Code())
+		return nil, runtime.NewAPIError("[POST /seraphic-enterprise-browser/entities/domain-classifications/v1] ClassifyDomains", response, response.Code())
 	}
 }
 
@@ -133,11 +133,11 @@ func (o *ClassifyDomainsOK) Code() int {
 }
 
 func (o *ClassifyDomainsOK) Error() string {
-	return fmt.Sprintf("[POST /seraphic-enterprise-browser/combined/domain-classifications/v1][%d] classifyDomainsOK  %+v", 200, o.Payload)
+	return fmt.Sprintf("[POST /seraphic-enterprise-browser/entities/domain-classifications/v1][%d] classifyDomainsOK  %+v", 200, o.Payload)
 }
 
 func (o *ClassifyDomainsOK) String() string {
-	return fmt.Sprintf("[POST /seraphic-enterprise-browser/combined/domain-classifications/v1][%d] classifyDomainsOK  %+v", 200, o.Payload)
+	return fmt.Sprintf("[POST /seraphic-enterprise-browser/entities/domain-classifications/v1][%d] classifyDomainsOK  %+v", 200, o.Payload)
 }
 
 func (o *ClassifyDomainsOK) GetPayload() *ClassifyDomainsOKBody {
@@ -243,11 +243,11 @@ func (o *ClassifyDomainsBadRequest) Code() int {
 }
 
 func (o *ClassifyDomainsBadRequest) Error() string {
-	return fmt.Sprintf("[POST /seraphic-enterprise-browser/combined/domain-classifications/v1][%d] classifyDomainsBadRequest  %+v", 400, o.Payload)
+	return fmt.Sprintf("[POST /seraphic-enterprise-browser/entities/domain-classifications/v1][%d] classifyDomainsBadRequest  %+v", 400, o.Payload)
 }
 
 func (o *ClassifyDomainsBadRequest) String() string {
-	return fmt.Sprintf("[POST /seraphic-enterprise-browser/combined/domain-classifications/v1][%d] classifyDomainsBadRequest  %+v", 400, o.Payload)
+	return fmt.Sprintf("[POST /seraphic-enterprise-browser/entities/domain-classifications/v1][%d] classifyDomainsBadRequest  %+v", 400, o.Payload)
 }
 
 func (o *ClassifyDomainsBadRequest) GetPayload() *models.Envelope {
@@ -353,11 +353,11 @@ func (o *ClassifyDomainsUnauthorized) Code() int {
 }
 
 func (o *ClassifyDomainsUnauthorized) Error() string {
-	return fmt.Sprintf("[POST /seraphic-enterprise-browser/combined/domain-classifications/v1][%d] classifyDomainsUnauthorized  %+v", 401, o.Payload)
+	return fmt.Sprintf("[POST /seraphic-enterprise-browser/entities/domain-classifications/v1][%d] classifyDomainsUnauthorized  %+v", 401, o.Payload)
 }
 
 func (o *ClassifyDomainsUnauthorized) String() string {
-	return fmt.Sprintf("[POST /seraphic-enterprise-browser/combined/domain-classifications/v1][%d] classifyDomainsUnauthorized  %+v", 401, o.Payload)
+	return fmt.Sprintf("[POST /seraphic-enterprise-browser/entities/domain-classifications/v1][%d] classifyDomainsUnauthorized  %+v", 401, o.Payload)
 }
 
 func (o *ClassifyDomainsUnauthorized) GetPayload() *models.Envelope {
@@ -463,11 +463,11 @@ func (o *ClassifyDomainsForbidden) Code() int {
 }
 
 func (o *ClassifyDomainsForbidden) Error() string {
-	return fmt.Sprintf("[POST /seraphic-enterprise-browser/combined/domain-classifications/v1][%d] classifyDomainsForbidden  %+v", 403, o.Payload)
+	return fmt.Sprintf("[POST /seraphic-enterprise-browser/entities/domain-classifications/v1][%d] classifyDomainsForbidden  %+v", 403, o.Payload)
 }
 
 func (o *ClassifyDomainsForbidden) String() string {
-	return fmt.Sprintf("[POST /seraphic-enterprise-browser/combined/domain-classifications/v1][%d] classifyDomainsForbidden  %+v", 403, o.Payload)
+	return fmt.Sprintf("[POST /seraphic-enterprise-browser/entities/domain-classifications/v1][%d] classifyDomainsForbidden  %+v", 403, o.Payload)
 }
 
 func (o *ClassifyDomainsForbidden) GetPayload() *models.Envelope {
@@ -577,11 +577,11 @@ func (o *ClassifyDomainsTooManyRequests) Code() int {
 }
 
 func (o *ClassifyDomainsTooManyRequests) Error() string {
-	return fmt.Sprintf("[POST /seraphic-enterprise-browser/combined/domain-classifications/v1][%d] classifyDomainsTooManyRequests  %+v", 429, o.Payload)
+	return fmt.Sprintf("[POST /seraphic-enterprise-browser/entities/domain-classifications/v1][%d] classifyDomainsTooManyRequests  %+v", 429, o.Payload)
 }
 
 func (o *ClassifyDomainsTooManyRequests) String() string {
-	return fmt.Sprintf("[POST /seraphic-enterprise-browser/combined/domain-classifications/v1][%d] classifyDomainsTooManyRequests  %+v", 429, o.Payload)
+	return fmt.Sprintf("[POST /seraphic-enterprise-browser/entities/domain-classifications/v1][%d] classifyDomainsTooManyRequests  %+v", 429, o.Payload)
 }
 
 func (o *ClassifyDomainsTooManyRequests) GetPayload() *models.Envelope {
@@ -698,11 +698,11 @@ func (o *ClassifyDomainsInternalServerError) Code() int {
 }
 
 func (o *ClassifyDomainsInternalServerError) Error() string {
-	return fmt.Sprintf("[POST /seraphic-enterprise-browser/combined/domain-classifications/v1][%d] classifyDomainsInternalServerError  %+v", 500, o.Payload)
+	return fmt.Sprintf("[POST /seraphic-enterprise-browser/entities/domain-classifications/v1][%d] classifyDomainsInternalServerError  %+v", 500, o.Payload)
 }
 
 func (o *ClassifyDomainsInternalServerError) String() string {
-	return fmt.Sprintf("[POST /seraphic-enterprise-browser/combined/domain-classifications/v1][%d] classifyDomainsInternalServerError  %+v", 500, o.Payload)
+	return fmt.Sprintf("[POST /seraphic-enterprise-browser/entities/domain-classifications/v1][%d] classifyDomainsInternalServerError  %+v", 500, o.Payload)
 }
 
 func (o *ClassifyDomainsInternalServerError) GetPayload() *models.Envelope {
@@ -808,11 +808,11 @@ func (o *ClassifyDomainsBadGateway) Code() int {
 }
 
 func (o *ClassifyDomainsBadGateway) Error() string {
-	return fmt.Sprintf("[POST /seraphic-enterprise-browser/combined/domain-classifications/v1][%d] classifyDomainsBadGateway  %+v", 502, o.Payload)
+	return fmt.Sprintf("[POST /seraphic-enterprise-browser/entities/domain-classifications/v1][%d] classifyDomainsBadGateway  %+v", 502, o.Payload)
 }
 
 func (o *ClassifyDomainsBadGateway) String() string {
-	return fmt.Sprintf("[POST /seraphic-enterprise-browser/combined/domain-classifications/v1][%d] classifyDomainsBadGateway  %+v", 502, o.Payload)
+	return fmt.Sprintf("[POST /seraphic-enterprise-browser/entities/domain-classifications/v1][%d] classifyDomainsBadGateway  %+v", 502, o.Payload)
 }
 
 func (o *ClassifyDomainsBadGateway) GetPayload() *models.Envelope {

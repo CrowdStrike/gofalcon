@@ -19,7 +19,7 @@ import (
 // swagger:model SensitiveDataPredefinedPII
 type SensitiveDataPredefinedPII struct {
 
-	// Name of the predefined PII detector.
+	// The name of the built-in PII detector to apply.
 	// Required: true
 	PredefinedPii *string `json:"predefined_pii"`
 

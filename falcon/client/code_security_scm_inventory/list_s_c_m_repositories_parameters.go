@@ -82,7 +82,7 @@ type ListSCMRepositoriesParams struct {
 
 	/* Sort.
 
-	   Sort field and direction in field.direction format (e.g. name.asc, created_date.desc)
+	   Sort field in field|direction format (e.g. created_date|desc)
 	*/
 	Sort *string
 

@@ -46,6 +46,9 @@ type ClientJobStatus struct {
 	// event count
 	EventCount int64 `json:"event_count,omitempty"`
 
+	// extra log fields
+	ExtraLogFields map[string]string `json:"extra_log_fields,omitempty"`
+
 	// file link
 	FileLink string `json:"file_link,omitempty"`
 
@@ -58,6 +61,9 @@ type ClientJobStatus struct {
 
 	// job url
 	JobURL string `json:"job_url,omitempty"`
+
+	// logscale job id
+	LogscaleJobID string `json:"logscale_job_id,omitempty"`
 
 	// message
 	Message string `json:"message,omitempty"`
@@ -73,6 +79,10 @@ type ClientJobStatus struct {
 
 	// status
 	Status string `json:"status,omitempty"`
+
+	// warnings
+	// Required: true
+	Warnings []string `json:"warnings"`
 }
 
 // Validate validates this client job status
@@ -80,6 +90,10 @@ func (m *ClientJobStatus) Validate(formats strfmt.Registry) error {
 	var res []error
 
 	if err := m.validateJobID(formats); err != nil {
+		res = append(res, err)
+	}
+
+	if err := m.validateWarnings(formats); err != nil {
 		res = append(res, err)
 	}
 
@@ -92,6 +106,15 @@ func (m *ClientJobStatus) Validate(formats strfmt.Registry) error {
 func (m *ClientJobStatus) validateJobID(formats strfmt.Registry) error {
 
 	if err := validate.Required("job_id", "body", m.JobID); err != nil {
+		return err
+	}
+
+	return nil
+}
+
+func (m *ClientJobStatus) validateWarnings(formats strfmt.Registry) error {
+
+	if err := validate.Required("warnings", "body", m.Warnings); err != nil {
 		return err
 	}
 

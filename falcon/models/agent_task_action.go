@@ -20,7 +20,7 @@ import (
 // swagger:model AgentTaskAction
 type AgentTaskAction struct {
 
-	// Action type identifier.
+	// The action to queue on the agent.
 	// Required: true
 	// Enum: [remove_browsing_data close_all_windows refresh_all_tabs dispatch_notification]
 	Action *string `json:"action"`

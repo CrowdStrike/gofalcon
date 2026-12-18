@@ -28,7 +28,7 @@ type ItautomationOutputParserConfig struct {
 	// Required: true
 	DefaultGroupBy *bool `json:"default_group_by"`
 
-	// A single non-alphanumeric character used to parse script output, spaces are not allowed. Example: |
+	// 1-3 characters used to parse script output. Letters, numbers, spaces and control characters are not allowed. Unicode is supported. Examples: |, ҂, >҂>
 	// Required: true
 	Delimiter *string `json:"delimiter"`
 }

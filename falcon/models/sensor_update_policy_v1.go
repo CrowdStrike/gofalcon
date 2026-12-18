@@ -65,7 +65,7 @@ type SensorUpdatePolicyV1 struct {
 
 	// The name of the platform
 	// Required: true
-	// Enum: [Windows Mac Linux]
+	// Enum: [Windows Mac Linux K8S]
 	PlatformName *string `json:"platform_name"`
 
 	// settings
@@ -251,7 +251,7 @@ var sensorUpdatePolicyV1TypePlatformNamePropEnum []interface{}
 
 func init() {
 	var res []string
-	if err := json.Unmarshal([]byte(`["Windows","Mac","Linux"]`), &res); err != nil {
+	if err := json.Unmarshal([]byte(`["Windows","Mac","Linux","K8S"]`), &res); err != nil {
 		panic(err)
 	}
 	for _, v := range res {
@@ -269,6 +269,9 @@ const (
 
 	// SensorUpdatePolicyV1PlatformNameLinux captures enum value "Linux"
 	SensorUpdatePolicyV1PlatformNameLinux string = "Linux"
+
+	// SensorUpdatePolicyV1PlatformNameK8S captures enum value "K8S"
+	SensorUpdatePolicyV1PlatformNameK8S string = "K8S"
 )
 
 // prop value enum

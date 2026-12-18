@@ -1001,7 +1001,7 @@ func (a *Client) QueryVulnerabilities(params *QueryVulnerabilitiesParams, opts .
 }
 
 /*
-CaoIncidentsAggregatesV1 performs statistical aggregations over incident data available aggregation properties mitre attack technique Id activity start activity end objectives slug target countries slug target industries name target regions slug mitre attack technique name Id motivations slug involves adversaries animal classifier target industries slug mitre attack tactic name publish date involves adversaries slug involves threats family name target regions name mitre attack tactic Id target countries name
+CaoIncidentsAggregatesV1 performs statistical aggregations over incident data available aggregation properties activity end objectives slug target countries slug target countries name mitre attack technique Id mitre attack technique name involves adversaries slug target regions slug target regions name publish date motivations slug target industries slug target industries name mitre attack tactic name activity start Id involves adversaries animal classifier involves threats family name mitre attack tactic Id
 */
 func (a *Client) CaoIncidentsAggregatesV1(params *CaoIncidentsAggregatesV1Params, opts ...ClientOption) (*CaoIncidentsAggregatesV1OK, error) {
 	// TODO: Validate the params before sending

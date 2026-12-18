@@ -53,6 +53,9 @@ type NswipScanFlags struct {
 	// min rtt timeout
 	MinRttTimeout int32 `json:"min_rtt_timeout,omitempty"`
 
+	// osscan limit
+	OsscanLimit bool `json:"osscan_limit,omitempty"`
+
 	// scan delay
 	ScanDelay int32 `json:"scan_delay,omitempty"`
 

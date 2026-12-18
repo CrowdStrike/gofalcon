@@ -32,6 +32,10 @@ type ClientOption func(*runtime.ClientOperation)
 type ClientService interface {
 	LookupIndicators(params *LookupIndicatorsParams, opts ...ClientOption) (*LookupIndicatorsOK, error)
 
+	LookupIndicatorsV2(params *LookupIndicatorsV2Params, opts ...ClientOption) (*LookupIndicatorsV2OK, error)
+
+	LookupObservables(params *LookupObservablesParams, opts ...ClientOption) (*LookupObservablesOK, error)
+
 	SearchIndicators(params *SearchIndicatorsParams, opts ...ClientOption) (*SearchIndicatorsOK, error)
 
 	SetTransport(transport runtime.ClientTransport)
@@ -40,7 +44,7 @@ type ClientService interface {
 /*
 LookupIndicators gets indicators based on their value
 
-Look up intelligence data for multiple indicators. Supports various indicator types including domains, IP addresses, and file hashes (MD5, SHA1, SHA256). Provide up to 500 indicators in a single request.
+Look up intelligence data for multiple indicators known to CrowdStrike. Supports domains, IP addresses, URLs and file hashes (MD5, SHA1, SHA256). Provide up to 500 values in a single request. For more information, see the [official CrowdStrike documentation](https://docs.crowdstrike.com/r/en-US/kgsgkjd3/k978e55e).
 */
 func (a *Client) LookupIndicators(params *LookupIndicatorsParams, opts ...ClientOption) (*LookupIndicatorsOK, error) {
 	// TODO: Validate the params before sending
@@ -74,6 +78,86 @@ func (a *Client) LookupIndicators(params *LookupIndicatorsParams, opts ...Client
 	// unexpected success response
 	// safeguard: normally, absent a default response, unknown success responses return an error above: so this is a codegen issue
 	msg := fmt.Sprintf("unexpected success response for LookupIndicators: API contract not enforced by server. Client expected to get an error, but got: %T", result)
+	panic(msg)
+}
+
+/*
+LookupIndicatorsV2 gets indicators based on their value with the full intelligence data model
+
+Look up the full intelligence data model for multiple indicators known to CrowdStrike. Provide up to 500 values in a single request. For more information, see the [official CrowdStrike documentation](https://docs.crowdstrike.com/r/en-US/kgsgkjd3/xb4fc4b0).
+*/
+func (a *Client) LookupIndicatorsV2(params *LookupIndicatorsV2Params, opts ...ClientOption) (*LookupIndicatorsV2OK, error) {
+	// TODO: Validate the params before sending
+	if params == nil {
+		params = NewLookupIndicatorsV2Params()
+	}
+	op := &runtime.ClientOperation{
+		ID:                 "LookupIndicatorsV2",
+		Method:             "POST",
+		PathPattern:        "/intelligence/combined/lookup-indicators/v2",
+		ProducesMediaTypes: []string{"application/json"},
+		ConsumesMediaTypes: []string{"application/json"},
+		Schemes:            []string{"http", "https"},
+		Params:             params,
+		Reader:             &LookupIndicatorsV2Reader{formats: a.formats},
+		Context:            params.Context,
+		Client:             params.HTTPClient,
+	}
+	for _, opt := range opts {
+		opt(op)
+	}
+
+	result, err := a.transport.Submit(op)
+	if err != nil {
+		return nil, err
+	}
+	success, ok := result.(*LookupIndicatorsV2OK)
+	if ok {
+		return success, nil
+	}
+	// unexpected success response
+	// safeguard: normally, absent a default response, unknown success responses return an error above: so this is a codegen issue
+	msg := fmt.Sprintf("unexpected success response for LookupIndicatorsV2: API contract not enforced by server. Client expected to get an error, but got: %T", result)
+	panic(msg)
+}
+
+/*
+LookupObservables gets indicators and observables based on their value with the full intelligence data model
+
+Look up the full intelligence data model for multiple observables, whether or not CrowdStrike publishes them as indicators. Provide up to 500 values in a single request. For more information, see the [official CrowdStrike documentation](https://docs.crowdstrike.com/r/en-US/kgsgkjd3/xb4fc4b0).
+*/
+func (a *Client) LookupObservables(params *LookupObservablesParams, opts ...ClientOption) (*LookupObservablesOK, error) {
+	// TODO: Validate the params before sending
+	if params == nil {
+		params = NewLookupObservablesParams()
+	}
+	op := &runtime.ClientOperation{
+		ID:                 "LookupObservables",
+		Method:             "POST",
+		PathPattern:        "/intelligence/combined/lookup-observables/v1",
+		ProducesMediaTypes: []string{"application/json"},
+		ConsumesMediaTypes: []string{"application/json"},
+		Schemes:            []string{"http", "https"},
+		Params:             params,
+		Reader:             &LookupObservablesReader{formats: a.formats},
+		Context:            params.Context,
+		Client:             params.HTTPClient,
+	}
+	for _, opt := range opts {
+		opt(op)
+	}
+
+	result, err := a.transport.Submit(op)
+	if err != nil {
+		return nil, err
+	}
+	success, ok := result.(*LookupObservablesOK)
+	if ok {
+		return success, nil
+	}
+	// unexpected success response
+	// safeguard: normally, absent a default response, unknown success responses return an error above: so this is a codegen issue
+	msg := fmt.Sprintf("unexpected success response for LookupObservables: API contract not enforced by server. Client expected to get an error, but got: %T", result)
 	panic(msg)
 }
 

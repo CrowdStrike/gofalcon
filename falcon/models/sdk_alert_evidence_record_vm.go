@@ -7,6 +7,7 @@ package models
 
 import (
 	"context"
+	"strconv"
 
 	"github.com/go-openapi/errors"
 	"github.com/go-openapi/strfmt"
@@ -26,6 +27,9 @@ type SdkAlertEvidenceRecordVM struct {
 	// selector
 	// Required: true
 	Selector *SdkAlertEvidenceSelector `json:"selector"`
+
+	// sources
+	Sources []*SdkEvidenceSourceVM `json:"sources"`
 }
 
 // Validate validates this sdk alert evidence record VM
@@ -37,6 +41,10 @@ func (m *SdkAlertEvidenceRecordVM) Validate(formats strfmt.Registry) error {
 	}
 
 	if err := m.validateSelector(formats); err != nil {
+		res = append(res, err)
+	}
+
+	if err := m.validateSources(formats); err != nil {
 		res = append(res, err)
 	}
 
@@ -75,11 +83,41 @@ func (m *SdkAlertEvidenceRecordVM) validateSelector(formats strfmt.Registry) err
 	return nil
 }
 
+func (m *SdkAlertEvidenceRecordVM) validateSources(formats strfmt.Registry) error {
+	if swag.IsZero(m.Sources) { // not required
+		return nil
+	}
+
+	for i := 0; i < len(m.Sources); i++ {
+		if swag.IsZero(m.Sources[i]) { // not required
+			continue
+		}
+
+		if m.Sources[i] != nil {
+			if err := m.Sources[i].Validate(formats); err != nil {
+				if ve, ok := err.(*errors.Validation); ok {
+					return ve.ValidateName("sources" + "." + strconv.Itoa(i))
+				} else if ce, ok := err.(*errors.CompositeError); ok {
+					return ce.ValidateName("sources" + "." + strconv.Itoa(i))
+				}
+				return err
+			}
+		}
+
+	}
+
+	return nil
+}
+
 // ContextValidate validate this sdk alert evidence record VM based on the context it is used
 func (m *SdkAlertEvidenceRecordVM) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
 	var res []error
 
 	if err := m.contextValidateSelector(ctx, formats); err != nil {
+		res = append(res, err)
+	}
+
+	if err := m.contextValidateSources(ctx, formats); err != nil {
 		res = append(res, err)
 	}
 
@@ -101,6 +139,31 @@ func (m *SdkAlertEvidenceRecordVM) contextValidateSelector(ctx context.Context, 
 			}
 			return err
 		}
+	}
+
+	return nil
+}
+
+func (m *SdkAlertEvidenceRecordVM) contextValidateSources(ctx context.Context, formats strfmt.Registry) error {
+
+	for i := 0; i < len(m.Sources); i++ {
+
+		if m.Sources[i] != nil {
+
+			if swag.IsZero(m.Sources[i]) { // not required
+				return nil
+			}
+
+			if err := m.Sources[i].ContextValidate(ctx, formats); err != nil {
+				if ve, ok := err.(*errors.Validation); ok {
+					return ve.ValidateName("sources" + "." + strconv.Itoa(i))
+				} else if ce, ok := err.(*errors.CompositeError); ok {
+					return ce.ValidateName("sources" + "." + strconv.Itoa(i))
+				}
+				return err
+			}
+		}
+
 	}
 
 	return nil

@@ -40,6 +40,8 @@ type ClientService interface {
 
 	EntitiesRuleVersionsDeleteV1(params *EntitiesRuleVersionsDeleteV1Params, opts ...ClientOption) (*EntitiesRuleVersionsDeleteV1OK, error)
 
+	EntitiesRuleVersionsAnomalyTrainPostV1(params *EntitiesRuleVersionsAnomalyTrainPostV1Params, opts ...ClientOption) (*EntitiesRuleVersionsAnomalyTrainPostV1OK, error)
+
 	EntitiesRuleVersionsExportPostV1(params *EntitiesRuleVersionsExportPostV1Params, opts ...ClientOption) (*EntitiesRuleVersionsExportPostV1OK, error)
 
 	EntitiesRuleVersionsImportPostV1(params *EntitiesRuleVersionsImportPostV1Params, opts ...ClientOption) (*EntitiesRuleVersionsImportPostV1OK, error)
@@ -256,6 +258,44 @@ func (a *Client) EntitiesRuleVersionsDeleteV1(params *EntitiesRuleVersionsDelete
 	// unexpected success response
 	// safeguard: normally, absent a default response, unknown success responses return an error above: so this is a codegen issue
 	msg := fmt.Sprintf("unexpected success response for entities.rule-versions.delete.v1: API contract not enforced by server. Client expected to get an error, but got: %T", result)
+	panic(msg)
+}
+
+/*
+EntitiesRuleVersionsAnomalyTrainPostV1 queues anomaly rule versions for training only rule versions that meet all of the following prerequisites are eligible 1 the rule type is anomaly 2 the rule version status is training required any p a t c h to an anomaly rule that produces a newly published version resets its status to training required and the version must be re trained via this endpoint before it can become active on success queued rule versions transition training required training enqueued training active or training failed if training does not succeed versions in training failed are not eligible for re training here p a t c h the rule to publish a new version to recover supply either ids specific rule version i ds or train all true every eligible version for the caller s c ID supplying both returns a 400 validation error and requesting a specific ID that is not eligible returns 404
+*/
+func (a *Client) EntitiesRuleVersionsAnomalyTrainPostV1(params *EntitiesRuleVersionsAnomalyTrainPostV1Params, opts ...ClientOption) (*EntitiesRuleVersionsAnomalyTrainPostV1OK, error) {
+	// TODO: Validate the params before sending
+	if params == nil {
+		params = NewEntitiesRuleVersionsAnomalyTrainPostV1Params()
+	}
+	op := &runtime.ClientOperation{
+		ID:                 "entities.rule-versions_anomaly_train.post.v1",
+		Method:             "POST",
+		PathPattern:        "/correlation-rules/entities/rule-versions/anomaly/train/v1",
+		ProducesMediaTypes: []string{"application/json"},
+		ConsumesMediaTypes: []string{"application/json"},
+		Schemes:            []string{"http", "https"},
+		Params:             params,
+		Reader:             &EntitiesRuleVersionsAnomalyTrainPostV1Reader{formats: a.formats},
+		Context:            params.Context,
+		Client:             params.HTTPClient,
+	}
+	for _, opt := range opts {
+		opt(op)
+	}
+
+	result, err := a.transport.Submit(op)
+	if err != nil {
+		return nil, err
+	}
+	success, ok := result.(*EntitiesRuleVersionsAnomalyTrainPostV1OK)
+	if ok {
+		return success, nil
+	}
+	// unexpected success response
+	// safeguard: normally, absent a default response, unknown success responses return an error above: so this is a codegen issue
+	msg := fmt.Sprintf("unexpected success response for entities.rule-versions_anomaly_train.post.v1: API contract not enforced by server. Client expected to get an error, but got: %T", result)
 	panic(msg)
 }
 

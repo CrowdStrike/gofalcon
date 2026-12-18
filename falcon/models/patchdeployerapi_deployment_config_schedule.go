@@ -20,7 +20,7 @@ import (
 // swagger:model patchdeployerapi.DeploymentConfigSchedule
 type PatchdeployerapiDeploymentConfigSchedule struct {
 
-	// Length of the deployment window in minutes (e.g. 240 for 4 hours). Minimum 30 minutes. Takes precedence over deployment_end_time when both are provided.
+	// Length of the deployment window in minutes (e.g. 240 for 4 hours). Minimum 30 minutes, or 60 minutes (1 hour) when long deployment windows are enabled for the customer. Maximum 1440 (24 hours) for Daily schedules, 10080 (7 days) for Weekly schedules, and 40320 (28 days) for Monthly and one-time schedules; maximums above 1440 apply only when long deployment windows are enabled for the customer and the deployment type (OS or app), otherwise 1440 applies to every schedule. Takes precedence over deployment_end_time when both are provided.
 	DeploymentDurationMinutes int32 `json:"deployment_duration_minutes,omitempty"`
 
 	// Time when deployments will begin (HH:MM:SS)

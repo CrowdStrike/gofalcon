@@ -71,7 +71,7 @@ type ApplyAgentTasksParams struct {
 
 	/* Body.
 
-	   The actions to queue on the agent, and an optional ttl in hours (default 72, 1-168). Each action is one of remove_browsing_data, close_all_windows, refresh_all_tabs or dispatch_notification; its args depend on the action type.
+	   The actions to queue on the agent, and an optional ttlHours (default 72, range 1-168). Each action is one of remove_browsing_data, close_all_windows, refresh_all_tabs or dispatch_notification; its args depend on the action type.
 	*/
 	Body *models.AgentTasksRequest
 

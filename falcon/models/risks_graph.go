@@ -28,6 +28,12 @@ type RisksGraph struct {
 	// is fallback
 	IsFallback bool `json:"is_fallback,omitempty"`
 
+	// omitted paths
+	OmittedPaths int32 `json:"omitted_paths,omitempty"`
+
+	// pivot vertex id
+	PivotVertexID string `json:"pivot_vertex_id,omitempty"`
+
 	// vertices
 	Vertices []*RisksVertex `json:"vertices"`
 }

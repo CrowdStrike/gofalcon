@@ -90,7 +90,7 @@ type AggregateDeploymentConfigsV1OK struct {
 	 */
 	XRateLimitRemaining int64
 
-	Payload []*models.MsaAggregationResult
+	Payload *models.PatchdeployerapiAggregatesResponse
 }
 
 // IsSuccess returns true when this aggregate deployment configs v1 o k response has a 2xx status code
@@ -131,7 +131,7 @@ func (o *AggregateDeploymentConfigsV1OK) String() string {
 	return fmt.Sprintf("[POST /patch-mgmt/aggregates/deployment-configs/v1][%d] aggregateDeploymentConfigsV1OK  %+v", 200, o.Payload)
 }
 
-func (o *AggregateDeploymentConfigsV1OK) GetPayload() []*models.MsaAggregationResult {
+func (o *AggregateDeploymentConfigsV1OK) GetPayload() *models.PatchdeployerapiAggregatesResponse {
 	return o.Payload
 }
 
@@ -166,8 +166,10 @@ func (o *AggregateDeploymentConfigsV1OK) readResponse(response runtime.ClientRes
 		o.XRateLimitRemaining = valxRateLimitRemaining
 	}
 
+	o.Payload = new(models.PatchdeployerapiAggregatesResponse)
+
 	// response payload
-	if err := consumer.Consume(response.Body(), &o.Payload); err != nil && err != io.EOF {
+	if err := consumer.Consume(response.Body(), o.Payload); err != nil && err != io.EOF {
 		return err
 	}
 

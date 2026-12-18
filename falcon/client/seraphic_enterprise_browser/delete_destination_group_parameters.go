@@ -63,7 +63,7 @@ type DeleteDestinationGroupParams struct {
 
 	/* ID.
 
-	   The resource ID.
+	   The ID of the destination group to delete.
 	*/
 	ID string
 

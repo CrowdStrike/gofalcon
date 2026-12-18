@@ -47,6 +47,10 @@ type SdkEvidenceVM struct {
 	// Required: true
 	HostGroupEvidence *SdkHostGroupEvidenceVM `json:"host_group_evidence"`
 
+	// investigations
+	// Required: true
+	Investigations *SdkInvestigationEvidenceVM `json:"investigations"`
+
 	// leads
 	// Required: true
 	Leads *SdkLeadEvidenceVM `json:"leads"`
@@ -89,6 +93,10 @@ func (m *SdkEvidenceVM) Validate(formats strfmt.Registry) error {
 	}
 
 	if err := m.validateHostGroupEvidence(formats); err != nil {
+		res = append(res, err)
+	}
+
+	if err := m.validateInvestigations(formats); err != nil {
 		res = append(res, err)
 	}
 
@@ -250,6 +258,26 @@ func (m *SdkEvidenceVM) validateHostGroupEvidence(formats strfmt.Registry) error
 	return nil
 }
 
+func (m *SdkEvidenceVM) validateInvestigations(formats strfmt.Registry) error {
+
+	if err := validate.Required("investigations", "body", m.Investigations); err != nil {
+		return err
+	}
+
+	if m.Investigations != nil {
+		if err := m.Investigations.Validate(formats); err != nil {
+			if ve, ok := err.(*errors.Validation); ok {
+				return ve.ValidateName("investigations")
+			} else if ce, ok := err.(*errors.CompositeError); ok {
+				return ce.ValidateName("investigations")
+			}
+			return err
+		}
+	}
+
+	return nil
+}
+
 func (m *SdkEvidenceVM) validateLeads(formats strfmt.Registry) error {
 
 	if err := validate.Required("leads", "body", m.Leads); err != nil {
@@ -339,6 +367,10 @@ func (m *SdkEvidenceVM) ContextValidate(ctx context.Context, formats strfmt.Regi
 	}
 
 	if err := m.contextValidateHostGroupEvidence(ctx, formats); err != nil {
+		res = append(res, err)
+	}
+
+	if err := m.contextValidateInvestigations(ctx, formats); err != nil {
 		res = append(res, err)
 	}
 
@@ -471,6 +503,23 @@ func (m *SdkEvidenceVM) contextValidateHostGroupEvidence(ctx context.Context, fo
 				return ve.ValidateName("host_group_evidence")
 			} else if ce, ok := err.(*errors.CompositeError); ok {
 				return ce.ValidateName("host_group_evidence")
+			}
+			return err
+		}
+	}
+
+	return nil
+}
+
+func (m *SdkEvidenceVM) contextValidateInvestigations(ctx context.Context, formats strfmt.Registry) error {
+
+	if m.Investigations != nil {
+
+		if err := m.Investigations.ContextValidate(ctx, formats); err != nil {
+			if ve, ok := err.(*errors.Validation); ok {
+				return ve.ValidateName("investigations")
+			} else if ce, ok := err.(*errors.CompositeError); ok {
+				return ce.ValidateName("investigations")
 			}
 			return err
 		}

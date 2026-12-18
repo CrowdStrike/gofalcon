@@ -30,6 +30,8 @@ type ClientOption func(*runtime.ClientOperation)
 
 // ClientService is the interface for Client methods
 type ClientService interface {
+	CreateScansMixin0(params *CreateScansMixin0Params, opts ...ClientOption) (*CreateScansMixin0OK, error)
+
 	CreateSchedules(params *CreateSchedulesParams, opts ...ClientOption) (*CreateSchedulesOK, error)
 
 	DeleteSchedules(params *DeleteSchedulesParams, opts ...ClientOption) (*DeleteSchedulesOK, error)
@@ -47,6 +49,46 @@ type ClientService interface {
 	UpdateSchedules(params *UpdateSchedulesParams, opts ...ClientOption) (*UpdateSchedulesOK, error)
 
 	SetTransport(transport runtime.ClientTransport)
+}
+
+/*
+CreateScansMixin0 creates on demand scans
+
+Creates one on-demand scan per resource, for an explicit list of asset IDs. Each asset ID must belong to the customer and be of a service type the scan product supports for the customer, or its resource is rejected with an error that names the asset. Per-asset scan outcomes are available from scan-results.
+*/
+func (a *Client) CreateScansMixin0(params *CreateScansMixin0Params, opts ...ClientOption) (*CreateScansMixin0OK, error) {
+	// TODO: Validate the params before sending
+	if params == nil {
+		params = NewCreateScansMixin0Params()
+	}
+	op := &runtime.ClientOperation{
+		ID:                 "create-scansMixin0",
+		Method:             "POST",
+		PathPattern:        "/agentless-scanning/entities/scans/v1",
+		ProducesMediaTypes: []string{"application/json"},
+		ConsumesMediaTypes: []string{"application/json"},
+		Schemes:            []string{"http", "https"},
+		Params:             params,
+		Reader:             &CreateScansMixin0Reader{formats: a.formats},
+		Context:            params.Context,
+		Client:             params.HTTPClient,
+	}
+	for _, opt := range opts {
+		opt(op)
+	}
+
+	result, err := a.transport.Submit(op)
+	if err != nil {
+		return nil, err
+	}
+	success, ok := result.(*CreateScansMixin0OK)
+	if ok {
+		return success, nil
+	}
+	// unexpected success response
+	// safeguard: normally, absent a default response, unknown success responses return an error above: so this is a codegen issue
+	msg := fmt.Sprintf("unexpected success response for create-scansMixin0: API contract not enforced by server. Client expected to get an error, but got: %T", result)
+	panic(msg)
 }
 
 /*

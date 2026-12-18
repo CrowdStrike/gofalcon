@@ -22,6 +22,9 @@ type GcpAgentlessScanningUserInputs struct {
 	// custom network
 	CustomNetwork *GcpNetworkConfig `json:"custom_network,omitempty"`
 
+	// dspm service permissions
+	DspmServicePermissions map[string]bool `json:"dspm_service_permissions,omitempty"`
+
 	// host project id
 	HostProjectID string `json:"host_project_id,omitempty"`
 

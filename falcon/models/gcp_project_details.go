@@ -29,6 +29,9 @@ type GcpProjectDetails struct {
 	// dspm status
 	DspmStatus string `json:"dspm_status,omitempty"`
 
+	// entity id
+	EntityID string `json:"entity_id,omitempty"`
+
 	// google workspace status
 	GoogleWorkspaceStatus string `json:"google_workspace_status,omitempty"`
 

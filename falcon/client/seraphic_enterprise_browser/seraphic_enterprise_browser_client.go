@@ -40,6 +40,10 @@ type ClientService interface {
 
 	CombinedQueryAgents(params *CombinedQueryAgentsParams, opts ...ClientOption) (*CombinedQueryAgentsOK, error)
 
+	CombinedQueryAuditLogEntries(params *CombinedQueryAuditLogEntriesParams, opts ...ClientOption) (*CombinedQueryAuditLogEntriesOK, error)
+
+	CombinedQueryBrowserExtensions(params *CombinedQueryBrowserExtensionsParams, opts ...ClientOption) (*CombinedQueryBrowserExtensionsOK, error)
+
 	CreateDestinationGroup(params *CreateDestinationGroupParams, opts ...ClientOption) (*CreateDestinationGroupCreated, error)
 
 	CreateSensitiveDataProfile(params *CreateSensitiveDataProfileParams, opts ...ClientOption) (*CreateSensitiveDataProfileCreated, error)
@@ -50,11 +54,15 @@ type ClientService interface {
 
 	DeleteSensitiveDataProfile(params *DeleteSensitiveDataProfileParams, opts ...ClientOption) (*DeleteSensitiveDataProfileOK, error)
 
+	DeleteSensitiveDataProfiles(params *DeleteSensitiveDataProfilesParams, opts ...ClientOption) (*DeleteSensitiveDataProfilesOK, error)
+
 	DeleteURLDomainList(params *DeleteURLDomainListParams, opts ...ClientOption) (*DeleteURLDomainListOK, error)
 
 	GetAgents(params *GetAgentsParams, opts ...ClientOption) (*GetAgentsOK, error)
 
-	GetAuditLogsMixin0(params *GetAuditLogsMixin0Params, opts ...ClientOption) (*GetAuditLogsMixin0OK, error)
+	GetAuditLogEntries(params *GetAuditLogEntriesParams, opts ...ClientOption) (*GetAuditLogEntriesOK, error)
+
+	GetBrowserExtensions(params *GetBrowserExtensionsParams, opts ...ClientOption) (*GetBrowserExtensionsOK, error)
 
 	GetDestinationGroups(params *GetDestinationGroupsParams, opts ...ClientOption) (*GetDestinationGroupsOK, error)
 
@@ -70,15 +78,19 @@ type ClientService interface {
 
 	QueryAgents(params *QueryAgentsParams, opts ...ClientOption) (*QueryAgentsOK, error)
 
+	QueryAuditLogEntries(params *QueryAuditLogEntriesParams, opts ...ClientOption) (*QueryAuditLogEntriesOK, error)
+
+	QueryBrowserExtensions(params *QueryBrowserExtensionsParams, opts ...ClientOption) (*QueryBrowserExtensionsOK, error)
+
 	QueryDestinationGroups(params *QueryDestinationGroupsParams, opts ...ClientOption) (*QueryDestinationGroupsOK, error)
 
-	QueryRulesMixin0(params *QueryRulesMixin0Params, opts ...ClientOption) (*QueryRulesMixin0OK, error)
+	QueryRulesByCategory(params *QueryRulesByCategoryParams, opts ...ClientOption) (*QueryRulesByCategoryOK, error)
 
 	QuerySensitiveDataProfiles(params *QuerySensitiveDataProfilesParams, opts ...ClientOption) (*QuerySensitiveDataProfilesOK, error)
 
-	UpdateDestinationGroup(params *UpdateDestinationGroupParams, opts ...ClientOption) (*UpdateDestinationGroupOK, error)
+	UpdateBrowserRule(params *UpdateBrowserRuleParams, opts ...ClientOption) (*UpdateBrowserRuleOK, error)
 
-	UpdateRuleMixin0(params *UpdateRuleMixin0Params, opts ...ClientOption) (*UpdateRuleMixin0OK, error)
+	UpdateDestinationGroup(params *UpdateDestinationGroupParams, opts ...ClientOption) (*UpdateDestinationGroupOK, error)
 
 	UpdateSensitiveDataProfile(params *UpdateSensitiveDataProfileParams, opts ...ClientOption) (*UpdateSensitiveDataProfileOK, error)
 
@@ -210,7 +222,7 @@ func (a *Client) ClassifyDomains(params *ClassifyDomainsParams, opts ...ClientOp
 	op := &runtime.ClientOperation{
 		ID:                 "ClassifyDomains",
 		Method:             "POST",
-		PathPattern:        "/seraphic-enterprise-browser/combined/domain-classifications/v1",
+		PathPattern:        "/seraphic-enterprise-browser/entities/domain-classifications/v1",
 		ProducesMediaTypes: []string{"application/json"},
 		ConsumesMediaTypes: []string{"application/json"},
 		Schemes:            []string{"http", "https"},
@@ -272,6 +284,82 @@ func (a *Client) CombinedQueryAgents(params *CombinedQueryAgentsParams, opts ...
 	// unexpected success response
 	// safeguard: normally, absent a default response, unknown success responses return an error above: so this is a codegen issue
 	msg := fmt.Sprintf("unexpected success response for CombinedQueryAgents: API contract not enforced by server. Client expected to get an error, but got: %T", result)
+	panic(msg)
+}
+
+/*
+CombinedQueryAuditLogEntries queries audit logs and return their details in a single call
+*/
+func (a *Client) CombinedQueryAuditLogEntries(params *CombinedQueryAuditLogEntriesParams, opts ...ClientOption) (*CombinedQueryAuditLogEntriesOK, error) {
+	// TODO: Validate the params before sending
+	if params == nil {
+		params = NewCombinedQueryAuditLogEntriesParams()
+	}
+	op := &runtime.ClientOperation{
+		ID:                 "CombinedQueryAuditLogEntries",
+		Method:             "POST",
+		PathPattern:        "/seraphic-enterprise-browser/combined/audit-logs/v1",
+		ProducesMediaTypes: []string{"application/json"},
+		ConsumesMediaTypes: []string{"application/json"},
+		Schemes:            []string{"http", "https"},
+		Params:             params,
+		Reader:             &CombinedQueryAuditLogEntriesReader{formats: a.formats},
+		Context:            params.Context,
+		Client:             params.HTTPClient,
+	}
+	for _, opt := range opts {
+		opt(op)
+	}
+
+	result, err := a.transport.Submit(op)
+	if err != nil {
+		return nil, err
+	}
+	success, ok := result.(*CombinedQueryAuditLogEntriesOK)
+	if ok {
+		return success, nil
+	}
+	// unexpected success response
+	// safeguard: normally, absent a default response, unknown success responses return an error above: so this is a codegen issue
+	msg := fmt.Sprintf("unexpected success response for CombinedQueryAuditLogEntries: API contract not enforced by server. Client expected to get an error, but got: %T", result)
+	panic(msg)
+}
+
+/*
+CombinedQueryBrowserExtensions queries browser extensions and return their details in a single call
+*/
+func (a *Client) CombinedQueryBrowserExtensions(params *CombinedQueryBrowserExtensionsParams, opts ...ClientOption) (*CombinedQueryBrowserExtensionsOK, error) {
+	// TODO: Validate the params before sending
+	if params == nil {
+		params = NewCombinedQueryBrowserExtensionsParams()
+	}
+	op := &runtime.ClientOperation{
+		ID:                 "CombinedQueryBrowserExtensions",
+		Method:             "POST",
+		PathPattern:        "/seraphic-enterprise-browser/combined/browser-extensions/v1",
+		ProducesMediaTypes: []string{"application/json"},
+		ConsumesMediaTypes: []string{"application/json"},
+		Schemes:            []string{"http", "https"},
+		Params:             params,
+		Reader:             &CombinedQueryBrowserExtensionsReader{formats: a.formats},
+		Context:            params.Context,
+		Client:             params.HTTPClient,
+	}
+	for _, opt := range opts {
+		opt(op)
+	}
+
+	result, err := a.transport.Submit(op)
+	if err != nil {
+		return nil, err
+	}
+	success, ok := result.(*CombinedQueryBrowserExtensionsOK)
+	if ok {
+		return success, nil
+	}
+	// unexpected success response
+	// safeguard: normally, absent a default response, unknown success responses return an error above: so this is a codegen issue
+	msg := fmt.Sprintf("unexpected success response for CombinedQueryBrowserExtensions: API contract not enforced by server. Client expected to get an error, but got: %T", result)
 	panic(msg)
 }
 
@@ -466,6 +554,44 @@ func (a *Client) DeleteSensitiveDataProfile(params *DeleteSensitiveDataProfilePa
 }
 
 /*
+DeleteSensitiveDataProfiles deletes sensitive data profiles by ID
+*/
+func (a *Client) DeleteSensitiveDataProfiles(params *DeleteSensitiveDataProfilesParams, opts ...ClientOption) (*DeleteSensitiveDataProfilesOK, error) {
+	// TODO: Validate the params before sending
+	if params == nil {
+		params = NewDeleteSensitiveDataProfilesParams()
+	}
+	op := &runtime.ClientOperation{
+		ID:                 "DeleteSensitiveDataProfiles",
+		Method:             "DELETE",
+		PathPattern:        "/seraphic-enterprise-browser/entities/sensitive-data-profiles/v2",
+		ProducesMediaTypes: []string{"application/json"},
+		ConsumesMediaTypes: []string{"application/json"},
+		Schemes:            []string{"http", "https"},
+		Params:             params,
+		Reader:             &DeleteSensitiveDataProfilesReader{formats: a.formats},
+		Context:            params.Context,
+		Client:             params.HTTPClient,
+	}
+	for _, opt := range opts {
+		opt(op)
+	}
+
+	result, err := a.transport.Submit(op)
+	if err != nil {
+		return nil, err
+	}
+	success, ok := result.(*DeleteSensitiveDataProfilesOK)
+	if ok {
+		return success, nil
+	}
+	// unexpected success response
+	// safeguard: normally, absent a default response, unknown success responses return an error above: so this is a codegen issue
+	msg := fmt.Sprintf("unexpected success response for DeleteSensitiveDataProfiles: API contract not enforced by server. Client expected to get an error, but got: %T", result)
+	panic(msg)
+}
+
+/*
 DeleteURLDomainList deletes u r ls and domains from an integration list
 */
 func (a *Client) DeleteURLDomainList(params *DeleteURLDomainListParams, opts ...ClientOption) (*DeleteURLDomainListOK, error) {
@@ -542,22 +668,22 @@ func (a *Client) GetAgents(params *GetAgentsParams, opts ...ClientOption) (*GetA
 }
 
 /*
-GetAuditLogsMixin0 retrieves audit log entries by ID
+GetAuditLogEntries retrieves audit log entries by ID
 */
-func (a *Client) GetAuditLogsMixin0(params *GetAuditLogsMixin0Params, opts ...ClientOption) (*GetAuditLogsMixin0OK, error) {
+func (a *Client) GetAuditLogEntries(params *GetAuditLogEntriesParams, opts ...ClientOption) (*GetAuditLogEntriesOK, error) {
 	// TODO: Validate the params before sending
 	if params == nil {
-		params = NewGetAuditLogsMixin0Params()
+		params = NewGetAuditLogEntriesParams()
 	}
 	op := &runtime.ClientOperation{
-		ID:                 "GetAuditLogsMixin0",
+		ID:                 "GetAuditLogEntries",
 		Method:             "GET",
 		PathPattern:        "/seraphic-enterprise-browser/entities/audit-logs/v1",
 		ProducesMediaTypes: []string{"application/json"},
 		ConsumesMediaTypes: []string{"application/json"},
 		Schemes:            []string{"http", "https"},
 		Params:             params,
-		Reader:             &GetAuditLogsMixin0Reader{formats: a.formats},
+		Reader:             &GetAuditLogEntriesReader{formats: a.formats},
 		Context:            params.Context,
 		Client:             params.HTTPClient,
 	}
@@ -569,13 +695,51 @@ func (a *Client) GetAuditLogsMixin0(params *GetAuditLogsMixin0Params, opts ...Cl
 	if err != nil {
 		return nil, err
 	}
-	success, ok := result.(*GetAuditLogsMixin0OK)
+	success, ok := result.(*GetAuditLogEntriesOK)
 	if ok {
 		return success, nil
 	}
 	// unexpected success response
 	// safeguard: normally, absent a default response, unknown success responses return an error above: so this is a codegen issue
-	msg := fmt.Sprintf("unexpected success response for GetAuditLogsMixin0: API contract not enforced by server. Client expected to get an error, but got: %T", result)
+	msg := fmt.Sprintf("unexpected success response for GetAuditLogEntries: API contract not enforced by server. Client expected to get an error, but got: %T", result)
+	panic(msg)
+}
+
+/*
+GetBrowserExtensions retrieves browser extensions by ID an ID that does not resolve is reported in errors with code 404
+*/
+func (a *Client) GetBrowserExtensions(params *GetBrowserExtensionsParams, opts ...ClientOption) (*GetBrowserExtensionsOK, error) {
+	// TODO: Validate the params before sending
+	if params == nil {
+		params = NewGetBrowserExtensionsParams()
+	}
+	op := &runtime.ClientOperation{
+		ID:                 "GetBrowserExtensions",
+		Method:             "GET",
+		PathPattern:        "/seraphic-enterprise-browser/entities/browser-extensions/v1",
+		ProducesMediaTypes: []string{"application/json"},
+		ConsumesMediaTypes: []string{"application/json"},
+		Schemes:            []string{"http", "https"},
+		Params:             params,
+		Reader:             &GetBrowserExtensionsReader{formats: a.formats},
+		Context:            params.Context,
+		Client:             params.HTTPClient,
+	}
+	for _, opt := range opts {
+		opt(op)
+	}
+
+	result, err := a.transport.Submit(op)
+	if err != nil {
+		return nil, err
+	}
+	success, ok := result.(*GetBrowserExtensionsOK)
+	if ok {
+		return success, nil
+	}
+	// unexpected success response
+	// safeguard: normally, absent a default response, unknown success responses return an error above: so this is a codegen issue
+	msg := fmt.Sprintf("unexpected success response for GetBrowserExtensions: API contract not enforced by server. Client expected to get an error, but got: %T", result)
 	panic(msg)
 }
 
@@ -846,6 +1010,82 @@ func (a *Client) QueryAgents(params *QueryAgentsParams, opts ...ClientOption) (*
 }
 
 /*
+QueryAuditLogEntries queries audit log i ds by filter sort and pagination
+*/
+func (a *Client) QueryAuditLogEntries(params *QueryAuditLogEntriesParams, opts ...ClientOption) (*QueryAuditLogEntriesOK, error) {
+	// TODO: Validate the params before sending
+	if params == nil {
+		params = NewQueryAuditLogEntriesParams()
+	}
+	op := &runtime.ClientOperation{
+		ID:                 "QueryAuditLogEntries",
+		Method:             "POST",
+		PathPattern:        "/seraphic-enterprise-browser/queries/audit-logs/v1",
+		ProducesMediaTypes: []string{"application/json"},
+		ConsumesMediaTypes: []string{"application/json"},
+		Schemes:            []string{"http", "https"},
+		Params:             params,
+		Reader:             &QueryAuditLogEntriesReader{formats: a.formats},
+		Context:            params.Context,
+		Client:             params.HTTPClient,
+	}
+	for _, opt := range opts {
+		opt(op)
+	}
+
+	result, err := a.transport.Submit(op)
+	if err != nil {
+		return nil, err
+	}
+	success, ok := result.(*QueryAuditLogEntriesOK)
+	if ok {
+		return success, nil
+	}
+	// unexpected success response
+	// safeguard: normally, absent a default response, unknown success responses return an error above: so this is a codegen issue
+	msg := fmt.Sprintf("unexpected success response for QueryAuditLogEntries: API contract not enforced by server. Client expected to get an error, but got: %T", result)
+	panic(msg)
+}
+
+/*
+QueryBrowserExtensions queries browser extension i ds by filter sort and pagination
+*/
+func (a *Client) QueryBrowserExtensions(params *QueryBrowserExtensionsParams, opts ...ClientOption) (*QueryBrowserExtensionsOK, error) {
+	// TODO: Validate the params before sending
+	if params == nil {
+		params = NewQueryBrowserExtensionsParams()
+	}
+	op := &runtime.ClientOperation{
+		ID:                 "QueryBrowserExtensions",
+		Method:             "POST",
+		PathPattern:        "/seraphic-enterprise-browser/queries/browser-extensions/v1",
+		ProducesMediaTypes: []string{"application/json"},
+		ConsumesMediaTypes: []string{"application/json"},
+		Schemes:            []string{"http", "https"},
+		Params:             params,
+		Reader:             &QueryBrowserExtensionsReader{formats: a.formats},
+		Context:            params.Context,
+		Client:             params.HTTPClient,
+	}
+	for _, opt := range opts {
+		opt(op)
+	}
+
+	result, err := a.transport.Submit(op)
+	if err != nil {
+		return nil, err
+	}
+	success, ok := result.(*QueryBrowserExtensionsOK)
+	if ok {
+		return success, nil
+	}
+	// unexpected success response
+	// safeguard: normally, absent a default response, unknown success responses return an error above: so this is a codegen issue
+	msg := fmt.Sprintf("unexpected success response for QueryBrowserExtensions: API contract not enforced by server. Client expected to get an error, but got: %T", result)
+	panic(msg)
+}
+
+/*
 QueryDestinationGroups queries destination groups by filter sort and pagination
 */
 func (a *Client) QueryDestinationGroups(params *QueryDestinationGroupsParams, opts ...ClientOption) (*QueryDestinationGroupsOK, error) {
@@ -884,22 +1124,22 @@ func (a *Client) QueryDestinationGroups(params *QueryDestinationGroupsParams, op
 }
 
 /*
-QueryRulesMixin0 queries rules within a category by filter sort and pagination
+QueryRulesByCategory queries rules within a category by filter sort and pagination
 */
-func (a *Client) QueryRulesMixin0(params *QueryRulesMixin0Params, opts ...ClientOption) (*QueryRulesMixin0OK, error) {
+func (a *Client) QueryRulesByCategory(params *QueryRulesByCategoryParams, opts ...ClientOption) (*QueryRulesByCategoryOK, error) {
 	// TODO: Validate the params before sending
 	if params == nil {
-		params = NewQueryRulesMixin0Params()
+		params = NewQueryRulesByCategoryParams()
 	}
 	op := &runtime.ClientOperation{
-		ID:                 "QueryRulesMixin0",
+		ID:                 "QueryRulesByCategory",
 		Method:             "POST",
 		PathPattern:        "/seraphic-enterprise-browser/queries/rules/v1",
 		ProducesMediaTypes: []string{"application/json"},
 		ConsumesMediaTypes: []string{"application/json"},
 		Schemes:            []string{"http", "https"},
 		Params:             params,
-		Reader:             &QueryRulesMixin0Reader{formats: a.formats},
+		Reader:             &QueryRulesByCategoryReader{formats: a.formats},
 		Context:            params.Context,
 		Client:             params.HTTPClient,
 	}
@@ -911,13 +1151,13 @@ func (a *Client) QueryRulesMixin0(params *QueryRulesMixin0Params, opts ...Client
 	if err != nil {
 		return nil, err
 	}
-	success, ok := result.(*QueryRulesMixin0OK)
+	success, ok := result.(*QueryRulesByCategoryOK)
 	if ok {
 		return success, nil
 	}
 	// unexpected success response
 	// safeguard: normally, absent a default response, unknown success responses return an error above: so this is a codegen issue
-	msg := fmt.Sprintf("unexpected success response for QueryRulesMixin0: API contract not enforced by server. Client expected to get an error, but got: %T", result)
+	msg := fmt.Sprintf("unexpected success response for QueryRulesByCategory: API contract not enforced by server. Client expected to get an error, but got: %T", result)
 	panic(msg)
 }
 
@@ -960,6 +1200,44 @@ func (a *Client) QuerySensitiveDataProfiles(params *QuerySensitiveDataProfilesPa
 }
 
 /*
+UpdateBrowserRule partials update a rule extensions targets destination groups status
+*/
+func (a *Client) UpdateBrowserRule(params *UpdateBrowserRuleParams, opts ...ClientOption) (*UpdateBrowserRuleOK, error) {
+	// TODO: Validate the params before sending
+	if params == nil {
+		params = NewUpdateBrowserRuleParams()
+	}
+	op := &runtime.ClientOperation{
+		ID:                 "UpdateBrowserRule",
+		Method:             "PATCH",
+		PathPattern:        "/seraphic-enterprise-browser/entities/rules/v1",
+		ProducesMediaTypes: []string{"application/json"},
+		ConsumesMediaTypes: []string{"application/json"},
+		Schemes:            []string{"http", "https"},
+		Params:             params,
+		Reader:             &UpdateBrowserRuleReader{formats: a.formats},
+		Context:            params.Context,
+		Client:             params.HTTPClient,
+	}
+	for _, opt := range opts {
+		opt(op)
+	}
+
+	result, err := a.transport.Submit(op)
+	if err != nil {
+		return nil, err
+	}
+	success, ok := result.(*UpdateBrowserRuleOK)
+	if ok {
+		return success, nil
+	}
+	// unexpected success response
+	// safeguard: normally, absent a default response, unknown success responses return an error above: so this is a codegen issue
+	msg := fmt.Sprintf("unexpected success response for UpdateBrowserRule: API contract not enforced by server. Client expected to get an error, but got: %T", result)
+	panic(msg)
+}
+
+/*
 UpdateDestinationGroup partials update a destination group
 */
 func (a *Client) UpdateDestinationGroup(params *UpdateDestinationGroupParams, opts ...ClientOption) (*UpdateDestinationGroupOK, error) {
@@ -994,44 +1272,6 @@ func (a *Client) UpdateDestinationGroup(params *UpdateDestinationGroupParams, op
 	// unexpected success response
 	// safeguard: normally, absent a default response, unknown success responses return an error above: so this is a codegen issue
 	msg := fmt.Sprintf("unexpected success response for UpdateDestinationGroup: API contract not enforced by server. Client expected to get an error, but got: %T", result)
-	panic(msg)
-}
-
-/*
-UpdateRuleMixin0 partials update a rule extensions targets destination groups status
-*/
-func (a *Client) UpdateRuleMixin0(params *UpdateRuleMixin0Params, opts ...ClientOption) (*UpdateRuleMixin0OK, error) {
-	// TODO: Validate the params before sending
-	if params == nil {
-		params = NewUpdateRuleMixin0Params()
-	}
-	op := &runtime.ClientOperation{
-		ID:                 "UpdateRuleMixin0",
-		Method:             "PATCH",
-		PathPattern:        "/seraphic-enterprise-browser/entities/rules/v1",
-		ProducesMediaTypes: []string{"application/json"},
-		ConsumesMediaTypes: []string{"application/json"},
-		Schemes:            []string{"http", "https"},
-		Params:             params,
-		Reader:             &UpdateRuleMixin0Reader{formats: a.formats},
-		Context:            params.Context,
-		Client:             params.HTTPClient,
-	}
-	for _, opt := range opts {
-		opt(op)
-	}
-
-	result, err := a.transport.Submit(op)
-	if err != nil {
-		return nil, err
-	}
-	success, ok := result.(*UpdateRuleMixin0OK)
-	if ok {
-		return success, nil
-	}
-	// unexpected success response
-	// safeguard: normally, absent a default response, unknown success responses return an error above: so this is a codegen issue
-	msg := fmt.Sprintf("unexpected success response for UpdateRuleMixin0: API contract not enforced by server. Client expected to get an error, but got: %T", result)
 	panic(msg)
 }
 

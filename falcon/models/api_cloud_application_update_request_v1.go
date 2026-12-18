@@ -20,10 +20,10 @@ import (
 type APICloudApplicationUpdateRequestV1 struct {
 
 	// description
-	Description string `json:"description,omitempty"`
+	Description *string `json:"description,omitempty"`
 
 	// name
-	Name string `json:"name,omitempty"`
+	Name *string `json:"name,omitempty"`
 
 	// urls
 	Urls []*APIWebAppURL `json:"urls"`

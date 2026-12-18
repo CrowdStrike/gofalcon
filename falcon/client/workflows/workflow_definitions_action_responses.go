@@ -432,7 +432,7 @@ type WorkflowDefinitionsActionUnauthorized struct {
 	 */
 	XRateLimitRemaining int64
 
-	Payload *models.MsaReplyMetaOnly
+	Payload *models.DefinitionsMFADefinitionEntitiesResponse
 }
 
 // IsSuccess returns true when this workflow definitions action unauthorized response has a 2xx status code
@@ -473,7 +473,7 @@ func (o *WorkflowDefinitionsActionUnauthorized) String() string {
 	return fmt.Sprintf("[POST /workflows/entities/definition-actions/v1][%d] workflowDefinitionsActionUnauthorized  %+v", 401, o.Payload)
 }
 
-func (o *WorkflowDefinitionsActionUnauthorized) GetPayload() *models.MsaReplyMetaOnly {
+func (o *WorkflowDefinitionsActionUnauthorized) GetPayload() *models.DefinitionsMFADefinitionEntitiesResponse {
 	return o.Payload
 }
 
@@ -508,7 +508,7 @@ func (o *WorkflowDefinitionsActionUnauthorized) readResponse(response runtime.Cl
 		o.XRateLimitRemaining = valxRateLimitRemaining
 	}
 
-	o.Payload = new(models.MsaReplyMetaOnly)
+	o.Payload = new(models.DefinitionsMFADefinitionEntitiesResponse)
 
 	// response payload
 	if err := consumer.Consume(response.Body(), o.Payload); err != nil && err != io.EOF {

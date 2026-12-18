@@ -25,6 +25,9 @@ type ApidomainDynamicExecuteSearchRequestV1 struct {
 	// extra log fields
 	ExtraLogFields map[string]string `json:"extra_log_fields,omitempty"`
 
+	// next run interval
+	NextRunInterval *ApidomainNextRunIntervalV1 `json:"next_run_interval,omitempty"`
+
 	// repo or view
 	// Required: true
 	RepoOrView *string `json:"repo_or_view"`
@@ -45,6 +48,10 @@ type ApidomainDynamicExecuteSearchRequestV1 struct {
 func (m *ApidomainDynamicExecuteSearchRequestV1) Validate(formats strfmt.Registry) error {
 	var res []error
 
+	if err := m.validateNextRunInterval(formats); err != nil {
+		res = append(res, err)
+	}
+
 	if err := m.validateRepoOrView(formats); err != nil {
 		res = append(res, err)
 	}
@@ -60,6 +67,25 @@ func (m *ApidomainDynamicExecuteSearchRequestV1) Validate(formats strfmt.Registr
 	if len(res) > 0 {
 		return errors.CompositeValidationError(res...)
 	}
+	return nil
+}
+
+func (m *ApidomainDynamicExecuteSearchRequestV1) validateNextRunInterval(formats strfmt.Registry) error {
+	if swag.IsZero(m.NextRunInterval) { // not required
+		return nil
+	}
+
+	if m.NextRunInterval != nil {
+		if err := m.NextRunInterval.Validate(formats); err != nil {
+			if ve, ok := err.(*errors.Validation); ok {
+				return ve.ValidateName("next_run_interval")
+			} else if ce, ok := err.(*errors.CompositeError); ok {
+				return ce.ValidateName("next_run_interval")
+			}
+			return err
+		}
+	}
+
 	return nil
 }
 
@@ -90,8 +116,38 @@ func (m *ApidomainDynamicExecuteSearchRequestV1) validateSearchQueryArgs(formats
 	return nil
 }
 
-// ContextValidate validates this apidomain dynamic execute search request v1 based on context it is used
+// ContextValidate validate this apidomain dynamic execute search request v1 based on the context it is used
 func (m *ApidomainDynamicExecuteSearchRequestV1) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+	var res []error
+
+	if err := m.contextValidateNextRunInterval(ctx, formats); err != nil {
+		res = append(res, err)
+	}
+
+	if len(res) > 0 {
+		return errors.CompositeValidationError(res...)
+	}
+	return nil
+}
+
+func (m *ApidomainDynamicExecuteSearchRequestV1) contextValidateNextRunInterval(ctx context.Context, formats strfmt.Registry) error {
+
+	if m.NextRunInterval != nil {
+
+		if swag.IsZero(m.NextRunInterval) { // not required
+			return nil
+		}
+
+		if err := m.NextRunInterval.ContextValidate(ctx, formats); err != nil {
+			if ve, ok := err.(*errors.Validation); ok {
+				return ve.ValidateName("next_run_interval")
+			} else if ce, ok := err.(*errors.CompositeError); ok {
+				return ce.ValidateName("next_run_interval")
+			}
+			return err
+		}
+	}
+
 	return nil
 }
 

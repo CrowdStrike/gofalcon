@@ -62,12 +62,16 @@ type ClientService interface {
 
 	ContainersSensorCoverage(params *ContainersSensorCoverageParams, opts ...ClientOption) (*ContainersSensorCoverageOK, error)
 
+	// Deprecated: this operation has been deprecated and may be removed in a future release.
 	CreateAWSAccount(params *CreateAWSAccountParams, opts ...ClientOption) (*CreateAWSAccountCreated, *CreateAWSAccountMultiStatus, error)
 
+	// Deprecated: this operation has been deprecated and may be removed in a future release.
 	CreateAzureSubscription(params *CreateAzureSubscriptionParams, opts ...ClientOption) (*CreateAzureSubscriptionCreated, *CreateAzureSubscriptionMultiStatus, error)
 
+	// Deprecated: this operation has been deprecated and may be removed in a future release.
 	DeleteAWSAccountsMixin0(params *DeleteAWSAccountsMixin0Params, opts ...ClientOption) (*DeleteAWSAccountsMixin0OK, *DeleteAWSAccountsMixin0MultiStatus, error)
 
+	// Deprecated: this operation has been deprecated and may be removed in a future release.
 	DeleteAzureSubscription(params *DeleteAzureSubscriptionParams, opts ...ClientOption) (*DeleteAzureSubscriptionOK, *DeleteAzureSubscriptionMultiStatus, error)
 
 	DeploymentCombined(params *DeploymentCombinedParams, opts ...ClientOption) (*DeploymentCombinedOK, error)
@@ -84,22 +88,31 @@ type ClientService interface {
 
 	FindContainersCountAffectedByZeroDayVulnerabilities(params *FindContainersCountAffectedByZeroDayVulnerabilitiesParams, opts ...ClientOption) (*FindContainersCountAffectedByZeroDayVulnerabilitiesOK, error)
 
+	// Deprecated: this operation has been deprecated and may be removed in a future release.
 	GetAWSAccountsMixin0(params *GetAWSAccountsMixin0Params, opts ...ClientOption) (*GetAWSAccountsMixin0OK, *GetAWSAccountsMixin0MultiStatus, error)
 
+	// Deprecated: this operation has been deprecated and may be removed in a future release.
 	GetAzureInstallScript(params *GetAzureInstallScriptParams, opts ...ClientOption) (*GetAzureInstallScriptOK, *GetAzureInstallScriptMultiStatus, error)
 
+	// Deprecated: this operation has been deprecated and may be removed in a future release.
 	GetAzureTenantConfig(params *GetAzureTenantConfigParams, opts ...ClientOption) (*GetAzureTenantConfigOK, *GetAzureTenantConfigMultiStatus, error)
 
+	// Deprecated: this operation has been deprecated and may be removed in a future release.
 	GetAzureTenantIDs(params *GetAzureTenantIDsParams, opts ...ClientOption) (*GetAzureTenantIDsOK, *GetAzureTenantIDsMultiStatus, error)
 
+	// Deprecated: this operation has been deprecated and may be removed in a future release.
 	GetClusters(params *GetClustersParams, opts ...ClientOption) (*GetClustersOK, *GetClustersMultiStatus, error)
 
+	// Deprecated: this operation has been deprecated and may be removed in a future release.
 	GetCombinedCloudClusters(params *GetCombinedCloudClustersParams, opts ...ClientOption) (*GetCombinedCloudClustersOK, *GetCombinedCloudClustersMultiStatus, error)
 
+	// Deprecated: this operation has been deprecated and may be removed in a future release.
 	GetHelmValuesYaml(params *GetHelmValuesYamlParams, opts ...ClientOption) (*GetHelmValuesYamlOK, error)
 
+	// Deprecated: this operation has been deprecated and may be removed in a future release.
 	GetLocations(params *GetLocationsParams, opts ...ClientOption) (*GetLocationsOK, *GetLocationsMultiStatus, error)
 
+	// Deprecated: this operation has been deprecated and may be removed in a future release.
 	GetStaticScripts(params *GetStaticScriptsParams, opts ...ClientOption) (*GetStaticScriptsOK, *GetStaticScriptsMultiStatus, error)
 
 	GroupContainersByManaged(params *GroupContainersByManagedParams, opts ...ClientOption) (*GroupContainersByManagedOK, error)
@@ -112,6 +125,7 @@ type ClientService interface {
 
 	KubernetesIomEntitiesCombined(params *KubernetesIomEntitiesCombinedParams, opts ...ClientOption) (*KubernetesIomEntitiesCombinedOK, error)
 
+	// Deprecated: this operation has been deprecated and may be removed in a future release.
 	ListAzureAccounts(params *ListAzureAccountsParams, opts ...ClientOption) (*ListAzureAccountsOK, *ListAzureAccountsMultiStatus, error)
 
 	NodeCombined(params *NodeCombinedParams, opts ...ClientOption) (*NodeCombinedOK, error)
@@ -126,6 +140,7 @@ type ClientService interface {
 
 	NodesByDateRangeCount(params *NodesByDateRangeCountParams, opts ...ClientOption) (*NodesByDateRangeCountOK, error)
 
+	// Deprecated: this operation has been deprecated and may be removed in a future release.
 	PatchAzureServicePrincipal(params *PatchAzureServicePrincipalParams, opts ...ClientOption) (*PatchAzureServicePrincipalCreated, *PatchAzureServicePrincipalMultiStatus, error)
 
 	PodCombined(params *PodCombinedParams, opts ...ClientOption) (*PodCombinedOK, error)
@@ -144,16 +159,21 @@ type ClientService interface {
 
 	ReadClusterCombinedV2(params *ReadClusterCombinedV2Params, opts ...ClientOption) (*ReadClusterCombinedV2OK, error)
 
+	ReadNamespaceCombined(params *ReadNamespaceCombinedParams, opts ...ClientOption) (*ReadNamespaceCombinedOK, error)
+
 	ReadNamespaceCount(params *ReadNamespaceCountParams, opts ...ClientOption) (*ReadNamespaceCountOK, error)
 
 	ReadNamespacesByDateRangeCount(params *ReadNamespacesByDateRangeCountParams, opts ...ClientOption) (*ReadNamespacesByDateRangeCountOK, error)
 
+	// Deprecated: this operation has been deprecated and may be removed in a future release.
 	RegenerateAPIKey(params *RegenerateAPIKeyParams, opts ...ClientOption) (*RegenerateAPIKeyOK, *RegenerateAPIKeyMultiStatus, error)
 
 	RunningContainerImages(params *RunningContainerImagesParams, opts ...ClientOption) (*RunningContainerImagesOK, error)
 
+	// Deprecated: this operation has been deprecated and may be removed in a future release.
 	TriggerScan(params *TriggerScanParams, opts ...ClientOption) (*TriggerScanCreated, *TriggerScanMultiStatus, error)
 
+	// Deprecated: this operation has been deprecated and may be removed in a future release.
 	UpdateAWSAccount(params *UpdateAWSAccountParams, opts ...ClientOption) (*UpdateAWSAccountOK, *UpdateAWSAccountMultiStatus, error)
 
 	VulnerableContainerImageCount(params *VulnerableContainerImageCountParams, opts ...ClientOption) (*VulnerableContainerImageCountOK, error)
@@ -771,6 +791,8 @@ func (a *Client) ContainersSensorCoverage(params *ContainersSensorCoverageParams
 
 /*
 CreateAWSAccount creates a new a w s account in our system for a customer and generates the installation script
+
+Deprecated: this operation has been deprecated and may be removed in a future release.
 */
 func (a *Client) CreateAWSAccount(params *CreateAWSAccountParams, opts ...ClientOption) (*CreateAWSAccountCreated, *CreateAWSAccountMultiStatus, error) {
 	// TODO: Validate the params before sending
@@ -810,6 +832,8 @@ func (a *Client) CreateAWSAccount(params *CreateAWSAccountParams, opts ...Client
 
 /*
 CreateAzureSubscription creates a new azure subscription in our system
+
+Deprecated: this operation has been deprecated and may be removed in a future release.
 */
 func (a *Client) CreateAzureSubscription(params *CreateAzureSubscriptionParams, opts ...ClientOption) (*CreateAzureSubscriptionCreated, *CreateAzureSubscriptionMultiStatus, error) {
 	// TODO: Validate the params before sending
@@ -849,6 +873,8 @@ func (a *Client) CreateAzureSubscription(params *CreateAzureSubscriptionParams, 
 
 /*
 DeleteAWSAccountsMixin0 deletes a w s accounts
+
+Deprecated: this operation has been deprecated and may be removed in a future release.
 */
 func (a *Client) DeleteAWSAccountsMixin0(params *DeleteAWSAccountsMixin0Params, opts ...ClientOption) (*DeleteAWSAccountsMixin0OK, *DeleteAWSAccountsMixin0MultiStatus, error) {
 	// TODO: Validate the params before sending
@@ -888,6 +914,8 @@ func (a *Client) DeleteAWSAccountsMixin0(params *DeleteAWSAccountsMixin0Params, 
 
 /*
 DeleteAzureSubscription deletes a new azure subscription in our system
+
+Deprecated: this operation has been deprecated and may be removed in a future release.
 */
 func (a *Client) DeleteAzureSubscription(params *DeleteAzureSubscriptionParams, opts ...ClientOption) (*DeleteAzureSubscriptionOK, *DeleteAzureSubscriptionMultiStatus, error) {
 	// TODO: Validate the params before sending
@@ -1193,6 +1221,8 @@ func (a *Client) FindContainersCountAffectedByZeroDayVulnerabilities(params *Fin
 
 /*
 GetAWSAccountsMixin0 provides a list of a w s accounts
+
+Deprecated: this operation has been deprecated and may be removed in a future release.
 */
 func (a *Client) GetAWSAccountsMixin0(params *GetAWSAccountsMixin0Params, opts ...ClientOption) (*GetAWSAccountsMixin0OK, *GetAWSAccountsMixin0MultiStatus, error) {
 	// TODO: Validate the params before sending
@@ -1232,6 +1262,8 @@ func (a *Client) GetAWSAccountsMixin0(params *GetAWSAccountsMixin0Params, opts .
 
 /*
 GetAzureInstallScript provides the script to run for a given tenant id and subscription i ds
+
+Deprecated: this operation has been deprecated and may be removed in a future release.
 */
 func (a *Client) GetAzureInstallScript(params *GetAzureInstallScriptParams, opts ...ClientOption) (*GetAzureInstallScriptOK, *GetAzureInstallScriptMultiStatus, error) {
 	// TODO: Validate the params before sending
@@ -1271,6 +1303,8 @@ func (a *Client) GetAzureInstallScript(params *GetAzureInstallScriptParams, opts
 
 /*
 GetAzureTenantConfig gets the azure tenant config
+
+Deprecated: this operation has been deprecated and may be removed in a future release.
 */
 func (a *Client) GetAzureTenantConfig(params *GetAzureTenantConfigParams, opts ...ClientOption) (*GetAzureTenantConfigOK, *GetAzureTenantConfigMultiStatus, error) {
 	// TODO: Validate the params before sending
@@ -1310,6 +1344,8 @@ func (a *Client) GetAzureTenantConfig(params *GetAzureTenantConfigParams, opts .
 
 /*
 GetAzureTenantIDs provides all the azure subscriptions and tenants
+
+Deprecated: this operation has been deprecated and may be removed in a future release.
 */
 func (a *Client) GetAzureTenantIDs(params *GetAzureTenantIDsParams, opts ...ClientOption) (*GetAzureTenantIDsOK, *GetAzureTenantIDsMultiStatus, error) {
 	// TODO: Validate the params before sending
@@ -1349,6 +1385,8 @@ func (a *Client) GetAzureTenantIDs(params *GetAzureTenantIDsParams, opts ...Clie
 
 /*
 GetClusters provides the clusters acknowledged by the kubernetes protection service
+
+Deprecated: this operation has been deprecated and may be removed in a future release.
 */
 func (a *Client) GetClusters(params *GetClustersParams, opts ...ClientOption) (*GetClustersOK, *GetClustersMultiStatus, error) {
 	// TODO: Validate the params before sending
@@ -1388,6 +1426,8 @@ func (a *Client) GetClusters(params *GetClustersParams, opts ...ClientOption) (*
 
 /*
 GetCombinedCloudClusters returns a combined list of provisioned cloud accounts and known kubernetes clusters
+
+Deprecated: this operation has been deprecated and may be removed in a future release.
 */
 func (a *Client) GetCombinedCloudClusters(params *GetCombinedCloudClustersParams, opts ...ClientOption) (*GetCombinedCloudClustersOK, *GetCombinedCloudClustersMultiStatus, error) {
 	// TODO: Validate the params before sending
@@ -1427,6 +1467,8 @@ func (a *Client) GetCombinedCloudClusters(params *GetCombinedCloudClustersParams
 
 /*
 GetHelmValuesYaml provides a sample helm values yaml file for a customer to install alongside the agent helm chart
+
+Deprecated: this operation has been deprecated and may be removed in a future release.
 */
 func (a *Client) GetHelmValuesYaml(params *GetHelmValuesYamlParams, opts ...ClientOption) (*GetHelmValuesYamlOK, error) {
 	// TODO: Validate the params before sending
@@ -1465,6 +1507,8 @@ func (a *Client) GetHelmValuesYaml(params *GetHelmValuesYamlParams, opts ...Clie
 
 /*
 GetLocations provides the cloud locations acknowledged by the kubernetes protection service
+
+Deprecated: this operation has been deprecated and may be removed in a future release.
 */
 func (a *Client) GetLocations(params *GetLocationsParams, opts ...ClientOption) (*GetLocationsOK, *GetLocationsMultiStatus, error) {
 	// TODO: Validate the params before sending
@@ -1504,6 +1548,8 @@ func (a *Client) GetLocations(params *GetLocationsParams, opts ...ClientOption) 
 
 /*
 GetStaticScripts gets static bash scripts that are used during registration
+
+Deprecated: this operation has been deprecated and may be removed in a future release.
 */
 func (a *Client) GetStaticScripts(params *GetStaticScriptsParams, opts ...ClientOption) (*GetStaticScriptsOK, *GetStaticScriptsMultiStatus, error) {
 	// TODO: Validate the params before sending
@@ -1733,6 +1779,8 @@ func (a *Client) KubernetesIomEntitiesCombined(params *KubernetesIomEntitiesComb
 
 /*
 ListAzureAccounts provides the azure subscriptions registered to kubernetes protection
+
+Deprecated: this operation has been deprecated and may be removed in a future release.
 */
 func (a *Client) ListAzureAccounts(params *ListAzureAccountsParams, opts ...ClientOption) (*ListAzureAccountsOK, *ListAzureAccountsMultiStatus, error) {
 	// TODO: Validate the params before sending
@@ -2000,6 +2048,8 @@ func (a *Client) NodesByDateRangeCount(params *NodesByDateRangeCountParams, opts
 
 /*
 PatchAzureServicePrincipal adds the client ID for the given tenant ID to our system
+
+Deprecated: this operation has been deprecated and may be removed in a future release.
 */
 func (a *Client) PatchAzureServicePrincipal(params *PatchAzureServicePrincipalParams, opts ...ClientOption) (*PatchAzureServicePrincipalCreated, *PatchAzureServicePrincipalMultiStatus, error) {
 	// TODO: Validate the params before sending
@@ -2342,6 +2392,44 @@ func (a *Client) ReadClusterCombinedV2(params *ReadClusterCombinedV2Params, opts
 }
 
 /*
+ReadNamespaceCombined retrieves kubernetes namespaces identified by the provided filter criteria
+*/
+func (a *Client) ReadNamespaceCombined(params *ReadNamespaceCombinedParams, opts ...ClientOption) (*ReadNamespaceCombinedOK, error) {
+	// TODO: Validate the params before sending
+	if params == nil {
+		params = NewReadNamespaceCombinedParams()
+	}
+	op := &runtime.ClientOperation{
+		ID:                 "ReadNamespaceCombined",
+		Method:             "GET",
+		PathPattern:        "/container-security/combined/namespaces/v1",
+		ProducesMediaTypes: []string{"application/json"},
+		ConsumesMediaTypes: []string{"application/json"},
+		Schemes:            []string{"http", "https"},
+		Params:             params,
+		Reader:             &ReadNamespaceCombinedReader{formats: a.formats},
+		Context:            params.Context,
+		Client:             params.HTTPClient,
+	}
+	for _, opt := range opts {
+		opt(op)
+	}
+
+	result, err := a.transport.Submit(op)
+	if err != nil {
+		return nil, err
+	}
+	success, ok := result.(*ReadNamespaceCombinedOK)
+	if ok {
+		return success, nil
+	}
+	// unexpected success response
+	// safeguard: normally, absent a default response, unknown success responses return an error above: so this is a codegen issue
+	msg := fmt.Sprintf("unexpected success response for ReadNamespaceCombined: API contract not enforced by server. Client expected to get an error, but got: %T", result)
+	panic(msg)
+}
+
+/*
 ReadNamespaceCount retrieves namespace counts
 */
 func (a *Client) ReadNamespaceCount(params *ReadNamespaceCountParams, opts ...ClientOption) (*ReadNamespaceCountOK, error) {
@@ -2419,6 +2507,8 @@ func (a *Client) ReadNamespacesByDateRangeCount(params *ReadNamespacesByDateRang
 
 /*
 RegenerateAPIKey regenerates API key for docker registry integrations
+
+Deprecated: this operation has been deprecated and may be removed in a future release.
 */
 func (a *Client) RegenerateAPIKey(params *RegenerateAPIKeyParams, opts ...ClientOption) (*RegenerateAPIKeyOK, *RegenerateAPIKeyMultiStatus, error) {
 	// TODO: Validate the params before sending
@@ -2496,6 +2586,8 @@ func (a *Client) RunningContainerImages(params *RunningContainerImagesParams, op
 
 /*
 TriggerScan triggers a dry run or a full scan of a customer s kubernetes footprint
+
+Deprecated: this operation has been deprecated and may be removed in a future release.
 */
 func (a *Client) TriggerScan(params *TriggerScanParams, opts ...ClientOption) (*TriggerScanCreated, *TriggerScanMultiStatus, error) {
 	// TODO: Validate the params before sending
@@ -2535,6 +2627,8 @@ func (a *Client) TriggerScan(params *TriggerScanParams, opts ...ClientOption) (*
 
 /*
 UpdateAWSAccount updates the a w s account per the query parameters provided
+
+Deprecated: this operation has been deprecated and may be removed in a future release.
 */
 func (a *Client) UpdateAWSAccount(params *UpdateAWSAccountParams, opts ...ClientOption) (*UpdateAWSAccountOK, *UpdateAWSAccountMultiStatus, error) {
 	// TODO: Validate the params before sending

@@ -42,6 +42,9 @@ type DeviceapiMappedDevicePoliciesSwagger struct {
 	// cloud ml
 	CloudMl *DeviceapiDevicePolicySwagger `json:"cloud-ml,omitempty"`
 
+	// cloud runtime
+	CloudRuntime *DeviceapiDevicePolicySwagger `json:"cloud-runtime,omitempty"`
+
 	// content update
 	ContentUpdate *DeviceapiDevicePolicySwagger `json:"content-update,omitempty"`
 
@@ -62,6 +65,9 @@ type DeviceapiMappedDevicePoliciesSwagger struct {
 
 	// fem browser extension control
 	FemBrowserExtensionControl *DeviceapiDevicePolicySwagger `json:"fem-browser-extension-control,omitempty"`
+
+	// file indexing
+	FileIndexing *DeviceapiDevicePolicySwagger `json:"file-indexing,omitempty"`
 
 	// fim
 	Fim *DeviceapiDevicePolicySwagger `json:"fim,omitempty"`
@@ -114,6 +120,12 @@ type DeviceapiMappedDevicePoliciesSwagger struct {
 	// sensor update
 	SensorUpdate *DeviceapiDevicePolicySwagger `json:"sensor_update,omitempty"`
 
+	// seraphic browser
+	SeraphicBrowser *DeviceapiDevicePolicySwagger `json:"seraphic-browser,omitempty"`
+
+	// supply chain
+	SupplyChain *DeviceapiDevicePolicySwagger `json:"supply-chain,omitempty"`
+
 	// system tray
 	SystemTray *DeviceapiDevicePolicySwagger `json:"system-tray,omitempty"`
 
@@ -160,6 +172,10 @@ func (m *DeviceapiMappedDevicePoliciesSwagger) Validate(formats strfmt.Registry)
 		res = append(res, err)
 	}
 
+	if err := m.validateCloudRuntime(formats); err != nil {
+		res = append(res, err)
+	}
+
 	if err := m.validateContentUpdate(formats); err != nil {
 		res = append(res, err)
 	}
@@ -185,6 +201,10 @@ func (m *DeviceapiMappedDevicePoliciesSwagger) Validate(formats strfmt.Registry)
 	}
 
 	if err := m.validateFemBrowserExtensionControl(formats); err != nil {
+		res = append(res, err)
+	}
+
+	if err := m.validateFileIndexing(formats); err != nil {
 		res = append(res, err)
 	}
 
@@ -253,6 +273,14 @@ func (m *DeviceapiMappedDevicePoliciesSwagger) Validate(formats strfmt.Registry)
 	}
 
 	if err := m.validateSensorUpdate(formats); err != nil {
+		res = append(res, err)
+	}
+
+	if err := m.validateSeraphicBrowser(formats); err != nil {
+		res = append(res, err)
+	}
+
+	if err := m.validateSupplyChain(formats); err != nil {
 		res = append(res, err)
 	}
 
@@ -426,6 +454,25 @@ func (m *DeviceapiMappedDevicePoliciesSwagger) validateCloudMl(formats strfmt.Re
 	return nil
 }
 
+func (m *DeviceapiMappedDevicePoliciesSwagger) validateCloudRuntime(formats strfmt.Registry) error {
+	if swag.IsZero(m.CloudRuntime) { // not required
+		return nil
+	}
+
+	if m.CloudRuntime != nil {
+		if err := m.CloudRuntime.Validate(formats); err != nil {
+			if ve, ok := err.(*errors.Validation); ok {
+				return ve.ValidateName("cloud-runtime")
+			} else if ce, ok := err.(*errors.CompositeError); ok {
+				return ce.ValidateName("cloud-runtime")
+			}
+			return err
+		}
+	}
+
+	return nil
+}
+
 func (m *DeviceapiMappedDevicePoliciesSwagger) validateContentUpdate(formats strfmt.Registry) error {
 	if swag.IsZero(m.ContentUpdate) { // not required
 		return nil
@@ -551,6 +598,25 @@ func (m *DeviceapiMappedDevicePoliciesSwagger) validateFemBrowserExtensionContro
 				return ve.ValidateName("fem-browser-extension-control")
 			} else if ce, ok := err.(*errors.CompositeError); ok {
 				return ce.ValidateName("fem-browser-extension-control")
+			}
+			return err
+		}
+	}
+
+	return nil
+}
+
+func (m *DeviceapiMappedDevicePoliciesSwagger) validateFileIndexing(formats strfmt.Registry) error {
+	if swag.IsZero(m.FileIndexing) { // not required
+		return nil
+	}
+
+	if m.FileIndexing != nil {
+		if err := m.FileIndexing.Validate(formats); err != nil {
+			if ve, ok := err.(*errors.Validation); ok {
+				return ve.ValidateName("file-indexing")
+			} else if ce, ok := err.(*errors.CompositeError); ok {
+				return ce.ValidateName("file-indexing")
 			}
 			return err
 		}
@@ -882,6 +948,44 @@ func (m *DeviceapiMappedDevicePoliciesSwagger) validateSensorUpdate(formats strf
 	return nil
 }
 
+func (m *DeviceapiMappedDevicePoliciesSwagger) validateSeraphicBrowser(formats strfmt.Registry) error {
+	if swag.IsZero(m.SeraphicBrowser) { // not required
+		return nil
+	}
+
+	if m.SeraphicBrowser != nil {
+		if err := m.SeraphicBrowser.Validate(formats); err != nil {
+			if ve, ok := err.(*errors.Validation); ok {
+				return ve.ValidateName("seraphic-browser")
+			} else if ce, ok := err.(*errors.CompositeError); ok {
+				return ce.ValidateName("seraphic-browser")
+			}
+			return err
+		}
+	}
+
+	return nil
+}
+
+func (m *DeviceapiMappedDevicePoliciesSwagger) validateSupplyChain(formats strfmt.Registry) error {
+	if swag.IsZero(m.SupplyChain) { // not required
+		return nil
+	}
+
+	if m.SupplyChain != nil {
+		if err := m.SupplyChain.Validate(formats); err != nil {
+			if ve, ok := err.(*errors.Validation); ok {
+				return ve.ValidateName("supply-chain")
+			} else if ce, ok := err.(*errors.CompositeError); ok {
+				return ce.ValidateName("supply-chain")
+			}
+			return err
+		}
+	}
+
+	return nil
+}
+
 func (m *DeviceapiMappedDevicePoliciesSwagger) validateSystemTray(formats strfmt.Registry) error {
 	if swag.IsZero(m.SystemTray) { // not required
 		return nil
@@ -975,6 +1079,10 @@ func (m *DeviceapiMappedDevicePoliciesSwagger) ContextValidate(ctx context.Conte
 		res = append(res, err)
 	}
 
+	if err := m.contextValidateCloudRuntime(ctx, formats); err != nil {
+		res = append(res, err)
+	}
+
 	if err := m.contextValidateContentUpdate(ctx, formats); err != nil {
 		res = append(res, err)
 	}
@@ -1000,6 +1108,10 @@ func (m *DeviceapiMappedDevicePoliciesSwagger) ContextValidate(ctx context.Conte
 	}
 
 	if err := m.contextValidateFemBrowserExtensionControl(ctx, formats); err != nil {
+		res = append(res, err)
+	}
+
+	if err := m.contextValidateFileIndexing(ctx, formats); err != nil {
 		res = append(res, err)
 	}
 
@@ -1068,6 +1180,14 @@ func (m *DeviceapiMappedDevicePoliciesSwagger) ContextValidate(ctx context.Conte
 	}
 
 	if err := m.contextValidateSensorUpdate(ctx, formats); err != nil {
+		res = append(res, err)
+	}
+
+	if err := m.contextValidateSeraphicBrowser(ctx, formats); err != nil {
+		res = append(res, err)
+	}
+
+	if err := m.contextValidateSupplyChain(ctx, formats); err != nil {
 		res = append(res, err)
 	}
 
@@ -1257,6 +1377,27 @@ func (m *DeviceapiMappedDevicePoliciesSwagger) contextValidateCloudMl(ctx contex
 	return nil
 }
 
+func (m *DeviceapiMappedDevicePoliciesSwagger) contextValidateCloudRuntime(ctx context.Context, formats strfmt.Registry) error {
+
+	if m.CloudRuntime != nil {
+
+		if swag.IsZero(m.CloudRuntime) { // not required
+			return nil
+		}
+
+		if err := m.CloudRuntime.ContextValidate(ctx, formats); err != nil {
+			if ve, ok := err.(*errors.Validation); ok {
+				return ve.ValidateName("cloud-runtime")
+			} else if ce, ok := err.(*errors.CompositeError); ok {
+				return ce.ValidateName("cloud-runtime")
+			}
+			return err
+		}
+	}
+
+	return nil
+}
+
 func (m *DeviceapiMappedDevicePoliciesSwagger) contextValidateContentUpdate(ctx context.Context, formats strfmt.Registry) error {
 
 	if m.ContentUpdate != nil {
@@ -1396,6 +1537,27 @@ func (m *DeviceapiMappedDevicePoliciesSwagger) contextValidateFemBrowserExtensio
 				return ve.ValidateName("fem-browser-extension-control")
 			} else if ce, ok := err.(*errors.CompositeError); ok {
 				return ce.ValidateName("fem-browser-extension-control")
+			}
+			return err
+		}
+	}
+
+	return nil
+}
+
+func (m *DeviceapiMappedDevicePoliciesSwagger) contextValidateFileIndexing(ctx context.Context, formats strfmt.Registry) error {
+
+	if m.FileIndexing != nil {
+
+		if swag.IsZero(m.FileIndexing) { // not required
+			return nil
+		}
+
+		if err := m.FileIndexing.ContextValidate(ctx, formats); err != nil {
+			if ve, ok := err.(*errors.Validation); ok {
+				return ve.ValidateName("file-indexing")
+			} else if ce, ok := err.(*errors.CompositeError); ok {
+				return ce.ValidateName("file-indexing")
 			}
 			return err
 		}
@@ -1753,6 +1915,48 @@ func (m *DeviceapiMappedDevicePoliciesSwagger) contextValidateSensorUpdate(ctx c
 				return ve.ValidateName("sensor_update")
 			} else if ce, ok := err.(*errors.CompositeError); ok {
 				return ce.ValidateName("sensor_update")
+			}
+			return err
+		}
+	}
+
+	return nil
+}
+
+func (m *DeviceapiMappedDevicePoliciesSwagger) contextValidateSeraphicBrowser(ctx context.Context, formats strfmt.Registry) error {
+
+	if m.SeraphicBrowser != nil {
+
+		if swag.IsZero(m.SeraphicBrowser) { // not required
+			return nil
+		}
+
+		if err := m.SeraphicBrowser.ContextValidate(ctx, formats); err != nil {
+			if ve, ok := err.(*errors.Validation); ok {
+				return ve.ValidateName("seraphic-browser")
+			} else if ce, ok := err.(*errors.CompositeError); ok {
+				return ce.ValidateName("seraphic-browser")
+			}
+			return err
+		}
+	}
+
+	return nil
+}
+
+func (m *DeviceapiMappedDevicePoliciesSwagger) contextValidateSupplyChain(ctx context.Context, formats strfmt.Registry) error {
+
+	if m.SupplyChain != nil {
+
+		if swag.IsZero(m.SupplyChain) { // not required
+			return nil
+		}
+
+		if err := m.SupplyChain.ContextValidate(ctx, formats); err != nil {
+			if ve, ok := err.(*errors.Validation); ok {
+				return ve.ValidateName("supply-chain")
+			} else if ce, ok := err.(*errors.CompositeError); ok {
+				return ce.ValidateName("supply-chain")
 			}
 			return err
 		}

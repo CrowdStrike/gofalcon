@@ -542,7 +542,7 @@ type CreateOrEditAgentExternalV3Forbidden struct {
 	 */
 	XRateLimitRemaining int64
 
-	Payload *models.MsaReplyMetaOnly
+	Payload *models.APIErrorResponse
 }
 
 // IsSuccess returns true when this create or edit agent external v3 forbidden response has a 2xx status code
@@ -583,7 +583,7 @@ func (o *CreateOrEditAgentExternalV3Forbidden) String() string {
 	return fmt.Sprintf("[POST /agentic-studio/entities/agents/v3][%d] createOrEditAgentExternalV3Forbidden  %+v", 403, o.Payload)
 }
 
-func (o *CreateOrEditAgentExternalV3Forbidden) GetPayload() *models.MsaReplyMetaOnly {
+func (o *CreateOrEditAgentExternalV3Forbidden) GetPayload() *models.APIErrorResponse {
 	return o.Payload
 }
 
@@ -618,7 +618,7 @@ func (o *CreateOrEditAgentExternalV3Forbidden) readResponse(response runtime.Cli
 		o.XRateLimitRemaining = valxRateLimitRemaining
 	}
 
-	o.Payload = new(models.MsaReplyMetaOnly)
+	o.Payload = new(models.APIErrorResponse)
 
 	// response payload
 	if err := consumer.Consume(response.Body(), o.Payload); err != nil && err != io.EOF {

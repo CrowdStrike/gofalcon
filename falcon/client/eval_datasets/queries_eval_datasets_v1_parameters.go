@@ -82,12 +82,6 @@ type QueriesEvalDatasetsV1Params struct {
 	*/
 	Offset *int64
 
-	/* ProjectID.
-
-	   Scope the operation to a project.
-	*/
-	ProjectID *string
-
 	/* Sort.
 
 	   Possible order by fields: name, created_at. Ex: 'created_at|desc' or 'name|asc'.
@@ -191,17 +185,6 @@ func (o *QueriesEvalDatasetsV1Params) SetOffset(offset *int64) {
 	o.Offset = offset
 }
 
-// WithProjectID adds the projectID to the queries eval datasets v1 params
-func (o *QueriesEvalDatasetsV1Params) WithProjectID(projectID *string) *QueriesEvalDatasetsV1Params {
-	o.SetProjectID(projectID)
-	return o
-}
-
-// SetProjectID adds the projectId to the queries eval datasets v1 params
-func (o *QueriesEvalDatasetsV1Params) SetProjectID(projectID *string) {
-	o.ProjectID = projectID
-}
-
 // WithSort adds the sort to the queries eval datasets v1 params
 func (o *QueriesEvalDatasetsV1Params) WithSort(sort *string) *QueriesEvalDatasetsV1Params {
 	o.SetSort(sort)
@@ -267,23 +250,6 @@ func (o *QueriesEvalDatasetsV1Params) WriteToRequest(r runtime.ClientRequest, re
 		if qOffset != "" {
 
 			if err := r.SetQueryParam("offset", qOffset); err != nil {
-				return err
-			}
-		}
-	}
-
-	if o.ProjectID != nil {
-
-		// query param project_id
-		var qrProjectID string
-
-		if o.ProjectID != nil {
-			qrProjectID = *o.ProjectID
-		}
-		qProjectID := qrProjectID
-		if qProjectID != "" {
-
-			if err := r.SetQueryParam("project_id", qProjectID); err != nil {
 				return err
 			}
 		}

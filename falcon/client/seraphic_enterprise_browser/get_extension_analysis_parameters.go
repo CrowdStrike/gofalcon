@@ -63,13 +63,13 @@ type GetExtensionAnalysisParams struct {
 
 	/* ID.
 
-	   The extension ID.
+	   The ID of the extension to analyze. This is the store's own extension ID.
 	*/
 	ID string
 
 	/* Store.
 
-	   The extension store platform.
+	   The store the extension is published in.
 	*/
 	Store string
 

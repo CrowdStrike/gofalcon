@@ -50,7 +50,7 @@ type PatchdeployerapiStageStatus struct {
 
 	// status
 	// Required: true
-	// Enum: [Pending Running Completed Failed]
+	// Enum: [Pending Running Completed Failed NotApplicable]
 	Status *string `json:"status"`
 }
 
@@ -130,7 +130,7 @@ var patchdeployerapiStageStatusTypeStatusPropEnum []interface{}
 
 func init() {
 	var res []string
-	if err := json.Unmarshal([]byte(`["Pending","Running","Completed","Failed"]`), &res); err != nil {
+	if err := json.Unmarshal([]byte(`["Pending","Running","Completed","Failed","NotApplicable"]`), &res); err != nil {
 		panic(err)
 	}
 	for _, v := range res {
@@ -151,6 +151,9 @@ const (
 
 	// PatchdeployerapiStageStatusStatusFailed captures enum value "Failed"
 	PatchdeployerapiStageStatusStatusFailed string = "Failed"
+
+	// PatchdeployerapiStageStatusStatusNotApplicable captures enum value "NotApplicable"
+	PatchdeployerapiStageStatusStatusNotApplicable string = "NotApplicable"
 )
 
 // prop value enum

@@ -40,6 +40,8 @@ type ClientService interface {
 
 	CloudRegistrationAzureDeleteSuppressions(params *CloudRegistrationAzureDeleteSuppressionsParams, opts ...ClientOption) (*CloudRegistrationAzureDeleteSuppressionsOK, error)
 
+	CloudRegistrationAzureDownloadCertificate(params *CloudRegistrationAzureDownloadCertificateParams, opts ...ClientOption) (*CloudRegistrationAzureDownloadCertificateOK, error)
+
 	CloudRegistrationAzureDownloadScript(params *CloudRegistrationAzureDownloadScriptParams, opts ...ClientOption) (*CloudRegistrationAzureDownloadScriptOK, error)
 
 	CloudRegistrationAzureGetIssueSuppressionValuesByField(params *CloudRegistrationAzureGetIssueSuppressionValuesByFieldParams, opts ...ClientOption) (*CloudRegistrationAzureGetIssueSuppressionValuesByFieldOK, error)
@@ -55,6 +57,8 @@ type ClientService interface {
 	CloudRegistrationAzureGetScriptVersions(params *CloudRegistrationAzureGetScriptVersionsParams, opts ...ClientOption) (*CloudRegistrationAzureGetScriptVersionsOK, error)
 
 	CloudRegistrationAzureGetSuppressions(params *CloudRegistrationAzureGetSuppressionsParams, opts ...ClientOption) (*CloudRegistrationAzureGetSuppressionsOK, error)
+
+	CloudRegistrationAzureRefreshCertificate(params *CloudRegistrationAzureRefreshCertificateParams, opts ...ClientOption) (*CloudRegistrationAzureRefreshCertificateOK, error)
 
 	CloudRegistrationAzureTriggerHealthCheck(params *CloudRegistrationAzureTriggerHealthCheckParams, opts ...ClientOption) (*CloudRegistrationAzureTriggerHealthCheckOK, error)
 
@@ -254,6 +258,44 @@ func (a *Client) CloudRegistrationAzureDeleteSuppressions(params *CloudRegistrat
 	// unexpected success response
 	// safeguard: normally, absent a default response, unknown success responses return an error above: so this is a codegen issue
 	msg := fmt.Sprintf("unexpected success response for cloud-registration-azure-delete-suppressions: API contract not enforced by server. Client expected to get an error, but got: %T", result)
+	panic(msg)
+}
+
+/*
+CloudRegistrationAzureDownloadCertificate downloads the public certificate for an azure service principal
+*/
+func (a *Client) CloudRegistrationAzureDownloadCertificate(params *CloudRegistrationAzureDownloadCertificateParams, opts ...ClientOption) (*CloudRegistrationAzureDownloadCertificateOK, error) {
+	// TODO: Validate the params before sending
+	if params == nil {
+		params = NewCloudRegistrationAzureDownloadCertificateParams()
+	}
+	op := &runtime.ClientOperation{
+		ID:                 "cloud-registration-azure-download-certificate",
+		Method:             "GET",
+		PathPattern:        "/cloud-security-registration-azure/entities/download-certificate/v1",
+		ProducesMediaTypes: []string{"application/json", "application/octet-stream"},
+		ConsumesMediaTypes: []string{"application/json"},
+		Schemes:            []string{"http", "https"},
+		Params:             params,
+		Reader:             &CloudRegistrationAzureDownloadCertificateReader{formats: a.formats},
+		Context:            params.Context,
+		Client:             params.HTTPClient,
+	}
+	for _, opt := range opts {
+		opt(op)
+	}
+
+	result, err := a.transport.Submit(op)
+	if err != nil {
+		return nil, err
+	}
+	success, ok := result.(*CloudRegistrationAzureDownloadCertificateOK)
+	if ok {
+		return success, nil
+	}
+	// unexpected success response
+	// safeguard: normally, absent a default response, unknown success responses return an error above: so this is a codegen issue
+	msg := fmt.Sprintf("unexpected success response for cloud-registration-azure-download-certificate: API contract not enforced by server. Client expected to get an error, but got: %T", result)
 	panic(msg)
 }
 
@@ -562,6 +604,44 @@ func (a *Client) CloudRegistrationAzureGetSuppressions(params *CloudRegistration
 }
 
 /*
+CloudRegistrationAzureRefreshCertificate refreshes a nonshared tenant certificate or rotate a shared client key by client ID or permission set
+*/
+func (a *Client) CloudRegistrationAzureRefreshCertificate(params *CloudRegistrationAzureRefreshCertificateParams, opts ...ClientOption) (*CloudRegistrationAzureRefreshCertificateOK, error) {
+	// TODO: Validate the params before sending
+	if params == nil {
+		params = NewCloudRegistrationAzureRefreshCertificateParams()
+	}
+	op := &runtime.ClientOperation{
+		ID:                 "cloud-registration-azure-refresh-certificate",
+		Method:             "POST",
+		PathPattern:        "/cloud-security-registration-azure/entities/refresh-certificate/v1",
+		ProducesMediaTypes: []string{"application/json", "application/octet-stream"},
+		ConsumesMediaTypes: []string{"application/json"},
+		Schemes:            []string{"http", "https"},
+		Params:             params,
+		Reader:             &CloudRegistrationAzureRefreshCertificateReader{formats: a.formats},
+		Context:            params.Context,
+		Client:             params.HTTPClient,
+	}
+	for _, opt := range opts {
+		opt(op)
+	}
+
+	result, err := a.transport.Submit(op)
+	if err != nil {
+		return nil, err
+	}
+	success, ok := result.(*CloudRegistrationAzureRefreshCertificateOK)
+	if ok {
+		return success, nil
+	}
+	// unexpected success response
+	// safeguard: normally, absent a default response, unknown success responses return an error above: so this is a codegen issue
+	msg := fmt.Sprintf("unexpected success response for cloud-registration-azure-refresh-certificate: API contract not enforced by server. Client expected to get an error, but got: %T", result)
+	panic(msg)
+}
+
+/*
 CloudRegistrationAzureTriggerHealthCheck triggers health check scan for azure registrations
 */
 func (a *Client) CloudRegistrationAzureTriggerHealthCheck(params *CloudRegistrationAzureTriggerHealthCheckParams, opts ...ClientOption) (*CloudRegistrationAzureTriggerHealthCheckOK, error) {
@@ -676,7 +756,7 @@ func (a *Client) CloudRegistrationAzureUpdateSuppressions(params *CloudRegistrat
 }
 
 /*
-CloudRegistrationAzureValidateRegistration validates an azure registration by checking service principal role assignments and deployment stack if the deployment method is bicep
+CloudRegistrationAzureValidateRegistration validates an azure registration by checking service principal role assignments and deployment stack if the deployment method is bicep for the api ingestion deployment method only the admin consent and authentication are checked
 */
 func (a *Client) CloudRegistrationAzureValidateRegistration(params *CloudRegistrationAzureValidateRegistrationParams, opts ...ClientOption) (*CloudRegistrationAzureValidateRegistrationOK, error) {
 	// TODO: Validate the params before sending

@@ -109,6 +109,9 @@ type AzureTenantRegistration struct {
 	// Required: true
 	EventHubSettings []*AzureEventHubSettings `json:"event_hub_settings"`
 
+	// eventhub registered elsewhere
+	EventhubRegisteredElsewhere []*AzureSharedEventHub `json:"eventhub_registered_elsewhere"`
+
 	// key info
 	// Required: true
 	KeyInfo *AzureClientKeyInfo `json:"key_info"`
@@ -227,6 +230,10 @@ func (m *AzureTenantRegistration) Validate(formats strfmt.Registry) error {
 	}
 
 	if err := m.validateEventHubSettings(formats); err != nil {
+		res = append(res, err)
+	}
+
+	if err := m.validateEventhubRegisteredElsewhere(formats); err != nil {
 		res = append(res, err)
 	}
 
@@ -442,6 +449,32 @@ func (m *AzureTenantRegistration) validateEventHubSettings(formats strfmt.Regist
 					return ve.ValidateName("event_hub_settings" + "." + strconv.Itoa(i))
 				} else if ce, ok := err.(*errors.CompositeError); ok {
 					return ce.ValidateName("event_hub_settings" + "." + strconv.Itoa(i))
+				}
+				return err
+			}
+		}
+
+	}
+
+	return nil
+}
+
+func (m *AzureTenantRegistration) validateEventhubRegisteredElsewhere(formats strfmt.Registry) error {
+	if swag.IsZero(m.EventhubRegisteredElsewhere) { // not required
+		return nil
+	}
+
+	for i := 0; i < len(m.EventhubRegisteredElsewhere); i++ {
+		if swag.IsZero(m.EventhubRegisteredElsewhere[i]) { // not required
+			continue
+		}
+
+		if m.EventhubRegisteredElsewhere[i] != nil {
+			if err := m.EventhubRegisteredElsewhere[i].Validate(formats); err != nil {
+				if ve, ok := err.(*errors.Validation); ok {
+					return ve.ValidateName("eventhub_registered_elsewhere" + "." + strconv.Itoa(i))
+				} else if ce, ok := err.(*errors.CompositeError); ok {
+					return ce.ValidateName("eventhub_registered_elsewhere" + "." + strconv.Itoa(i))
 				}
 				return err
 			}
@@ -674,6 +707,10 @@ func (m *AzureTenantRegistration) ContextValidate(ctx context.Context, formats s
 		res = append(res, err)
 	}
 
+	if err := m.contextValidateEventhubRegisteredElsewhere(ctx, formats); err != nil {
+		res = append(res, err)
+	}
+
 	if err := m.contextValidateKeyInfo(ctx, formats); err != nil {
 		res = append(res, err)
 	}
@@ -750,6 +787,31 @@ func (m *AzureTenantRegistration) contextValidateEventHubSettings(ctx context.Co
 					return ve.ValidateName("event_hub_settings" + "." + strconv.Itoa(i))
 				} else if ce, ok := err.(*errors.CompositeError); ok {
 					return ce.ValidateName("event_hub_settings" + "." + strconv.Itoa(i))
+				}
+				return err
+			}
+		}
+
+	}
+
+	return nil
+}
+
+func (m *AzureTenantRegistration) contextValidateEventhubRegisteredElsewhere(ctx context.Context, formats strfmt.Registry) error {
+
+	for i := 0; i < len(m.EventhubRegisteredElsewhere); i++ {
+
+		if m.EventhubRegisteredElsewhere[i] != nil {
+
+			if swag.IsZero(m.EventhubRegisteredElsewhere[i]) { // not required
+				return nil
+			}
+
+			if err := m.EventhubRegisteredElsewhere[i].ContextValidate(ctx, formats); err != nil {
+				if ve, ok := err.(*errors.Validation); ok {
+					return ve.ValidateName("eventhub_registered_elsewhere" + "." + strconv.Itoa(i))
+				} else if ce, ok := err.(*errors.CompositeError); ok {
+					return ce.ValidateName("eventhub_registered_elsewhere" + "." + strconv.Itoa(i))
 				}
 				return err
 			}

@@ -21,7 +21,7 @@ import (
 // swagger:model AgentsFilter
 type AgentsFilter struct {
 
-	// Filter agents by application name and version.
+	// Filter agents by application name and version together.
 	Application []string `json:"application"`
 
 	// Filter agents by application name.
@@ -30,7 +30,7 @@ type AgentsFilter struct {
 	// Filter agents by application version.
 	ApplicationVersion []string `json:"application_version"`
 
-	// Filter agents by browser.
+	// Filter agents by browser name.
 	BrowserName []string `json:"browser_name"`
 
 	// Filter agents by browser version.
@@ -69,7 +69,7 @@ type AgentsFilter struct {
 	// Filter agents by protection type.
 	ProtectionType []string `json:"protection_type"`
 
-	// Filter agents by status.
+	// Filter agents by status. Case-insensitive; an unknown value is rejected with 400.
 	Status []string `json:"status"`
 
 	// Filter agents by username.
@@ -89,6 +89,10 @@ func (m *AgentsFilter) Validate(formats strfmt.Registry) error {
 	}
 
 	if err := m.validateProtectionType(formats); err != nil {
+		res = append(res, err)
+	}
+
+	if err := m.validateStatus(formats); err != nil {
 		res = append(res, err)
 	}
 
@@ -164,6 +168,42 @@ func (m *AgentsFilter) validateProtectionType(formats strfmt.Registry) error {
 
 		// value enum
 		if err := m.validateProtectionTypeItemsEnum("protection_type"+"."+strconv.Itoa(i), "body", m.ProtectionType[i]); err != nil {
+			return err
+		}
+
+	}
+
+	return nil
+}
+
+var agentsFilterStatusItemsEnum []interface{}
+
+func init() {
+	var res []string
+	if err := json.Unmarshal([]byte(`["active","inactive","disabled"]`), &res); err != nil {
+		panic(err)
+	}
+	for _, v := range res {
+		agentsFilterStatusItemsEnum = append(agentsFilterStatusItemsEnum, v)
+	}
+}
+
+func (m *AgentsFilter) validateStatusItemsEnum(path, location string, value string) error {
+	if err := validate.EnumCase(path, location, value, agentsFilterStatusItemsEnum, true); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (m *AgentsFilter) validateStatus(formats strfmt.Registry) error {
+	if swag.IsZero(m.Status) { // not required
+		return nil
+	}
+
+	for i := 0; i < len(m.Status); i++ {
+
+		// value enum
+		if err := m.validateStatusItemsEnum("status"+"."+strconv.Itoa(i), "body", m.Status[i]); err != nil {
 			return err
 		}
 

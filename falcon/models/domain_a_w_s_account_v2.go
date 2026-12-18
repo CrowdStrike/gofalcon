@@ -51,6 +51,9 @@ type DomainAWSAccountV2 struct {
 	// active regions
 	ActiveRegions []string `json:"active_regions"`
 
+	// agentless use resource affixes
+	AgentlessUseResourceAffixes bool `json:"agentless_use_resource_affixes,omitempty"`
+
 	// AWS CloudTrail bucket name to store logs.
 	AwsCloudtrailBucketName string `json:"aws_cloudtrail_bucket_name,omitempty"`
 

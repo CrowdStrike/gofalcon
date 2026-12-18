@@ -20,7 +20,7 @@ import (
 // swagger:model patchdeployerapi.DeploymentConfigCreateRequestV1
 type PatchdeployerapiDeploymentConfigCreateRequestV1 struct {
 
-	// References to block filter groups (is_block=true, additive to global)
+	// References to block filter groups (is_block=true, additive to global) of the deployment's type (OS or app)
 	BlockFilterGroupIds []string `json:"block_filter_group_ids"`
 
 	// Whether the deployment configuration is disabled
@@ -31,7 +31,7 @@ type PatchdeployerapiDeploymentConfigCreateRequestV1 struct {
 	// Required: true
 	Name *string `json:"name"`
 
-	// References to patch filter groups (is_block=false)
+	// References to patch filter groups (is_block=false) of the deployment's type (OS or app)
 	PatchFilterGroupIds []string `json:"patch_filter_group_ids"`
 
 	// Platforms which are targeted by this deployment configuration

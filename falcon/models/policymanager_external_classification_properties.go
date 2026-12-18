@@ -26,10 +26,10 @@ type PolicymanagerExternalClassificationProperties struct {
 
 	// ContentPatternsOperator accepts values: 'or', 'and'
 	// Enum: [or and]
-	ContentPatternsOperator string `json:"content_patterns_operator,omitempty"`
+	ContentPatternsOperator *string `json:"content_patterns_operator,omitempty"`
 
 	// Warning: Disabling evidence duplication will also disable forensic screen capture in all the rules
-	EvidenceDuplicationEnabled bool `json:"evidence_duplication_enabled,omitempty"`
+	EvidenceDuplicationEnabled *bool `json:"evidence_duplication_enabled,omitempty"`
 
 	// file types
 	FileTypes []string `json:"file_types"`
@@ -39,7 +39,7 @@ type PolicymanagerExternalClassificationProperties struct {
 
 	// Protection mode accepts values: 'monitor', 'simulate', 'enforce'
 	// Enum: [monitor simulate enforce]
-	ProtectionMode string `json:"protection_mode,omitempty"`
+	ProtectionMode *string `json:"protection_mode,omitempty"`
 
 	// rules
 	Rules []*PolicymanagerExternalRule `json:"rules"`
@@ -111,7 +111,7 @@ func (m *PolicymanagerExternalClassificationProperties) validateContentPatternsO
 	}
 
 	// value enum
-	if err := m.validateContentPatternsOperatorEnum("content_patterns_operator", "body", m.ContentPatternsOperator); err != nil {
+	if err := m.validateContentPatternsOperatorEnum("content_patterns_operator", "body", *m.ContentPatternsOperator); err != nil {
 		return err
 	}
 
@@ -156,7 +156,7 @@ func (m *PolicymanagerExternalClassificationProperties) validateProtectionMode(f
 	}
 
 	// value enum
-	if err := m.validateProtectionModeEnum("protection_mode", "body", m.ProtectionMode); err != nil {
+	if err := m.validateProtectionModeEnum("protection_mode", "body", *m.ProtectionMode); err != nil {
 		return err
 	}
 

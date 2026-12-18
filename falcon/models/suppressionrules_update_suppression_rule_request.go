@@ -30,7 +30,7 @@ type SuppressionrulesUpdateSuppressionRuleRequest struct {
 	Name string `json:"name,omitempty"`
 
 	// rule selection filter
-	RuleSelectionFilter *SuppressionrulesRuleSelectionFilter `json:"rule_selection_filter,omitempty"`
+	RuleSelectionFilter *ApimodelsRuleSelectionFilter `json:"rule_selection_filter,omitempty"`
 
 	// rule selection type
 	RuleSelectionType string `json:"rule_selection_type,omitempty"`

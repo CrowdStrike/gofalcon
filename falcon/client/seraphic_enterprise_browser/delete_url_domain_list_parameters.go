@@ -71,7 +71,7 @@ type DeleteURLDomainListParams struct {
 
 	/* ID.
 
-	   The resource ID.
+	   The ID of the URL/domain integration.
 	*/
 	ID string
 

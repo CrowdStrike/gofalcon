@@ -20,14 +20,14 @@ import (
 type APIUpdateWebLocationRequestV2 struct {
 
 	// application id
-	ApplicationID string `json:"application_id,omitempty"`
+	ApplicationID *string `json:"application_id,omitempty"`
 
 	// deleted
 	// Required: true
 	Deleted *bool `json:"deleted"`
 
 	// enterprise account id
-	EnterpriseAccountID string `json:"enterprise_account_id,omitempty"`
+	EnterpriseAccountID *string `json:"enterprise_account_id,omitempty"`
 
 	// Deprecated, use the query parameter id instead
 	// Required: true
@@ -38,13 +38,13 @@ type APIUpdateWebLocationRequestV2 struct {
 	LocationType *string `json:"location_type"`
 
 	// name
-	Name string `json:"name,omitempty"`
+	Name *string `json:"name,omitempty"`
 
 	// provider location id
-	ProviderLocationID string `json:"provider_location_id,omitempty"`
+	ProviderLocationID *string `json:"provider_location_id,omitempty"`
 
 	// provider location name
-	ProviderLocationName string `json:"provider_location_name,omitempty"`
+	ProviderLocationName *string `json:"provider_location_name,omitempty"`
 
 	// type
 	// Required: true

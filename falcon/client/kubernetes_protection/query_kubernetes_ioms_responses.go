@@ -84,7 +84,7 @@ type QueryKubernetesIomsOK struct {
 	 */
 	XRateLimitRemaining int64
 
-	Payload *models.CommonGenericEntityResponseString
+	Payload *models.MsaspecQueryResponse
 }
 
 // IsSuccess returns true when this query kubernetes ioms o k response has a 2xx status code
@@ -125,7 +125,7 @@ func (o *QueryKubernetesIomsOK) String() string {
 	return fmt.Sprintf("[GET /container-security/queries/kubernetes-ioms/v1][%d] queryKubernetesIomsOK  %+v", 200, o.Payload)
 }
 
-func (o *QueryKubernetesIomsOK) GetPayload() *models.CommonGenericEntityResponseString {
+func (o *QueryKubernetesIomsOK) GetPayload() *models.MsaspecQueryResponse {
 	return o.Payload
 }
 
@@ -160,7 +160,7 @@ func (o *QueryKubernetesIomsOK) readResponse(response runtime.ClientResponse, co
 		o.XRateLimitRemaining = valxRateLimitRemaining
 	}
 
-	o.Payload = new(models.CommonGenericEntityResponseString)
+	o.Payload = new(models.MsaspecQueryResponse)
 
 	// response payload
 	if err := consumer.Consume(response.Body(), o.Payload); err != nil && err != io.EOF {

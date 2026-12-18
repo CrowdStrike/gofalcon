@@ -20,7 +20,7 @@ import (
 // swagger:model patchdeployerapi.DeploymentConfigUpdateRequestV1
 type PatchdeployerapiDeploymentConfigUpdateRequestV1 struct {
 
-	// Block filter group refs (is_block=true). Omit to leave unchanged; send [] to clear.
+	// Block filter group refs (is_block=true) of the deployment's type (OS or app). Omit to leave unchanged; send [] to clear.
 	BlockFilterGroupIds []string `json:"block_filter_group_ids"`
 
 	// Whether the deployment configuration is disabled
@@ -33,7 +33,7 @@ type PatchdeployerapiDeploymentConfigUpdateRequestV1 struct {
 	// Name of the deployment configuration
 	Name string `json:"name,omitempty"`
 
-	// References to patch filter groups (is_block=false). Omit to leave existing references unchanged; send [] to clear all references.
+	// Patch filter group refs (is_block=false) of the deployment's type (OS or app). Omit to leave unchanged; send [] to clear.
 	PatchFilterGroupIds []string `json:"patch_filter_group_ids"`
 
 	// Platforms which are targeted by this deployment configuration

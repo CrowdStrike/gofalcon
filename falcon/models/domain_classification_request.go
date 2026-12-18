@@ -19,7 +19,7 @@ import (
 // swagger:model DomainClassificationRequest
 type DomainClassificationRequest struct {
 
-	// List of domains to classify.
+	// The domains to classify. Required, must be non-empty.
 	// Required: true
 	Domains []string `json:"domains"`
 }

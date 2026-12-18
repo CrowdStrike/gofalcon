@@ -64,7 +64,7 @@ type EntitiesAgentsV1Params struct {
 
 	/* Ids.
 
-	   One or more AIAgent IDs (repeatable: ids=A&ids=B). This is the 64-hex content hash from the `Id` field of GET /aidr/queries/agents/v1 — NOT the 32-hex SensorId.
+	   One or more agent IDs (repeatable: ids=A&ids=B). Use the `Id` value from GET /aidr/queries/agents/v1, an opaque record token — NOT the 32-hex SensorId.
 	*/
 	Ids []string
 
