@@ -1285,3 +1285,24 @@
         if .type == "array" and has("enum") and (.items | type) == "object" and (.items | has("enum") | not)
         then .items.enum = .enum | del(.enum) else . end)
     else . end)
+
+# The Continuous Identity spec (/continuous-identity/*, /v1/*) references parameters, responses and definitions it
+# doesn't contain, so go-swagger can't generate from it. /third-party-iocs/* is untagged, so it has no package to go
+# in yet. None of them are in gofalcon yet: leave them out, with the definitions only they use or that point at a
+# definition that doesn't exist.
+| def def_refs: [.. | objects | ."$ref"? | strings | select(startswith("#/definitions/")) | ltrimstr("#/definitions/")] | unique;
+  def reach($defs): {seen: {}, todo: .}
+    | until(.todo == [];
+        .todo[0] as $n | .todo |= .[1:]
+        | if .seen[$n] or ($defs[$n] == null) then . else .seen[$n] = true | .todo += ($defs[$n] | def_refs) end)
+    | .seen | keys;
+  .definitions as $defs
+  | (.paths | with_entries(select(.key | test("^/(continuous-identity|v1|third-party-iocs)/")))) as $left_out
+  | (.paths | with_entries(select(.key | test("^/(continuous-identity|v1|third-party-iocs)/") | not))) as $kept
+  | ($kept | def_refs | reach($defs)) as $needed
+  | (($left_out | def_refs | reach($defs)) - $needed) as $only_left_out
+  | ([$defs | to_entries[] | select((.value | def_refs) - ($defs | keys) != []) | .key] - $needed) as $broken
+  | (reduce range(0; 10) as $_ ($only_left_out + $broken | unique;
+      . as $gone | . + [$defs | to_entries[] | select(((.value | def_refs) - $gone) != (.value | def_refs)) | .key] - $needed | unique)) as $remove
+  | .paths = $kept
+  | .definitions |= with_entries(select(.key as $k | $remove | index($k) | not))
