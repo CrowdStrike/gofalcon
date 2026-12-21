@@ -1286,19 +1286,28 @@
         then .items.enum = .enum | del(.enum) else . end)
     else . end)
 
-# The Continuous Identity spec (/continuous-identity/*, /v1/*) references parameters, responses and definitions it
-# doesn't contain, so go-swagger can't generate from it. /third-party-iocs/* is untagged, so it has no package to go
-# in yet. None of them are in gofalcon yet: leave them out, with the definitions only they use or that point at a
-# definition that doesn't exist.
+# Some paths (the Continuous Identity ones, /continuous-identity/* and /v1/*, since the 12-18-2026 spec) $ref
+# #/parameters/* and #/responses/* entries that the spec doesn't define, so go-swagger can't generate from it
+# (https://github.com/CrowdStrike/gofalcon/issues/796). Leave out every path with such a ref. Ref segments are
+# URL-decoded before the lookup, since some refs are written as e.g. map%5Bstring%5D. Also leave out all of
+# /continuous-identity/* until its spec is complete, so the few paths in it that do resolve don't ship on their own.
+# /third-party-iocs/* is untagged, so it has no package to go in yet. None of them are in gofalcon yet: leave them
+# out, with the definitions only they use or that point at a definition that doesn't exist.
 | def def_refs: [.. | objects | ."$ref"? | strings | select(startswith("#/definitions/")) | ltrimstr("#/definitions/")] | unique;
   def reach($defs): {seen: {}, todo: .}
     | until(.todo == [];
         .todo[0] as $n | .todo |= .[1:]
         | if .seen[$n] or ($defs[$n] == null) then . else .seen[$n] = true | .todo += ($defs[$n] | def_refs) end)
     | .seen | keys;
+  def urldecode: gsub("%(?<h>[0-9A-Fa-f]{2})";
+    .h | ascii_downcase | explode | map(if . >= 97 then . - 87 else . - 48 end) | [.[0] * 16 + .[1]] | implode);
+  . as $root
+  | def dangling: any(.. | objects | ."$ref"? | strings | select(test("^#/(parameters|responses)/"));
+      (ltrimstr("#/") | split("/") | map(urldecode)) as $k | ($root | getpath($k)) == null);
+  def left_out: (.key | test("^/(continuous-identity|third-party-iocs)/")) or (.value | dangling);
   .definitions as $defs
-  | (.paths | with_entries(select(.key | test("^/(continuous-identity|v1|third-party-iocs)/")))) as $left_out
-  | (.paths | with_entries(select(.key | test("^/(continuous-identity|v1|third-party-iocs)/") | not))) as $kept
+  | (.paths | with_entries(select(left_out))) as $left_out
+  | (.paths | with_entries(select(left_out | not))) as $kept
   | ($kept | def_refs | reach($defs)) as $needed
   | (($left_out | def_refs | reach($defs)) - $needed) as $only_left_out
   | ([$defs | to_entries[] | select((.value | def_refs) - ($defs | keys) != []) | .key] - $needed) as $broken
