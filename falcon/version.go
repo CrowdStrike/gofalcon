@@ -4,4 +4,4 @@ import (
 	"github.com/blang/semver/v4"
 )
 
-var Version = semver.MustParse("0.25.0")
+var Version = semver.MustParse("0.26.0")
