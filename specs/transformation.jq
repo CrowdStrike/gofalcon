@@ -1221,6 +1221,14 @@
 | .definitions."ipwhitelistinteractor.AllowlistRule".properties.created_by.description = "UUID of the user who created the rule. Returned empty by update."
 | .definitions."ipwhitelistinteractor.RuleOption".properties.allow_subdomain.description = "For fqdn rules, also allow one level of subdomains beyond the given domain (example.com allows mail.example.com but not my.maps.example.com). Returned as false on other rule types, where it has no effect."
 
+# The cloud security compliance posture summaries take `ids` as a repeated query param, not a csv one.
+# GET with ids=a,b answers 404 "not found", even for IDs that exist; ids=a&ids=b returns both summaries.
+# A single ID works both ways (https://github.com/CrowdStrike/gofalcon/issues/800).
+| .paths."/cloud-security-compliance/entities/framework-posture-summaries/v1".get.parameters |=
+    map(if .name == "ids" then .collectionFormat = "multi" else . end)
+| .paths."/cloud-security-compliance/entities/rule-posture-summaries/v1".get.parameters |=
+    map(if .name == "ids" then .collectionFormat = "multi" else . end)
+
 # Fix the ML exclusion update body model. The spec maps PATCH /policy/entities/ml-exclusions/v1
 # to sv_exclusions.UpdateReqV1 (the sensor-visibility model), which lacks excluded_from and so
 # makes it impossible to change which ML modes (e.g. "blocking") an exclusion applies to. The
