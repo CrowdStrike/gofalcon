@@ -57,6 +57,9 @@ type RestAWSAccountPatchExtV1 struct {
 	// falcon client id
 	FalconClientID string `json:"falcon_client_id,omitempty"`
 
+	// ingest readonly events
+	IngestReadonlyEvents *bool `json:"ingest_readonly_events,omitempty"`
+
 	// ioa regions
 	IoaRegions []string `json:"ioa_regions"`
 

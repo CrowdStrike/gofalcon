@@ -915,6 +915,13 @@
 # Make use_existing_cloudtrail nullable for rest.AWSAccountPatchExtV1
 | .definitions."rest.AWSAccountPatchExtV1".properties.use_existing_cloudtrail += {"x-nullable": true}
 
+# Make ingest_readonly_events nullable for rest.CloudAWSAccountCreateExtV1 and rest.AWSAccountPatchExtV1
+# (allows sending false to opt out; an absent value keeps the stored setting on patch)
+# TODO: the published spec does not define this property yet, so "type" creates it here.
+# Once the spec ships it, confirm the name on both definitions and keep only {"x-nullable": true}.
+| .definitions."rest.CloudAWSAccountCreateExtV1".properties.ingest_readonly_events += {"type": "boolean", "x-nullable": true}
+| .definitions."rest.AWSAccountPatchExtV1".properties.ingest_readonly_events += {"type": "boolean", "x-nullable": true}
+
 # Fix nvaapi.ScanScheduling broken enums (comma-separated strings instead of arrays).
 # Renamed from domain.ScanScheduling in the 07-28-2026 spec. days_of_week is also typed
 # array[integer] but holds strings, which panics during init() when the enum is unmarshalled.
