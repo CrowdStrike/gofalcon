@@ -62,6 +62,9 @@ type RestCloudAWSAccountCreateExtV1 struct {
 	// iam role arn
 	IamRoleArn string `json:"iam_role_arn,omitempty"`
 
+	// ingest readonly events
+	IngestReadonlyEvents *bool `json:"ingest_readonly_events,omitempty"`
+
 	// ioa regions
 	IoaRegions []string `json:"ioa_regions"`
 
