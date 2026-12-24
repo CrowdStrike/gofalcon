@@ -917,6 +917,8 @@
 
 # Make ingest_readonly_events nullable for rest.CloudAWSAccountCreateExtV1 and rest.AWSAccountPatchExtV1
 # (allows sending false to opt out; an absent value keeps the stored setting on patch)
+# TODO: the published spec does not define this property yet, so "type" creates it here.
+# Once the spec ships it, confirm the name on both definitions and keep only {"x-nullable": true}.
 | .definitions."rest.CloudAWSAccountCreateExtV1".properties.ingest_readonly_events += {"type": "boolean", "x-nullable": true}
 | .definitions."rest.AWSAccountPatchExtV1".properties.ingest_readonly_events += {"type": "boolean", "x-nullable": true}
 
