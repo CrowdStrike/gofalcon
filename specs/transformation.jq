@@ -1299,6 +1299,25 @@
         then .items.enum = .enum | del(.enum) else . end)
     else . end)
 
+# The MSSP children lookups (GET /mssp/entities/children/v1 and POST /mssp/entities/children/GET/v2) return
+# errors, meta and resources at the top level, with one error per CID that is not a child. The spec instead
+# nests errors and meta under a MsaReplyMetaOnly property the API never sends, so the per-CID errors of a
+# 207 were dropped. Model the body as it is sent, as for the other MSSP entities responses.
+| .definitions."domain.ChildrenResponseV1" = {
+    "required": ["meta", "resources"],
+    "properties": {
+        "errors": {"type": "array", "items": {"$ref": "#/definitions/msa.APIError"}},
+        "meta": {"$ref": "#/definitions/msa.MetaInfo"},
+        "resources": {"type": "array", "items": {"$ref": "#/definitions/domain.ChildLink"}}
+    }
+}
+# GetChildrenV2 answers 404 when none of the requested CIDs is a child, with the same per-CID errors as the
+# 207 (https://github.com/CrowdStrike/gofalcon/issues/801). The spec has no 404, so the reader returned a
+# bare runtime.APIError and dropped them. Declare it with the errors and meta body and the headers of the
+# 403, so the error carries them in its payload.
+| .paths."/mssp/entities/children/GET/v2".post.responses."404" = .paths."/mssp/entities/children/GET/v2".post.responses."403" +
+    {"description": "Not Found: none of the requested CIDs is a child of this CID", "schema": {"$ref": "#/definitions/msaspec.ResponseFields"}}
+
 # Some paths (the Continuous Identity ones, /continuous-identity/* and /v1/*, since the 12-18-2026 spec) $ref
 # #/parameters/* and #/responses/* entries that the spec doesn't define, so go-swagger can't generate from it
 # (https://github.com/CrowdStrike/gofalcon/issues/796). Leave out every path with such a ref. Ref segments are
