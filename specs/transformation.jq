@@ -1318,6 +1318,23 @@
 | .paths."/mssp/entities/children/GET/v2".post.responses."404" = .paths."/mssp/entities/children/GET/v2".post.responses."403" +
     {"description": "Not Found: none of the requested CIDs is a child of this CID", "schema": {"$ref": "#/definitions/msaspec.ResponseFields"}}
 
+# RTRAuditSessions (GET /real-time-response-audit/combined/sessions/v1) pages by an opaque token: its
+# meta.pagination is {count, expires_at, next, total}, and the next page is requested by passing next as
+# offset (an integer offset is rejected). The spec types it as the shared msa.Paging {limit, offset, total},
+# so the token was dropped and the audit log could not be paged past the first response. Give the session
+# response its own meta with that pagination; RTR-ListSessions, which shares the response, sends none.
+| .definitions."domain.SessionPaging" = {
+    "properties": {
+        "count": {"description": "Number of sessions in this page", "type": "integer", "format": "int32"},
+        "expires_at": {"description": "When the next token expires, in nanoseconds since the epoch", "type": "integer", "format": "int64"},
+        "next": {"description": "Token for the next page; pass it as offset to get that page", "type": "string"},
+        "total": {"description": "Total number of sessions matching the filter", "type": "integer", "format": "int64"}
+    }
+}
+| .definitions."domain.SessionMetaInfo" = (.definitions."msa.MetaInfo"
+    | .properties.pagination = {"$ref": "#/definitions/domain.SessionPaging"})
+| .definitions."domain.SessionResponseWrapper".properties.meta = {"$ref": "#/definitions/domain.SessionMetaInfo"}
+
 # Some paths (the Continuous Identity ones, /continuous-identity/* and /v1/*, since the 12-18-2026 spec) $ref
 # #/parameters/* and #/responses/* entries that the spec doesn't define, so go-swagger can't generate from it
 # (https://github.com/CrowdStrike/gofalcon/issues/796). Leave out every path with such a ref. Ref segments are
