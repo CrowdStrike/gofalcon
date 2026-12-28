@@ -31,6 +31,12 @@ func (o *GetDeviceDetailsV2Reader) ReadResponse(response runtime.ClientResponse,
 			return nil, err
 		}
 		return result, nil
+	case 400:
+		result := NewGetDeviceDetailsV2BadRequest()
+		if err := result.readResponse(response, consumer, o.formats); err != nil {
+			return nil, err
+		}
+		return nil, result
 	case 401:
 		result := NewGetDeviceDetailsV2Unauthorized()
 		if err := result.readResponse(response, consumer, o.formats); err != nil {
@@ -39,6 +45,12 @@ func (o *GetDeviceDetailsV2Reader) ReadResponse(response runtime.ClientResponse,
 		return nil, result
 	case 403:
 		result := NewGetDeviceDetailsV2Forbidden()
+		if err := result.readResponse(response, consumer, o.formats); err != nil {
+			return nil, err
+		}
+		return nil, result
+	case 404:
+		result := NewGetDeviceDetailsV2NotFound()
 		if err := result.readResponse(response, consumer, o.formats); err != nil {
 			return nil, err
 		}
@@ -130,6 +142,116 @@ func (o *GetDeviceDetailsV2OK) GetPayload() *models.DeviceapiDeviceDetailsRespon
 }
 
 func (o *GetDeviceDetailsV2OK) readResponse(response runtime.ClientResponse, consumer runtime.Consumer, formats strfmt.Registry) error {
+
+	// hydrates response header X-CS-TRACEID
+	hdrXCSTRACEID := response.GetHeader("X-CS-TRACEID")
+
+	if hdrXCSTRACEID != "" {
+		o.XCSTRACEID = hdrXCSTRACEID
+	}
+
+	// hydrates response header X-RateLimit-Limit
+	hdrXRateLimitLimit := response.GetHeader("X-RateLimit-Limit")
+
+	if hdrXRateLimitLimit != "" {
+		valxRateLimitLimit, err := swag.ConvertInt64(hdrXRateLimitLimit)
+		if err != nil {
+			return errors.InvalidType("X-RateLimit-Limit", "header", "int64", hdrXRateLimitLimit)
+		}
+		o.XRateLimitLimit = valxRateLimitLimit
+	}
+
+	// hydrates response header X-RateLimit-Remaining
+	hdrXRateLimitRemaining := response.GetHeader("X-RateLimit-Remaining")
+
+	if hdrXRateLimitRemaining != "" {
+		valxRateLimitRemaining, err := swag.ConvertInt64(hdrXRateLimitRemaining)
+		if err != nil {
+			return errors.InvalidType("X-RateLimit-Remaining", "header", "int64", hdrXRateLimitRemaining)
+		}
+		o.XRateLimitRemaining = valxRateLimitRemaining
+	}
+
+	o.Payload = new(models.DeviceapiDeviceDetailsResponseSwagger)
+
+	// response payload
+	if err := consumer.Consume(response.Body(), o.Payload); err != nil && err != io.EOF {
+		return err
+	}
+
+	return nil
+}
+
+// NewGetDeviceDetailsV2BadRequest creates a GetDeviceDetailsV2BadRequest with default headers values
+func NewGetDeviceDetailsV2BadRequest() *GetDeviceDetailsV2BadRequest {
+	return &GetDeviceDetailsV2BadRequest{}
+}
+
+/*
+GetDeviceDetailsV2BadRequest describes a response with status code 400, with default header values.
+
+Bad Request: a requested device ID is malformed
+*/
+type GetDeviceDetailsV2BadRequest struct {
+
+	/* Trace-ID: submit to support if resolving an issue
+	 */
+	XCSTRACEID string
+
+	/* Request limit per minute.
+	 */
+	XRateLimitLimit int64
+
+	/* The number of requests remaining for the sliding one minute window.
+	 */
+	XRateLimitRemaining int64
+
+	Payload *models.DeviceapiDeviceDetailsResponseSwagger
+}
+
+// IsSuccess returns true when this get device details v2 bad request response has a 2xx status code
+func (o *GetDeviceDetailsV2BadRequest) IsSuccess() bool {
+	return false
+}
+
+// IsRedirect returns true when this get device details v2 bad request response has a 3xx status code
+func (o *GetDeviceDetailsV2BadRequest) IsRedirect() bool {
+	return false
+}
+
+// IsClientError returns true when this get device details v2 bad request response has a 4xx status code
+func (o *GetDeviceDetailsV2BadRequest) IsClientError() bool {
+	return true
+}
+
+// IsServerError returns true when this get device details v2 bad request response has a 5xx status code
+func (o *GetDeviceDetailsV2BadRequest) IsServerError() bool {
+	return false
+}
+
+// IsCode returns true when this get device details v2 bad request response a status code equal to that given
+func (o *GetDeviceDetailsV2BadRequest) IsCode(code int) bool {
+	return code == 400
+}
+
+// Code gets the status code for the get device details v2 bad request response
+func (o *GetDeviceDetailsV2BadRequest) Code() int {
+	return 400
+}
+
+func (o *GetDeviceDetailsV2BadRequest) Error() string {
+	return fmt.Sprintf("[GET /devices/entities/devices/v2][%d] getDeviceDetailsV2BadRequest  %+v", 400, o.Payload)
+}
+
+func (o *GetDeviceDetailsV2BadRequest) String() string {
+	return fmt.Sprintf("[GET /devices/entities/devices/v2][%d] getDeviceDetailsV2BadRequest  %+v", 400, o.Payload)
+}
+
+func (o *GetDeviceDetailsV2BadRequest) GetPayload() *models.DeviceapiDeviceDetailsResponseSwagger {
+	return o.Payload
+}
+
+func (o *GetDeviceDetailsV2BadRequest) readResponse(response runtime.ClientResponse, consumer runtime.Consumer, formats strfmt.Registry) error {
 
 	// hydrates response header X-CS-TRACEID
 	hdrXCSTRACEID := response.GetHeader("X-CS-TRACEID")
@@ -381,6 +503,116 @@ func (o *GetDeviceDetailsV2Forbidden) readResponse(response runtime.ClientRespon
 	}
 
 	o.Payload = new(models.MsaReplyMetaOnly)
+
+	// response payload
+	if err := consumer.Consume(response.Body(), o.Payload); err != nil && err != io.EOF {
+		return err
+	}
+
+	return nil
+}
+
+// NewGetDeviceDetailsV2NotFound creates a GetDeviceDetailsV2NotFound with default headers values
+func NewGetDeviceDetailsV2NotFound() *GetDeviceDetailsV2NotFound {
+	return &GetDeviceDetailsV2NotFound{}
+}
+
+/*
+GetDeviceDetailsV2NotFound describes a response with status code 404, with default header values.
+
+Not Found: a requested device ID has no host
+*/
+type GetDeviceDetailsV2NotFound struct {
+
+	/* Trace-ID: submit to support if resolving an issue
+	 */
+	XCSTRACEID string
+
+	/* Request limit per minute.
+	 */
+	XRateLimitLimit int64
+
+	/* The number of requests remaining for the sliding one minute window.
+	 */
+	XRateLimitRemaining int64
+
+	Payload *models.DeviceapiDeviceDetailsResponseSwagger
+}
+
+// IsSuccess returns true when this get device details v2 not found response has a 2xx status code
+func (o *GetDeviceDetailsV2NotFound) IsSuccess() bool {
+	return false
+}
+
+// IsRedirect returns true when this get device details v2 not found response has a 3xx status code
+func (o *GetDeviceDetailsV2NotFound) IsRedirect() bool {
+	return false
+}
+
+// IsClientError returns true when this get device details v2 not found response has a 4xx status code
+func (o *GetDeviceDetailsV2NotFound) IsClientError() bool {
+	return true
+}
+
+// IsServerError returns true when this get device details v2 not found response has a 5xx status code
+func (o *GetDeviceDetailsV2NotFound) IsServerError() bool {
+	return false
+}
+
+// IsCode returns true when this get device details v2 not found response a status code equal to that given
+func (o *GetDeviceDetailsV2NotFound) IsCode(code int) bool {
+	return code == 404
+}
+
+// Code gets the status code for the get device details v2 not found response
+func (o *GetDeviceDetailsV2NotFound) Code() int {
+	return 404
+}
+
+func (o *GetDeviceDetailsV2NotFound) Error() string {
+	return fmt.Sprintf("[GET /devices/entities/devices/v2][%d] getDeviceDetailsV2NotFound  %+v", 404, o.Payload)
+}
+
+func (o *GetDeviceDetailsV2NotFound) String() string {
+	return fmt.Sprintf("[GET /devices/entities/devices/v2][%d] getDeviceDetailsV2NotFound  %+v", 404, o.Payload)
+}
+
+func (o *GetDeviceDetailsV2NotFound) GetPayload() *models.DeviceapiDeviceDetailsResponseSwagger {
+	return o.Payload
+}
+
+func (o *GetDeviceDetailsV2NotFound) readResponse(response runtime.ClientResponse, consumer runtime.Consumer, formats strfmt.Registry) error {
+
+	// hydrates response header X-CS-TRACEID
+	hdrXCSTRACEID := response.GetHeader("X-CS-TRACEID")
+
+	if hdrXCSTRACEID != "" {
+		o.XCSTRACEID = hdrXCSTRACEID
+	}
+
+	// hydrates response header X-RateLimit-Limit
+	hdrXRateLimitLimit := response.GetHeader("X-RateLimit-Limit")
+
+	if hdrXRateLimitLimit != "" {
+		valxRateLimitLimit, err := swag.ConvertInt64(hdrXRateLimitLimit)
+		if err != nil {
+			return errors.InvalidType("X-RateLimit-Limit", "header", "int64", hdrXRateLimitLimit)
+		}
+		o.XRateLimitLimit = valxRateLimitLimit
+	}
+
+	// hydrates response header X-RateLimit-Remaining
+	hdrXRateLimitRemaining := response.GetHeader("X-RateLimit-Remaining")
+
+	if hdrXRateLimitRemaining != "" {
+		valxRateLimitRemaining, err := swag.ConvertInt64(hdrXRateLimitRemaining)
+		if err != nil {
+			return errors.InvalidType("X-RateLimit-Remaining", "header", "int64", hdrXRateLimitRemaining)
+		}
+		o.XRateLimitRemaining = valxRateLimitRemaining
+	}
+
+	o.Payload = new(models.DeviceapiDeviceDetailsResponseSwagger)
 
 	// response payload
 	if err := consumer.Consume(response.Body(), o.Payload); err != nil && err != io.EOF {

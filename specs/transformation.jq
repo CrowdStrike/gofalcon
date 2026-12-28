@@ -1335,6 +1335,18 @@
     | .properties.pagination = {"$ref": "#/definitions/domain.SessionPaging"})
 | .definitions."domain.SessionResponseWrapper".properties.meta = {"$ref": "#/definitions/domain.SessionMetaInfo"}
 
+# The device details lookups (GET and POST /devices/entities/devices/v2) answer 400 when a requested ID is
+# malformed ("invalid device id [x]") and 404 when a well-formed ID has no host ("No matching device found for
+# ID x"), with one error per such ID and the hosts that were found in resources. The spec has neither, so the
+# readers returned a bare runtime.APIError and dropped the body. Declare both with the body of the 200 and the
+# headers of the 403, so the error carries the messages and the hosts that were found.
+| reduce ("get", "post") as $m (.;
+    .paths."/devices/entities/devices/v2"[$m].responses as $r
+    | .paths."/devices/entities/devices/v2"[$m].responses += {
+        "400": ($r."403" + {"description": "Bad Request: a requested device ID is malformed", "schema": $r."200".schema}),
+        "404": ($r."403" + {"description": "Not Found: a requested device ID has no host", "schema": $r."200".schema})
+    })
+
 # Some paths (the Continuous Identity ones, /continuous-identity/* and /v1/*, since the 12-18-2026 spec) $ref
 # #/parameters/* and #/responses/* entries that the spec doesn't define, so go-swagger can't generate from it
 # (https://github.com/CrowdStrike/gofalcon/issues/796). Leave out every path with such a ref. Ref segments are
