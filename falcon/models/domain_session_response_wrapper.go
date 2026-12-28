@@ -26,7 +26,7 @@ type DomainSessionResponseWrapper struct {
 
 	// meta
 	// Required: true
-	Meta *MsaMetaInfo `json:"meta"`
+	Meta *DomainSessionMetaInfo `json:"meta"`
 
 	// resources
 	// Required: true
