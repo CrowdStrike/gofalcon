@@ -20,9 +20,12 @@ import (
 // swagger:model domain.ChildrenResponseV1
 type DomainChildrenResponseV1 struct {
 
-	// msa reply meta only
+	// errors
+	Errors []*MsaAPIError `json:"errors"`
+
+	// meta
 	// Required: true
-	MsaReplyMetaOnly *MsaReplyMetaOnly `json:"MsaReplyMetaOnly"`
+	Meta *MsaMetaInfo `json:"meta"`
 
 	// resources
 	// Required: true
@@ -33,7 +36,11 @@ type DomainChildrenResponseV1 struct {
 func (m *DomainChildrenResponseV1) Validate(formats strfmt.Registry) error {
 	var res []error
 
-	if err := m.validateMsaReplyMetaOnly(formats); err != nil {
+	if err := m.validateErrors(formats); err != nil {
+		res = append(res, err)
+	}
+
+	if err := m.validateMeta(formats); err != nil {
 		res = append(res, err)
 	}
 
@@ -47,18 +54,44 @@ func (m *DomainChildrenResponseV1) Validate(formats strfmt.Registry) error {
 	return nil
 }
 
-func (m *DomainChildrenResponseV1) validateMsaReplyMetaOnly(formats strfmt.Registry) error {
+func (m *DomainChildrenResponseV1) validateErrors(formats strfmt.Registry) error {
+	if swag.IsZero(m.Errors) { // not required
+		return nil
+	}
 
-	if err := validate.Required("MsaReplyMetaOnly", "body", m.MsaReplyMetaOnly); err != nil {
+	for i := 0; i < len(m.Errors); i++ {
+		if swag.IsZero(m.Errors[i]) { // not required
+			continue
+		}
+
+		if m.Errors[i] != nil {
+			if err := m.Errors[i].Validate(formats); err != nil {
+				if ve, ok := err.(*errors.Validation); ok {
+					return ve.ValidateName("errors" + "." + strconv.Itoa(i))
+				} else if ce, ok := err.(*errors.CompositeError); ok {
+					return ce.ValidateName("errors" + "." + strconv.Itoa(i))
+				}
+				return err
+			}
+		}
+
+	}
+
+	return nil
+}
+
+func (m *DomainChildrenResponseV1) validateMeta(formats strfmt.Registry) error {
+
+	if err := validate.Required("meta", "body", m.Meta); err != nil {
 		return err
 	}
 
-	if m.MsaReplyMetaOnly != nil {
-		if err := m.MsaReplyMetaOnly.Validate(formats); err != nil {
+	if m.Meta != nil {
+		if err := m.Meta.Validate(formats); err != nil {
 			if ve, ok := err.(*errors.Validation); ok {
-				return ve.ValidateName("MsaReplyMetaOnly")
+				return ve.ValidateName("meta")
 			} else if ce, ok := err.(*errors.CompositeError); ok {
-				return ce.ValidateName("MsaReplyMetaOnly")
+				return ce.ValidateName("meta")
 			}
 			return err
 		}
@@ -98,7 +131,11 @@ func (m *DomainChildrenResponseV1) validateResources(formats strfmt.Registry) er
 func (m *DomainChildrenResponseV1) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
 	var res []error
 
-	if err := m.contextValidateMsaReplyMetaOnly(ctx, formats); err != nil {
+	if err := m.contextValidateErrors(ctx, formats); err != nil {
+		res = append(res, err)
+	}
+
+	if err := m.contextValidateMeta(ctx, formats); err != nil {
 		res = append(res, err)
 	}
 
@@ -112,15 +149,40 @@ func (m *DomainChildrenResponseV1) ContextValidate(ctx context.Context, formats 
 	return nil
 }
 
-func (m *DomainChildrenResponseV1) contextValidateMsaReplyMetaOnly(ctx context.Context, formats strfmt.Registry) error {
+func (m *DomainChildrenResponseV1) contextValidateErrors(ctx context.Context, formats strfmt.Registry) error {
 
-	if m.MsaReplyMetaOnly != nil {
+	for i := 0; i < len(m.Errors); i++ {
 
-		if err := m.MsaReplyMetaOnly.ContextValidate(ctx, formats); err != nil {
+		if m.Errors[i] != nil {
+
+			if swag.IsZero(m.Errors[i]) { // not required
+				return nil
+			}
+
+			if err := m.Errors[i].ContextValidate(ctx, formats); err != nil {
+				if ve, ok := err.(*errors.Validation); ok {
+					return ve.ValidateName("errors" + "." + strconv.Itoa(i))
+				} else if ce, ok := err.(*errors.CompositeError); ok {
+					return ce.ValidateName("errors" + "." + strconv.Itoa(i))
+				}
+				return err
+			}
+		}
+
+	}
+
+	return nil
+}
+
+func (m *DomainChildrenResponseV1) contextValidateMeta(ctx context.Context, formats strfmt.Registry) error {
+
+	if m.Meta != nil {
+
+		if err := m.Meta.ContextValidate(ctx, formats); err != nil {
 			if ve, ok := err.(*errors.Validation); ok {
-				return ve.ValidateName("MsaReplyMetaOnly")
+				return ve.ValidateName("meta")
 			} else if ce, ok := err.(*errors.CompositeError); ok {
-				return ce.ValidateName("MsaReplyMetaOnly")
+				return ce.ValidateName("meta")
 			}
 			return err
 		}
