@@ -22,6 +22,7 @@ const (
 	CloudUs2
 	CloudUs3
 	CloudEu1
+	CloudSa1
 	CloudUsGov1
 	CloudGov1
 	CloudUsGov2
@@ -53,6 +54,8 @@ func CloudValidate(cloudString string) (CloudType, error) {
 		return CloudUs3, nil
 	case "eu1":
 		return CloudEu1, nil
+	case "sa1":
+		return CloudSa1, nil
 	case "usgov1":
 		return CloudUsGov1, nil
 	case "gov1":
@@ -78,6 +81,8 @@ func (c CloudType) Host() string {
 		return "api.us-3.crowdstrike.com"
 	case CloudEu1:
 		return "api.eu-1.crowdstrike.com"
+	case CloudSa1:
+		return "api.sa-1.crowdstrike.com"
 	case CloudUsGov1:
 		return "api.laggar.gcw.crowdstrike.com"
 	case CloudGov1:
@@ -101,6 +106,8 @@ func (c CloudType) String() string {
 		return "us-3"
 	case CloudEu1:
 		return "eu-1"
+	case CloudSa1:
+		return "sa-1"
 	case CloudUsGov1:
 		return "us-gov-1"
 	case CloudGov1:

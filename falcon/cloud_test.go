@@ -38,6 +38,46 @@ func captureStderr(t *testing.T, fn func()) string {
 	return <-out
 }
 
+// TestCloudValidate verifies that each cloud name parses to its region, with
+// the expected API host and canonical name.
+func TestCloudValidate(t *testing.T) {
+	t.Parallel()
+	tests := map[string]struct {
+		want     CloudType
+		wantHost string
+		wantName string
+	}{
+		"us-1":     {CloudUs1, "api.crowdstrike.com", "us-1"},
+		"us-2":     {CloudUs2, "api.us-2.crowdstrike.com", "us-2"},
+		"us-3":     {CloudUs3, "api.us-3.crowdstrike.com", "us-3"},
+		"eu-1":     {CloudEu1, "api.eu-1.crowdstrike.com", "eu-1"},
+		"sa-1":     {CloudSa1, "api.sa-1.crowdstrike.com", "sa-1"},
+		" SA-1 ":   {CloudSa1, "api.sa-1.crowdstrike.com", "sa-1"},
+		"us-gov-1": {CloudUsGov1, "api.laggar.gcw.crowdstrike.com", "us-gov-1"},
+		"gov1":     {CloudGov1, "api.laggar.gcw.crowdstrike.com", "gov1"},
+		"us-gov-2": {CloudUsGov2, "api.us-gov-2.crowdstrike.mil", "us-gov-2"},
+		"gov2":     {CloudGov2, "api.us-gov-2.crowdstrike.mil", "gov2"},
+	}
+	for in, tc := range tests {
+		t.Run(in, func(t *testing.T) {
+			t.Parallel()
+			got, err := CloudValidate(in)
+			if err != nil {
+				t.Fatalf("CloudValidate(%q): %v", in, err)
+			}
+			if got != tc.want {
+				t.Fatalf("CloudValidate(%q) = %v, want %v", in, got, tc.want)
+			}
+			if h := got.Host(); h != tc.wantHost {
+				t.Errorf("Host() = %q, want %q", h, tc.wantHost)
+			}
+			if s := got.String(); s != tc.wantName {
+				t.Errorf("String() = %q, want %q", s, tc.wantName)
+			}
+		})
+	}
+}
+
 // TestNewAutodiscoverClientSetsGlobalLoggerOnlyInDebug verifies that building
 // an autodiscovery client replaces go-openapi's package-wide middleware logger
 // only when debug output is enabled, so normal runs leave it untouched.
