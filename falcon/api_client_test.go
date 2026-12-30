@@ -1156,6 +1156,7 @@ func TestCredentialHost(t *testing.T) {
 		"us-2 on 443":                {"https://api.us-2.crowdstrike.com:443/x", true},
 		"us-3":                       {"https://api.us-3.crowdstrike.com/x", true},
 		"eu-1":                       {"https://api.eu-1.crowdstrike.com/x", true},
+		"sa-1":                       {"https://api.sa-1.crowdstrike.com/x", true},
 		"gov-1":                      {"https://api.laggar.gcw.crowdstrike.com/x", true},
 		"gov-2":                      {"https://api.us-gov-2.crowdstrike.mil/x", true},
 		"cloud host over http":       {"http://api.crowdstrike.com/x", false},

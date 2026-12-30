@@ -34,6 +34,8 @@ func FalconContainerUploadURI(falconCloud CloudType) string {
 		return "container-upload.us-3.crowdstrike.com"
 	case CloudEu1:
 		return "container-upload.eu-1.crowdstrike.com"
+	case CloudSa1:
+		return "container-upload.sa-1.crowdstrike.com"
 	case CloudUsGov1:
 		return "container-upload.laggar.gcw.crowdstrike.com"
 	case CloudGov1:
