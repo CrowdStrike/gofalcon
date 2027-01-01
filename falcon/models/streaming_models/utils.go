@@ -9,6 +9,13 @@ import (
 type IntOrString uint64
 
 func (st *IntOrString) UnmarshalJSON(b []byte) error {
+	// Read an integer from its own digits. Decoded as a float64 it would be
+	// rounded above 2^53, and process IDs can be larger than that.
+	if i, err := strconv.ParseUint(string(b), 10, 64); err == nil {
+		*st = IntOrString(i)
+		return nil
+	}
+
 	var item interface{}
 	if err := json.Unmarshal(b, &item); err != nil {
 		return err
